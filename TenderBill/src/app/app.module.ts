@@ -6,12 +6,10 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
 import { providePrimeNG } from 'primeng/config';
-import  Lara from '@primeng/themes/lara'
+import Lara from '@primeng/themes/lara';
 
 //PrimeNg Modules
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import {AccordionModule} from 'primeng/accordion';
+
 import { HomeComponent } from './landing-pages/home/home.component';
 import { AboutComponent } from './landing-pages/about/about.component';
 import { ContactComponent } from './landing-pages/contact/contact.component';
@@ -20,26 +18,17 @@ import { SignUpComponent } from './account/sign-up/sign-up.component';
 import { ForgotPasswordComponent } from './account/forgot-password/forgot-password.component';
 import { VerifyEmailComponent } from './account/verify-email/verify-email.component';
 import { NavBarComponent } from './landing-pages/nav-bar/nav-bar.component';
+import { SharedModule } from './Shared/shared.module';
 
 @NgModule({
   declarations: [
     AppComponent,
-    HomeComponent,
-    AboutComponent,
-    ContactComponent,
     LoginComponent,
     SignUpComponent,
     ForgotPasswordComponent,
     VerifyEmailComponent,
-    NavBarComponent
   ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    ButtonModule,
-    CardModule,
-    AccordionModule
-  ],
+  imports: [BrowserModule, AppRoutingModule, SharedModule],
   providers: [
     provideAnimationsAsync(),
     providePrimeNG({
@@ -47,14 +36,13 @@ import { NavBarComponent } from './landing-pages/nav-bar/nav-bar.component';
         preset: Lara,
         options: {
           cssLayer: {
-            name: 'primeng'
+            name: 'primeng',
           },
           darkModeSelector: 'none',
-
-        }
-      }
-    })
+        },
+      },
+    }),
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
