@@ -1,35 +1,32 @@
-<nav class="flex justify-between inter px-4 py-5">
-    <div>
-        <img src="assets/images/logo.png" alt="Logo" />
-    </div>
+<nav
+  class="flex justify-between bg-white inter px-2 lg:pl-8 fixed w-full max-w-[144rem]  mx-auto lg:pr-16 py-3"
+>
+  <img
+    class="w-[120px] object-center object-contain"
+    src="assets/images/logo.png"
+    alt="Logo"
+  />
+  <app-mobile-sidebar></app-mobile-sidebar>
 
+  <div class="lg:flex items-center gap-10 hidden">
+    <ul class="flex items-center gap-10">
+      <li class="text-xs text-black font-medium" *ngFor="let button of buttons">
+        <a href="{{ button.route }}" routerLinkActive="router-link-active">{{
+          button.title
+        }}</a>
+      </li>
+    </ul>
     <div class="flex items-center gap-4">
-        <ul class="flex items-center gap-10">
-            <li class="text-sm text-black font-medium" *ngFor="let button of buttons">
-                <a href="{{ button.route }}" routerLinkActive="router-link-active">{{
-                    button.title
-                    }}</a>
-            </li>
-        </ul>
-        <div class="flex items-center gap-4">
-            <button class="bg-transparent text-black py-2 px-4 font-medium text-sm rounded-lg">
-                LOGIN
-            </button>
-            <button class="bg-[#4BBA5B] py-2 px-4 text-white font-medium text-sm rounded-lg">
-                REGISTER
-            </button>
-        </div>
+      <button
+        class="bg-transparent hover:bg-[#4BBA5B] transition-all duration-500 cursor-pointer hover:text-white border border-[#4BBA5B] w-full text-[#4BBA5B] py-2 px-4 font-medium text-xs rounded-lg"
+      >
+        LOGIN
+      </button>
+      <button
+        class="bg-[#4BBA5B] hover:bg-[#4BBA5B]/80 cursor-pointer duration-500 transition-all w-full py-2 px-4 text-white font-medium text-xs rounded-lg"
+      >
+        REGISTER
+      </button>
     </div>
+  </div>
 </nav>
-
-
-<div class="card flex justify-center">
-    <p-drawer [(visible)]="visible" header="Drawer">
-        <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-            et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat.
-        </p>
-    </p-drawer>
-    <p-button (click)="visible = true" icon="pi pi-arrow-right" />
-</div>

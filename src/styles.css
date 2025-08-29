@@ -2,13 +2,17 @@
 @import "tailwindcss";
 @plugin "tailwindcss-primeui";
 
-.open-sans {
+*,
+body {
   font-family: "Open Sans", sans-serif;
-  font-weight: 400;
   font-style: normal;
 }
 
 .inter {
   font-family: "Inter", sans-serif;
+  font-style: normal;
+}
+.quick {
+  font-family: "Quicksand", sans-serif;
   font-style: normal;
 }

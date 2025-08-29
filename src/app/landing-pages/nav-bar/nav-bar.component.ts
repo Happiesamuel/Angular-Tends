@@ -7,11 +7,13 @@ import { Component } from '@angular/core';
   styleUrl: './nav-bar.component.css',
 })
 export class NavBarComponent {
-  visible: boolean = false;
+  menuOpen = false;
+
   buttons: { title: string; route: string; slug: string }[] = [
     { title: 'HOME', route: '/', slug: 'home' },
     { title: 'ABOUT US', route: '#about', slug: 'about' },
     { title: 'SERVICES', route: '#services', slug: 'services' },
     { title: 'CONTACT US', route: '#contact', slug: 'contact' },
   ];
+
 }
