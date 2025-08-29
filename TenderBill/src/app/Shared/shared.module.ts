@@ -14,6 +14,12 @@ import { DrawerModule } from 'primeng/drawer';
     ButtonModule,
     DrawerModule,
   ],
-  exports: [FooterComponent, FormsModule, ReactiveFormsModule],
+  exports: [
+    FooterComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    ButtonModule,
+    DrawerModule,
+  ],
 })
 export class SharedModule {}
