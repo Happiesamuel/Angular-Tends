@@ -9,6 +9,7 @@ import { LandingPagesRoutingModule } from './landing-pages-routing.module';
 import { MobileSidebarComponent } from './mobile-sidebar/mobile-sidebar.component';
 import { HeroSectionComponent } from './hero-section/hero-section.component';
 import { PricingComponent } from './pricing/pricing.component';
+import { ServicesComponent } from './services/services.component';
 @NgModule({
   declarations: [
     HomeComponent,
@@ -18,6 +19,7 @@ import { PricingComponent } from './pricing/pricing.component';
     MobileSidebarComponent,
     HeroSectionComponent,
     PricingComponent,
+    ServicesComponent,
   ],
   imports: [
     CommonModule,
