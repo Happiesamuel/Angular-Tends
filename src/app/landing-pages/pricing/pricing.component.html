@@ -12,12 +12,12 @@
   >
     <div
       [ngClass]="{
-        'border-t-4 border-primary scale-[1] ': price.plan === 'Premium',
-        'border-2 border-primary/60': price.plan !== 'Premium'
+        'border-t-4 border-primary !scale-[1]': price.plan === 'Premium',
+        'border-2 border-primary/60 ': price.plan !== 'Premium'
       }"
       pAnimateOnScroll
       enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000"
-      class="bg-white w-full relative h-full px-3 mx-auto max-w-[380px] md:max-w-full md:scale-[0.9] lg:w-[95%] shadow-lg shadow-zinc-400 space-y-4 py-4 rounded-lg"
+      class="bg-white w-full relative md:scale-[0.92] h-full px-3 mx-auto max-w-[380px] md:max-w-full lg:w-[95%] shadow-lg shadow-zinc-400 space-y-4 py-4 rounded-lg"
       *ngFor="let price of pricing"
     >
       <div
@@ -33,10 +33,12 @@
           class="text-primary"
           [ngClass]="price.icon"
         ></i>
-        <h6 class="text-sm lg:text-base font-semibold inter text-primary">
+        <h6 class="text-sm lg:text-lg font-semibold inter text-primary">
           {{ price.plan }}
         </h6>
-        <p class="text-xs font-medium quick md:text-sm lg:text-base">{{ price.for }}</p>
+        <p class="text-xs font-medium quick md:text-sm lg:text-base">
+          {{ price.for }}
+        </p>
       </div>
 
       <div class="space-y-1 text-center">
@@ -56,7 +58,7 @@
           }"
           class="hover:bg-primary/80 quick w-fit cursor-pointer duration-500 transition-all py-2 px-8 font-medium text-xs md:text-sm rounded-lg"
         >
-          Subscribe
+          Choose Plan
         </button>
       </div>
       <div class="space-y-1">
