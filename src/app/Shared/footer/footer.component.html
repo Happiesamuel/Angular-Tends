@@ -1,1 +1,23 @@
-<p>foter works!</p>
+<footer class="bg-[#D9D9D9]/30">
+  <div class="flex flex-col gap-4 md:flex-row items-center justify-between max-w-[80%] mx-auto py-5">
+    <div class="text-center font-medium text-xs leading-[20px] md:text-sm quick">
+      <span
+        >(c) Copyright
+        <strong class="text-primary">{{ date.getFullYear() }}</strong>
+        Tenderbill.ng | Powered by </span
+      >
+      <strong class="text-primary">Rhocom</strong>
+      | <span><a class="text-black" href="#">Privacy Policy</a></span> |
+      <span><a class="text-black" href="#">Terms & Condition</a> </span> |
+      <span><a class="text-black" href="#">FAQ</a></span>
+    </div>
+    <div class="flex gap-4.5">
+      <a
+        href="{{ social.link }}"
+        class="cursor-pointer text-primary"
+        *ngFor="let social of socials"
+        ><i [ngClass]="social.icon" style="font-size: 18px" class=""></i
+      ></a>
+    </div>
+  </div>
+</footer>

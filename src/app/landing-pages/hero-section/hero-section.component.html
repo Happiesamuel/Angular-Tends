@@ -3,25 +3,36 @@
 >
   <div class="max-w-[90%] pt-16 mx-auto">
     <h3
+      pAnimateOnScroll
+      enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000"
+      leaveClass="animate-leave fade-out-0"
       class="inter md:mt-8 lg:mt-12 text-2xl md:text-4xl lg:text-7xl lg:leading-[80px] text-center font-bold"
     >
       Simplifying Tenders, Empowering Businesses
     </h3>
     <p
+      pAnimateOnScroll
+      enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000"
+      leaveClass="animate-leave fade-out-0"
       class="text-zinc-200 font-normal text-xs md:text-sm lg:text-lg lg:w-[70%] text-center pt-2 lg:pt-4 mx-auto"
     >
       Tenderbill helps organizations discover, manage, and win more bids with
       ease. Stay ahead of competition with smart tools for procurement and
       contract management.
     </p>
-    <div class="flex justify-center items-center gap-4 pt-4">
+    <div
+      pAnimateOnScroll
+      enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000"
+      leaveClass="animate-leave fade-out-0"
+      class="flex justify-center items-center gap-4 pt-4"
+    >
       <button
-        class="border border-[#4BBA5B] hover:bg-[#4BBA5B] transition-all duration-500 cursor-pointer hover:text-white text-white py-2 px-4 font-medium text-[10px] md:text-sm rounded-lg"
+        class="border border-primary hover:bg-primary transition-all duration-500 cursor-pointer hover:text-white text-white py-2 px-4 font-medium text-[10px] md:text-sm rounded-lg"
       >
         Get Started Today
       </button>
       <button
-        class="bg-[#4BBA5B] hover:bg-[#4BBA5B]/80 cursor-pointer duration-500 transition-all py-2 px-4 text-white font-medium text-[10px] md:text-sm rounded-lg"
+        class="bg-primary hover:bg-primary/80 cursor-pointer duration-500 transition-all py-2 px-4 text-white font-medium text-[10px] md:text-sm rounded-lg"
       >
         Subscription Plans
       </button>
@@ -31,6 +42,8 @@
       class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 items-center justify-center w-[80%] mx-auto mt-8 gap-4 md:gap-8"
     >
       <div
+        pAnimateOnScroll
+        enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000"
         *ngFor="let box of boxes"
         style="
           background: linear-gradient(
@@ -39,10 +52,11 @@
             rgba(75, 186, 91, 0.2)
           );
         "
-        class="flex flex-col items-center w-full border max-w-[250px] lg:max-w-lg mx-auto border-[#4BBA5B]/30 p-2 py-4 rounded-lg"
+        class="flex flex-col items-center w-full border max-w-[250px] lg:max-w-lg mx-auto border-primary/30 p-2 py-4 rounded-lg"
       >
         <div
-          class="rounded-full size-8 md:size-10 flex items-center justify-center bg-[#4BBA5B]"
+          pAnimateOnScroll
+          class="animate-bounc rounded-full size-8 md:size-10 flex items-center justify-center bg-primary"
         >
           <i
             [ngClass]="box.icon"

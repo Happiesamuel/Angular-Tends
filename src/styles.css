@@ -1,6 +1,17 @@
-/* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
 @plugin "tailwindcss-primeui";
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-ash: var(--ash);
+  --color-gray: var(--gray);
+}
+
+:root {
+  --primary: #4bba5b;
+  --ash: #aeaeae;
+  --gray: #565656;
+}
 
 *,
 body {

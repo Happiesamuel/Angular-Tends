@@ -8,7 +8,7 @@ import { SharedModule } from '../Shared/shared.module';
 import { LandingPagesRoutingModule } from './landing-pages-routing.module';
 import { MobileSidebarComponent } from './mobile-sidebar/mobile-sidebar.component';
 import { HeroSectionComponent } from './hero-section/hero-section.component';
-
+import { PricingComponent } from './pricing/pricing.component';
 @NgModule({
   declarations: [
     HomeComponent,
@@ -17,7 +17,12 @@ import { HeroSectionComponent } from './hero-section/hero-section.component';
     NavBarComponent,
     MobileSidebarComponent,
     HeroSectionComponent,
+    PricingComponent,
   ],
-  imports: [CommonModule, SharedModule, LandingPagesRoutingModule],
+  imports: [
+    CommonModule,
+    SharedModule,
+    LandingPagesRoutingModule,
+  ],
 })
 export class LandingPagesModule {}

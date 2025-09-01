@@ -1,0 +1,80 @@
+<div class="h-full bg-zinc-100/20 py-12">
+  <h3 class="text-primary inter text-base text-center">PRICING</h3>
+  <p
+    class="relative after:content-[''] after:block after:w-24 after:h-[2px] after:bg-primary after:mx-auto after:mt-2 quick text-primary text-center text-xl md:text-2xl lg:text-3xl font-semibold"
+  >
+    Browse through our plans<br />
+    and choose a suitable one
+  </p>
+
+  <div
+    class="max-w-[85%] md:max-w-[95%] lg:max-w-[80%] mx-auto grid-cols-1 mt-10 gap-6 md:gap-2 grid md:grid-cols-3"
+  >
+    <div
+      [ngClass]="{
+        'border-t-4 border-primary scale-[1] ': price.plan === 'Premium',
+        'border-2 border-primary/60': price.plan !== 'Premium'
+      }"
+      pAnimateOnScroll
+      enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000"
+      class="bg-white w-full relative h-full px-3 mx-auto max-w-[380px] md:max-w-full md:scale-[0.9] lg:w-[95%] shadow-lg shadow-zinc-400 space-y-4 py-4 rounded-lg"
+      *ngFor="let price of pricing"
+    >
+      <div
+        *ngIf="price.popular"
+        class="quick bg-primary absolute right-3 top-4 scale-[0.9] rounded-full w-fit px-[3px] py-[3px] font-bold rotate-[15deg] text-[11px] text-white border border-white"
+      >
+        <p class="border-2 border-white px-2.5 py-0.5 rounded-full">POPULAR</p>
+      </div>
+
+      <div>
+        <i
+          style="font-size: 14px"
+          class="text-primary"
+          [ngClass]="price.icon"
+        ></i>
+        <h6 class="text-sm font-semibold inter text-primary">
+          {{ price.plan }}
+        </h6>
+        <p class="text-xs font-normal quick">{{ price.for }}</p>
+      </div>
+
+      <div class="space-y-1 text-center">
+        <h5 class="font-bold inter text-3xl">${{ price.price }}</h5>
+        <count-up [endVal]="5000" [duration]="3"></count-up>
+
+        <p class="font-normal quick text-xs">/month</p>
+      </div>
+
+      <button
+        [ngClass]="{
+          'bg-primary/10 text-green-700 hover:text-white border border-primary/60 ':
+            price.plan === 'Basic',
+          'bg-primary text-white ': price.plan === 'Premium',
+          'bg-primary/35 !text-green-700 border border-primary/60':
+            price.plan === 'Gold'
+        }"
+        class="hover:bg-primary/80 quick cursor-pointer duration-500 transition-all py-2 px-6 font-medium text-[10px] md:text-sm rounded-lg w-full"
+      >
+        Subscribe
+      </button>
+      <div class="space-y-1">
+        <p class="text-xs quick font-medium">Features available</p>
+        <ul class="space-y-1">
+          <li
+            *ngFor="let item of price.subs"
+            class="quick text-xs font-medium flex items-center gap-2"
+          >
+            <i
+              class="text-primary pi pi-check-circle"
+              style="font-size: 10px"
+            ></i>
+            {{ item }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="bottom-5 absolute w-full left-0 right-0"></div>
+    </div>
+  </div>
+</div>

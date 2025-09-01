@@ -1,1 +1,88 @@
-<p>contact works!</p>
+<section class="px-6 lg:px-12 py-8 lg:py-16 bg-zinc-100/20">
+  <div class="flex flex-col md:flex-row items-center gap-6">
+    <div class="w-full flex flex-col justify-center">
+      <h3 class="text-primary quick text-base">CONTACT US</h3>
+      <h6
+        class="text-primary quick text-xl lg:text-4xl py-1.5 font-medium lg:py-3"
+      >
+        Got something for us?<br />
+        Send us a message.
+      </h6>
+
+      <form class="space-y-1">
+        <div class="inter space-y-5">
+          <input
+            type="text"
+            placeholder="Name"
+            class="border w-full transition-all duration-500 outline-primary border-ash text-black placeholder:text-ash rounded-[5px] p-2.5 text-sm"
+          />
+          <div class="flex items-center gap-4 w-full">
+            <input
+              type="email"
+              placeholder="Email*"
+              required
+              class="border w-full transition-all duration-500 outline-primary border-ash text-black placeholder:text-ash rounded-[5px] p-2.5 text-sm"
+            />
+            <input
+              type="text"
+              placeholder="Phone"
+              required
+              class="border w-full transition-all duration-500 outline-primary border-ash text-black placeholder:text-ash rounded-[5px] p-2.5 text-sm"
+            />
+          </div>
+          <textarea
+            required
+            placeholder="Please describe what you need.*"
+            class="border w-full resize-none transition-all h-[200px] duration-500 outline-primary border-ash text-black placeholder:text-ash rounded-[5px] p-2.5 text-sm"
+          ></textarea>
+        </div>
+        <button
+          type="submit"
+          class="bg-primary hover:bg-primary/80 cursor-pointer duration-500 transition-all py-2 px-6 text-white font-medium text-[10px] md:text-sm rounded-lg"
+        >
+          Send Now
+        </button>
+      </form>
+    </div>
+
+    <div class="w-full">
+      <div
+        class="w-full bg-white shadow-x shadow-zinc-200 rounded-lg lg:rounded-2xl p-4 lg:p-8 border-dashed border-2 border-primary/30 lg:w-[90%] mx-auto text-base"
+      >
+        <h6
+          class="text-primary quick text-xl lg:text-4xl py-1.5 font-medium lg:py-3"
+        >
+          Get in touch.
+        </h6>
+        <p class="quick text-sm">
+          At <strong class="text-primary">TenderBill,</strong> we value open
+          communication and are always ready to assist you. Whether you are a
+          supplier, buyer, or just exploring our platform, our team is here to
+          provide support and guidance
+        </p>
+        <div class="space-y-6 mt-5">
+          <div
+            class="flex items-center gap-2 md:gap-3"
+            *ngFor="let contact of contacts"
+          >
+            <div
+              class="bg-primary flex items-center justify-center size-[40px] md:size-[45px] rounded-md"
+            >
+              <i
+                [ngClass]="contact.icon"
+                style="font-size: 16px"
+                class="text-white"
+              ></i>
+            </div>
+            <div class="space-y-1">
+              <h6 class="font-semibold quick text-sm lg:text-base text-black">
+                {{ contact.title }}
+              </h6>
+              <p class="text-gray text-xs md:text-sm">{{ contact.content }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
