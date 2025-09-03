@@ -1,8 +1,8 @@
 <div
-  class="bg-[#4BBA5B] z-[600]  text-white cursor-pointer size-7 flex lg:hidden items-center justify-center rounded-full"
+  class="bg-[#4BBA5B] z-[600] text-white cursor-pointer size-7 flex lg:hidden items-center justify-center rounded-full"
   (click)="toggleMenu()"
 >
-  <i class="pi pi-bars " style="font-size: 10px"></i>
+  <i class="pi pi-bars" style="font-size: 10px"></i>
 </div>
 <div
   *ngIf="menuOpen"
@@ -15,7 +15,7 @@
   [ngClass]="menuOpen ? 'translate-x-0' : 'translate-x-full'"
 >
   <div class="p-3 mt-4 text-black">
-    <div class="flex items-center  w-full justify-between">
+    <div class="flex items-center w-full justify-between">
       <img
         class="w-[100px] object-center object-contain"
         src="assets/images/logo.png"
@@ -32,6 +32,7 @@
       <div class="flex-col flex gap-8">
         <ul class="flex flex-col gap-8">
           <li
+            (click)="toggleMenu()"
             class="text-xs hover:text-[#4BBA5B] cursor-pointer transition-all text-black font-medium"
             *ngFor="let button of buttons"
           >

@@ -5,7 +5,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DrawerModule } from 'primeng/drawer';
 import { AnimateOnScrollModule } from 'primeng/animateonscroll';
-
+import {NgxTypedJsModule} from 'ngx-typed-js';
 @NgModule({
   declarations: [FooterComponent],
   imports: [
@@ -15,6 +15,7 @@ import { AnimateOnScrollModule } from 'primeng/animateonscroll';
     ButtonModule,
     DrawerModule,
     AnimateOnScrollModule,
+    NgxTypedJsModule
   ],
   exports: [
     FooterComponent,
@@ -23,6 +24,7 @@ import { AnimateOnScrollModule } from 'primeng/animateonscroll';
     ButtonModule,
     DrawerModule,
     AnimateOnScrollModule,
+    NgxTypedJsModule
   ],
 })
 export class SharedModule {}
