@@ -19,6 +19,7 @@ import { ForgotPasswordComponent } from './account/forgot-password/forgot-passwo
 import { VerifyEmailComponent } from './account/verify-email/verify-email.component';
 import { NavBarComponent } from './landing-pages/nav-bar/nav-bar.component';
 import { SharedModule } from './Shared/shared.module';
+import { LayoutsModule } from './Layouts/layouts.module';
 
 @NgModule({
   declarations: [
@@ -28,7 +29,7 @@ import { SharedModule } from './Shared/shared.module';
     ForgotPasswordComponent,
     VerifyEmailComponent,
   ],
-  imports: [BrowserModule, AppRoutingModule, SharedModule],
+  imports: [BrowserModule, AppRoutingModule, SharedModule, LayoutsModule],
   providers: [
     provideAnimationsAsync(),
     providePrimeNG({

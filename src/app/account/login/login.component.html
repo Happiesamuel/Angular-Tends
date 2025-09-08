@@ -1,1 +1,60 @@
-<p>login works!</p>
+<form class="max-w-md w-full mx-auto">
+
+    <!-- Email -->
+    <div class="mb-[1.75rem]">
+        <label class="block inter  text-xs sm:text-sm font-medium text-black/70 mb-1">Email</label>
+        <input type="email" class="border w-full transition-all quick duration-500 outline-primary border-ash/40
+             text-black placeholder:text-ash rounded-[5px] 
+             p-2 sm:p-3 text-xs sm:text-sm" placeholder="Enter your email" />
+    </div>
+
+    <!-- Password -->
+    <div class="relative mb-[0.8rem]">
+        <label class="block inter  text-xs sm:text-sm font-medium text-black/70 mb-1">Password</label>
+        <input type="password" class="border w-full transition-all quick duration-500 outline-primary border-ash/40
+             text-black placeholder:text-ash rounded-[5px] 
+             p-2 sm:p-3 text-xs sm:text-sm pr-8 sm:pr-10" placeholder="Enter password" />
+        <!-- Eye Icon -->
+        <button type="button" class="absolute right-2 sm:right-3 top-8 sm:top-9 text-gray-500 hover:text-gray-700">
+            <i class="pi pi-eye"></i>
+        </button>
+    </div>
+
+    <!-- Remember me + Forgot password -->
+    <div class="flex items-center justify-between text-xs sm:text-sm mb-[1.75rem]">
+        <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="rounded border-gray-300 text-primary focus:ring-primary" />
+            <span class="text-gray-600 font-normal quick">Remember me</span>
+        </label>
+        <a routerLink="/authentication/forgot-password" class="text-primary hover:underline font-normal !italic quick">Forgot password?</a>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="w-full bg-primary text-white quick font-semibold 
+               py-2 sm:py-3 text-sm sm:text-base rounded-lg cursor-pointer
+               hover:bg-primary/80 transition-all mb-[1.75rem]">
+        Log In
+    </button>
+
+    <!-- Divider with OR -->
+    <div class="flex items-center gap-3 mb-[1.75rem]">
+        <hr class="flex-1 border-gray-300" />
+        <span class="text-gray-500 text-xs sm:text-sm quick">or</span>
+        <hr class="flex-1 border-gray-300" />
+    </div>
+
+    <!-- Google Login Button -->
+    <button type="button" class="w-full flex items-center justify-center gap-2 border border-primary rounded-lg 
+               py-2 sm:py-3 text-xs sm:text-sm font-normal text-primary  quick cursor-pointer
+               hover:bg-gray-50 transition mb-[1.75rem]">
+        <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google" class="w-4 h-4 sm:w-5 sm:h-5" />
+        Login with Google
+    </button>
+
+    <!-- Sign Up Link -->
+    <p class="text-center text-xs sm:text-sm text-gray-600 quick">
+        Don’t have an account?
+        <a routerLink="/account/sign-up" class="text-primary hover:underline font-normal">Sign up</a>
+    </p>
+
+</form>

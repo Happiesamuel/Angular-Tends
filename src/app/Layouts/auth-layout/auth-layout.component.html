@@ -1,1 +1,18 @@
-<p>auth-layout works!</p>
+<div class="flex min-h-screen bg-primary/20  lg:bg-transparent">
+    <div class="basis-1/2 fixed w-[50%] h-full  item-center justify-center  hidden lg:flex ">
+        <div class="relative  my-auto size-[98%] flex item-center justify-center">
+            <img src="/assets/images/auth.jpg" alt="img" class=" object-center object-cover rounded-2xl ">
+            <div class="absolute bottom-[5%] rounded-lg bg-black/10 backdrop-blur-md p-4 w-[92%]">
+                <h3 class="text-white font-semibold text-2xl">Hey There, Welcome to TenderBill</h3>
+                <p class="text-base  text-zinc-300">Get quotation prices quickly and easily.</p>
+            </div>
+        </div>
+    </div>
+    <div class="hidden lg:block w-[50%]"></div>
+    <div class="lg:basis-1/2 flex-1 flex justify-center items-center py-4">
+        <div class=" w-[90%] sm:w-[80%] md:w-[70%] flex flex-col gap-3">
+            <app-auth-header></app-auth-header>
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
