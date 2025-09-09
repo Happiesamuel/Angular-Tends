@@ -1,11 +1,100 @@
 import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-sign-up',
   standalone: false,
   templateUrl: './sign-up.component.html',
-  styleUrl: './sign-up.component.css'
+  styleUrl: './sign-up.component.css',
 })
 export class SignUpComponent {
+  signUpForm: FormGroup;
+  showPassword: boolean = false;
+  showConfirmPassword: boolean = false;
 
+  constructor(private form: FormBuilder) {
+    this.signUpForm = this.form.group(
+      {
+        name: ['', [Validators.required, Validators.minLength(4)]],
+        email: [
+          '',
+          [
+            Validators.required,
+            Validators.pattern(
+              /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+            ),
+          ],
+        ],
+        password: [null, [Validators.required, Validators.minLength(6)]],
+        confirmPassword: [null, [Validators.required, Validators.minLength(6)]],
+      },
+      { validators: this.confirmationPasswordValidator }
+    );
+  }
+
+  confirmationPasswordValidator(formGroup: FormGroup) {
+    const password = formGroup.get('password');
+    const confirmPassword = formGroup.get('confirmPassword');
+
+    if (!password || !confirmPassword) return null;
+
+    if (password.value !== confirmPassword.value) {
+      confirmPassword.setErrors({
+        ...confirmPassword.errors,
+        mismatch: true,
+      });
+    } else {
+      if (confirmPassword.hasError('mismatch')) {
+        const { mismatch, ...rest } = confirmPassword.errors || {};
+        confirmPassword.setErrors(Object.keys(rest).length ? rest : null);
+      }
+    }
+
+    return null;
+  }
+  focusFirstInvalidField() {
+    const invalidFocus: HTMLElement = document.querySelector(
+      'form .ng-invalid'
+    ) as HTMLElement;
+
+    if (invalidFocus) {
+      invalidFocus.focus();
+      invalidFocus.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }
+  }
+
+  onSubmit() {
+    if (this.signUpForm.valid) {
+      console.log(this.signUpForm.value);
+    } else {
+      this.signUpForm.markAllAsTouched();
+      this.focusFirstInvalidField();
+      return;
+    }
+  }
+
+  handleShowPassword(event: Event) {
+    event.preventDefault();
+    this.showPassword = !this.showPassword;
+  }
+  handleShowConfirmPassword(event: Event) {
+    event.preventDefault();
+    this.showConfirmPassword = !this.showConfirmPassword;
+  }
+
+  get name() {
+    return this.signUpForm.get('name');
+  }
+  get email() {
+    return this.signUpForm.get('email');
+  }
+  get password() {
+    return this.signUpForm.get('password');
+  }
+  get confirmPassword() {
+    return this.signUpForm.get('confirmPassword');
+  }
 }

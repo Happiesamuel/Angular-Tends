@@ -1,60 +1,133 @@
-<form class="max-w-md w-full mx-auto">
-
-    <!-- Email -->
-    <div class="mb-[1.75rem]">
-        <label class="block inter  text-xs sm:text-sm font-medium text-black/70 mb-1">Email</label>
-        <input type="email" class="border w-full transition-all quick duration-500 outline-primary border-ash/40
-             text-black placeholder:text-ash rounded-[5px] 
-             p-2 sm:p-3 text-xs sm:text-sm" placeholder="Enter your email" />
+<form
+  novalidate
+  [formGroup]="loginForm"
+  (ngSubmit)="onSubmit()"
+  class="max-w-md w-full space-y-4 mx-auto"
+>
+  <!-- Email -->
+  <div class="">
+    <label
+      [ngClass]="{
+        'text-red-500': email?.touched && email?.invalid
+      }"
+      class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1"
+      >Email Address</label
+    >
+    <input
+      type="email"
+      formControlName="email"
+      [ngClass]="{
+        'outline-red-500 border-red-500': email?.touched && email?.invalid
+      }"
+      class="border w-full transition-all quick duration-500 outline-primary border-ash/40 text-black/70 placeholder:text-ash rounded-[5px] p-2.5 sm:p-2 text-xs sm:text-sm"
+      placeholder="Enter your email"
+    />
+    <div
+      class="text-red-500 text-xs pt-1"
+      *ngIf="email?.touched && email?.invalid"
+    >
+      <span class="quick" *ngIf="email?.errors?.['required']"
+        >Email is required</span
+      >
+      <span class="quick" *ngIf="email?.errors?.['pattern']">
+        Please provide a valid email
+      </span>
     </div>
+  </div>
 
-    <!-- Password -->
-    <div class="relative mb-[0.8rem]">
-        <label class="block inter  text-xs sm:text-sm font-medium text-black/70 mb-1">Password</label>
-        <input type="password" class="border w-full transition-all quick duration-500 outline-primary border-ash/40
-             text-black placeholder:text-ash rounded-[5px] 
-             p-2 sm:p-3 text-xs sm:text-sm pr-8 sm:pr-10" placeholder="Enter password" />
-        <!-- Eye Icon -->
-        <button type="button" class="absolute right-2 sm:right-3 top-8 sm:top-9 text-gray-500 hover:text-gray-700">
-            <i class="pi pi-eye"></i>
-        </button>
-    </div>
-
-    <!-- Remember me + Forgot password -->
-    <div class="flex items-center justify-between text-xs sm:text-sm mb-[1.75rem]">
-        <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" class="rounded border-gray-300 text-primary focus:ring-primary" />
-            <span class="text-gray-600 font-normal quick">Remember me</span>
-        </label>
-        <a routerLink="/authentication/forgot-password" class="text-primary hover:underline font-normal !italic quick">Forgot password?</a>
-    </div>
-
-    <!-- Submit Button -->
-    <button type="submit" class="w-full bg-primary text-white quick font-semibold 
-               py-2 sm:py-3 text-sm sm:text-base rounded-lg cursor-pointer
-               hover:bg-primary/80 transition-all mb-[1.75rem]">
-        Log In
+  <!-- Password -->
+  <div class="relative">
+    <label
+      [ngClass]="{
+        'text-red-500': password?.touched && password?.invalid
+      }"
+      class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1"
+      >Password</label
+    >
+    <input
+      [type]="showPassword ? 'text' : 'password'"
+      formControlName="password"
+      class="border w-full transition-all quick duration-500 outline-primary border-ash/40 text-black/70 placeholder:text-ash rounded-[5px] p-2.5 sm:p-2 text-xs sm:text-sm pr-8 sm:pr-10"
+      placeholder="Enter password"
+      [ngClass]="{
+        'outline-red-500 border-red-500': password?.touched && password?.invalid
+      }"
+    />
+    <!-- Eye Icon -->
+    <button
+      type="button"
+      (mousedown)="handleShowPassword($event)"
+      class="absolute right-2 sm:right-3 top-8 sm:top-9 text-gray-500 hover:text-gray-700 cursor-pointer"
+    >
+      <i class="pi pi-eye"></i>
     </button>
-
-    <!-- Divider with OR -->
-    <div class="flex items-center gap-3 mb-[1.75rem]">
-        <hr class="flex-1 border-gray-300" />
-        <span class="text-gray-500 text-xs sm:text-sm quick">or</span>
-        <hr class="flex-1 border-gray-300" />
+    <div
+      class="text-red-500 text-xs pt-1"
+      *ngIf="password?.touched && password?.invalid"
+    >
+      <span class="quick" *ngIf="password?.errors?.['required']"
+        >Password is required</span
+      >
+      <span class="quick" *ngIf="password?.errors?.['minlength']">
+        Password must be at least 6 characters
+      </span>
     </div>
+  </div>
 
-    <!-- Google Login Button -->
-    <button type="button" class="w-full flex items-center justify-center gap-2 border border-primary rounded-lg 
-               py-2 sm:py-3 text-xs sm:text-sm font-normal text-primary  quick cursor-pointer
-               hover:bg-gray-50 transition mb-[1.75rem]">
-        <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google" class="w-4 h-4 sm:w-5 sm:h-5" />
-        Login with Google
-    </button>
+  <!-- Remember me + Forgot password -->
+  <div
+    class="flex items-center justify-between text-xs sm:text-sm mb-[1.75rem]"
+  >
+    <label class="flex items-center gap-2 cursor-pointer">
+      <input
+        type="checkbox"
+        class="rounded border-gray-300 accent-primary text-primary focus:ring-primary"
+      />
+      <span class="text-gray-600 font-normal quick">Remember me</span>
+    </label>
+    <a
+      routerLink="/authentication/forgot-password"
+      class="text-primary hover:underline font-normal !italic quick"
+      >Forgot password?</a
+    >
+  </div>
 
-    <!-- Sign Up Link -->
-    <p class="text-center text-xs sm:text-sm text-gray-600 quick">
-        Don’t have an account?
-        <a routerLink="/account/sign-up" class="text-primary hover:underline font-normal">Sign up</a>
-    </p>
+  <!-- Submit Button -->
+  <button
+    type="submit"
+    [disabled]="loginForm.invalid"
+    class="w-full bg-primary text-white quick font-semibold py-2 sm:py-2.5 text-sm sm:text-base rounded-lg cursor-pointer hover:bg-primary/80 transition-all mb-[1.75rem]"
+  >
+    Log In
+  </button>
 
+  <!-- Divider with OR -->
+  <div class="flex items-center gap-3 mb-[1.75rem]">
+    <hr class="flex-1 border-gray-300" />
+    <span class="text-gray-500 text-xs sm:text-sm quick">or</span>
+    <hr class="flex-1 border-gray-300" />
+  </div>
+
+  <!-- Google Login Button -->
+  <button
+    type="button"
+    class="w-full flex items-center justify-center gap-2 border border-primary rounded-lg py-2 sm:py-3 text-xs sm:text-sm font-normal text-primary quick cursor-pointer hover:bg-gray-50 transition mb-[1.75rem]"
+  >
+    <img
+      src="https://www.svgrepo.com/show/355037/google.svg"
+      alt="Google"
+      class="w-4 h-4 sm:w-5 sm:h-5"
+    />
+    Login with Google
+  </button>
+
+  <!-- Sign Up Link -->
+  <p class="text-center text-xs sm:text-sm text-gray-600 quick">
+    Don’t have an account?
+    <a
+      routerLink="/account/sign-up"
+      class="text-primary hover:underline font-normal"
+      >Sign up</a
+    >
+  </p>
 </form>
