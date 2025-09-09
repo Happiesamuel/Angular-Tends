@@ -1,0 +1,78 @@
+<section
+  id="home"
+  class="pt-16 hero bg-primary/10 min-h-[700px] md:min-h-[800px] lg:min-h-[700px] flex items-center justify-center flex-col text-white"
+>
+  <div class="max-w-[1550px] w-full px-2.5 md:px-4 lg:px-20 mx-auto">
+    <div class="flex flex-col lg:flex-row w-full gap-16 items-center justify-center">
+      <div class="w-full">
+        <div class="mx-auto px-2.5 lg:pl-12 w-full">
+          <ngx-typed-js
+            [shuffle]="true"
+            [typeSpeed]="100"
+            [backSpeed]="100"
+            [showCursor]="false"
+            [loop]="true"
+            [strings]="[
+              'Simplifying Tenders, Empowering Businesses',
+              'Smart Bidding, Stronger Results',
+              'Effortless Tenders, Maximum immpact',
+              'Clarity in Quotes, Confidence in Business',
+              'Winning Tenders, Made Simple'
+            ]"
+          >
+            <h3
+              pAnimateOnScroll
+              enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000"
+              leaveClass="animate-leave fade-out-0"
+              class="typing inter md:mt-8 text-black lg:mt-12 text-2xl md:text-4xl lg:text-[42px] lg:leading-[55px] text-cente font-bold"
+            ></h3>
+          </ngx-typed-js>
+
+          <p
+            pAnimateOnScroll
+            enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000"
+            leaveClass="animate-leave fade-out-0"
+            class="text-black font-medium text-xs md:text-sm lg:text-base quick lg:w-[90%] text-cente pt-2 lg:pt-4 xl:pt-6 mx-aut"
+          >
+            Tenderbill helps organizations discover, manage, and win more bids
+            with ease. Stay ahead of competition with smart tools for
+            procurement and contract management.
+          </p>
+          <div
+            pAnimateOnScroll
+            enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000"
+            leaveClass="animate-leave fade-out-0"
+            class="flex items-center gap-4 pt-4 xl:pt-8"
+          >
+            <button
+              class="bg-primary hover:bg-primary/80 cursor-pointer duration-500 transition-all py-2 px-4 text-white font-medium text-[10px] md:text-sm rounded-lg"
+            >
+              Get Started Today
+            </button>
+            <button
+              class="bg-primary hover:bg-primary/80 cursor-pointer duration-500 transition-all py-2 px-4 text-white font-medium text-[10px] md:text-sm rounded-lg"
+            >
+              Subscription Plans
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div pAnimateOnScroll enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000" class="w-full lg:flex items-center hidden justify-center relative">
+        <img
+          *ngFor="let img of images; let i = index"
+          [src]="img"
+          class="object-center object-contain w-full lg:w-[70%] lg:absolute transition-opacity duration-1000"
+          [class.opacity-100]="i === currentImage"
+          [class.opacity-0]="i !== currentImage"
+        />
+      </div>
+      <div class="w-full flex lg:hidden items-center  justify-center relative">
+        <img
+          [src]="images.at(currentImage)"
+          class="object-center object-contain w-[80%]  md:w-[70%] lg:absolute transition-opacity duration-1000"
+        />
+      </div>
+    </div>
+  </div>
+</section>

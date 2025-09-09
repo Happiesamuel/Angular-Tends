@@ -1,0 +1,66 @@
+<section class="background h-full !bg-white py-12">
+  <h3 class="text-primary inter text-base text-center">FAQs</h3>
+  <p
+    class="relative after:content-[''] after:block after:w-16 after:h-[2px] after:bg-primary after:mx-auto after:mt-2 quick text-primary text-center text-xl md:text-2xl lg:text-3xl font-semibold"
+  >
+    Frequently asked questions
+  </p>
+  <p
+    class="quick font-medium text-black text-xs md:text-sm text-center mt-4 px-4"
+  >
+    These are the most commonly asked questions about
+    <strong class="text-primary">Tenderbill</strong>.
+    <br class="hidden md:block" />
+    Can't find what you're looking for?
+    <span class="underline cursor-pointer">Chat to our friendly team!</span>
+  </p>
+
+  <div
+    class="text-center mt-8 mb-6 flex items-center justify-center gap-2 md:gap-3"
+  >
+    <button
+      (click)="handleClick(button)"
+      [ngClass]="{
+        'bg-primary text-white ': activeButton === button,
+        'bg-primary/10': activeButton !== button
+      }"
+      class="border border-primary px-4 py-1 text-xs md:text-sm cursor-pointer quick font-medium rounded-full"
+      *ngFor="let button of buttons"
+    >
+      {{ button }}
+    </button>
+  </div>
+
+  <div pAnimateOnScroll enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000" class="mx-auto max-w-[90%] md:max-w-[65%] lg:max-w-[55%]">
+    <div
+      *ngFor="let faq of displayedFaq; let o = odd; let e = even; let i = index"
+      class="rounded-lg overflow-hidden mb-2 border border-primary/50"
+    >
+      <button
+        (click)="toggle(i)"
+        [ngClass]="{
+          'bg-primary/10': o,
+          'bg-primary/30': e
+        }"
+        class="flex justify-between cursor-pointer items-center w-full px-4 py-3 inter font-semibold text-left"
+      >
+        <span class="inter text-sm md:text-base text-black/85">{{
+          faq.question
+        }}</span>
+        <i
+          class="pi"
+          [ngClass]="openIndex === i ? 'pi-angle-up' : 'pi-angle-down'"
+        ></i>
+      </button>
+
+      <div
+        class="px-4 overflow-hidden transition-all duration-500"
+        [style.maxHeight]="openIndex === i ? '500px' : '0px'"
+      >
+        <p class="py-2 text-xs quick md:text-sm font-medium">
+          {{ faq.answer }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+.background {
+  background: conic-gradient(
+    from 180deg at center,
+    #4bba5b,
+    #7ed957,
+    #2e8b47,
+    #4bba5b
+  );
+}

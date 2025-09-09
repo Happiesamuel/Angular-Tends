@@ -1,0 +1,42 @@
+<section id="services" class="h-full !bg-white pt-16 py-12">
+  <div class="mx-auto w-full max-w-[1550px] px-2.5 md:px-4 lg:px-20">
+    <h3 class="text-primary inter text-base text-center">SERVICES</h3>
+    <p
+      class="relative after:content-[''] after:block after:w-16 after:h-[2px] after:bg-primary after:mx-auto after:mt-2 quick text-primary text-center text-xl md:text-2xl lg:text-3xl font-semibold"
+    >
+      Our Core Services
+    </p>
+
+    <p class="text-center quick font-medium pt-4 px-4">
+      At Tender Bill, we provide all-in-one tools to simplify procurement,<br
+        class="hidden md:block"
+      />
+      strengthen supplier connections, and streamline communication.
+    </p>
+    <div
+      class="max-w-[85%] md:max-w-[75%] lg:max-w-[70%] mx-auto grid-cols-1 mt-10 gap-6 md:gap- grid md:grid-cols-2 lg:grid-cols-3"
+    >
+      <div
+        [ngClass]="{
+          'bg-primary/20': o,
+          'bg-primary/40': e
+        }"
+        pAnimateOnScroll
+        enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000"
+        leaveClass="animate-leave fade-out-0"
+        *ngFor="let service of services; let o = odd; let e = even"
+        class="p-4 rounded-xl mx-auto max-w-[300px] space-y-1 border border-primary/20"
+      >
+        <div
+          class="bg-primary rounded-full text-white size-7 flex items-center justify-center"
+        >
+          <i style="font-size: 12px" [ngClass]="service.icon"></i>
+        </div>
+        <h5 class="text-sm lg:text-base font-medium">{{ service.title }}</h5>
+        <p class="quick text-xs md:text-sm font-medium">
+          {{ service.content }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

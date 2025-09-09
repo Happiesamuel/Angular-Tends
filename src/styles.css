@@ -12,6 +12,9 @@
   --ash: #aeaeae;
   --gray: #565656;
 }
+html{
+  scroll-behavior: smooth;
+}
 
 *,
 body {
