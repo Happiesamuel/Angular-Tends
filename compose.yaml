@@ -11,6 +11,7 @@ services:
   frontend:
     build:
       context: .
+      dockerfile: Dockerfile
     container_name: tender-bill-frontend
     environment:
       NODE_ENV: production
