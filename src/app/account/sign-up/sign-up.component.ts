@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-sign-up',
@@ -9,10 +10,11 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 })
 export class SignUpComponent {
   signUpForm: FormGroup;
+  isSubmitting: boolean = false;
   showPassword: boolean = false;
   showConfirmPassword: boolean = false;
 
-  constructor(private form: FormBuilder) {
+  constructor(private form: FormBuilder, private authService: AuthService) {
     this.signUpForm = this.form.group(
       {
         firstName: ['', [Validators.required, Validators.minLength(4)]],
@@ -77,7 +79,18 @@ export class SignUpComponent {
 
   onSubmit() {
     if (this.signUpForm.valid) {
-      console.log(this.signUpForm.value);
+      this.isSubmitting = true;
+      const { confirmPassword, ...rest } = this.signUpForm.value;
+      const data = { ...rest, userType: 1 };
+      this.authService
+        .registerUser(data)
+        .subscribe({
+          next: (res) => console.log(' Registered:', res),
+          error: (err) => console.error(' Error:', err),
+        })
+        .add(() => {
+          this.isSubmitting = false;
+        });
     } else {
       this.signUpForm.markAllAsTouched();
       this.focusFirstInvalidField();

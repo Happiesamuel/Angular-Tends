@@ -4,7 +4,7 @@ import { FooterComponent } from './footer/footer.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DrawerModule } from 'primeng/drawer';
-import { AnimateOnScrollModule } from 'primeng/animateonscroll';
+import { AnimateOnScrollModule } from 'primeng/animateonscroll'; 
 import {NgxTypedJsModule} from 'ngx-typed-js';
 @NgModule({
   declarations: [FooterComponent],

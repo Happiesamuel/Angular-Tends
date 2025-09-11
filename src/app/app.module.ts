@@ -20,6 +20,7 @@ import { VerifyEmailComponent } from './account/verify-email/verify-email.compon
 import { NavBarComponent } from './landing-pages/nav-bar/nav-bar.component';
 import { SharedModule } from './Shared/shared.module';
 import { LayoutsModule } from './Layouts/layouts.module';
+import { provideHttpClient } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -32,6 +33,7 @@ import { LayoutsModule } from './Layouts/layouts.module';
   imports: [BrowserModule, AppRoutingModule, SharedModule, LayoutsModule],
   providers: [
     provideAnimationsAsync(),
+    provideHttpClient(),
     providePrimeNG({
       theme: {
         preset: Lara,

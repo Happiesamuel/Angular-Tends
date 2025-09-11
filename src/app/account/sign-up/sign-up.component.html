@@ -230,10 +230,10 @@
   <!-- Submit Button -->
   <button
     type="submit"
-    [disabled]="signUpForm.invalid"
+    [disabled]="signUpForm.invalid || isSubmitting"
     class="w-full bg-primary text-white quick font-semibold cursor-pointer py-2 sm:py-2 text-sm sm:text-base rounded-lg hover:bg-primary/80 transition-all"
   >
-    Create Account
+    {{ isSubmitting ? "Creating..." : "Create Account" }}
   </button>
 
   <!-- Divider with OR -->

@@ -95,10 +95,10 @@
   <!-- Submit Button -->
   <button
     type="submit"
-    [disabled]="loginForm.invalid"
+    [disabled]="loginForm.invalid || isSubmitting"
     class="w-full bg-primary text-white quick font-semibold py-2 sm:py-2.5 text-sm sm:text-base rounded-lg cursor-pointer hover:bg-primary/80 transition-all mb-[1.75rem]"
   >
-    Log In
+    {{ isSubmitting ? "Logging in..." : "Log in" }}
   </button>
 
   <!-- Divider with OR -->

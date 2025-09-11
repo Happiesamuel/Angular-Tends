@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -9,10 +10,11 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 })
 export class LoginComponent {
   loginForm: FormGroup;
+  isSubmitting: boolean = false;
   showPassword: boolean = false;
   showConfirmPassword: boolean = false;
 
-  constructor(private form: FormBuilder) {
+  constructor(private form: FormBuilder, private authService: AuthService) {
     this.loginForm = this.form.group({
       email: [
         '',
@@ -43,7 +45,17 @@ export class LoginComponent {
 
   onSubmit() {
     if (this.loginForm.valid) {
-      console.log(this.loginForm.value);
+      this.isSubmitting = true;
+
+      this.authService
+        .loginUser(this.loginForm.value)
+        .subscribe({
+          next: (res) => console.log(' Registered:', res),
+          error: (err) => console.error(' Error:', err),
+        })
+        .add(() => {
+          this.isSubmitting = false;
+        });
     } else {
       this.loginForm.markAllAsTouched();
       this.focusFirstInvalidField();
