@@ -9,15 +9,16 @@
     <label
       class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1"
       [ngClass]="{
-        'text-red-500': name?.touched && name?.invalid
+        'text-red-500': firstName?.touched && firstName?.invalid
       }"
-      >Full Name</label
+      >Firstname</label
     >
     <input
       type="text"
-      formControlName="name"
+      formControlName="firstName"
       [ngClass]="{
-        'outline-red-500 border-red-500': name?.touched && name?.invalid
+        'outline-red-500 border-red-500':
+          firstName?.touched && firstName?.invalid
       }"
       class="border w-full transition-all quick duration-500 outline-primary border-ash/40 text-black/70 placeholder:text-ash rounded-[5px] p-2.5 sm:p-2 text-xs sm:text-sm"
       placeholder="Enter your full name"
@@ -25,13 +26,43 @@
 
     <div
       class="text-red-500 text-xs pt-1"
-      *ngIf="name?.touched && name?.invalid"
+      *ngIf="firstName?.touched && firstName?.invalid"
     >
-      <span class="quick" *ngIf="name?.errors?.['required']"
-        >Fullname is required</span
+      <span class="quick" *ngIf="firstName?.errors?.['required']"
+        >Firstname is required</span
       >
-      <span class="quick" *ngIf="name?.errors?.['minlength']">
-        Name must be at least 4 characters
+      <span class="quick" *ngIf="firstName?.errors?.['minlength']">
+        Firstname must be at least 4 characters
+      </span>
+    </div>
+  </div>
+  <div class="">
+    <label
+      class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1"
+      [ngClass]="{
+        'text-red-500': lastName?.touched && lastName?.invalid
+      }"
+      >Lastname</label
+    >
+    <input
+      type="text"
+      formControlName="lastName"
+      [ngClass]="{
+        'outline-red-500 border-red-500': lastName?.touched && lastName?.invalid
+      }"
+      class="border w-full transition-all quick duration-500 outline-primary border-ash/40 text-black/70 placeholder:text-ash rounded-[5px] p-2.5 sm:p-2 text-xs sm:text-sm"
+      placeholder="Enter your full name"
+    />
+
+    <div
+      class="text-red-500 text-xs pt-1"
+      *ngIf="lastName?.touched && lastName?.invalid"
+    >
+      <span class="quick" *ngIf="lastName?.errors?.['required']"
+        >Lastname is required</span
+      >
+      <span class="quick" *ngIf="lastName?.errors?.['minlength']">
+        Lastname must be at least 4 characters
       </span>
     </div>
   </div>

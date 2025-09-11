@@ -15,7 +15,8 @@ export class SignUpComponent {
   constructor(private form: FormBuilder) {
     this.signUpForm = this.form.group(
       {
-        name: ['', [Validators.required, Validators.minLength(4)]],
+        firstName: ['', [Validators.required, Validators.minLength(4)]],
+        lastName: ['', [Validators.required, Validators.minLength(4)]],
         email: [
           '',
           [
@@ -85,8 +86,11 @@ export class SignUpComponent {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
 
-  get name() {
-    return this.signUpForm.get('name');
+  get firstName() {
+    return this.signUpForm.get('firstName');
+  }
+  get lastName() {
+    return this.signUpForm.get('lastName');
   }
   get email() {
     return this.signUpForm.get('email');
