@@ -26,7 +26,15 @@ export class SignUpComponent {
             ),
           ],
         ],
-        password: [null, [Validators.required, Validators.minLength(6)]],
+        password: [
+          null,
+          [
+            Validators.required,
+            Validators.minLength(6),
+            Validators.pattern(/^(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).+$/),
+          ],
+        ],
+
         confirmPassword: [null, [Validators.required, Validators.minLength(6)]],
       },
       { validators: this.confirmationPasswordValidator }

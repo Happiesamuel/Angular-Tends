@@ -128,11 +128,35 @@
       class="text-red-500 text-xs pt-1"
       *ngIf="password?.touched && password?.invalid"
     >
-      <span class="quick" *ngIf="password?.errors?.['required']"
-        >Password is required</span
+      <span
+        class="quick"
+        *ngIf="password?.touched && password?.errors?.['required']"
       >
-      <span class="quick" *ngIf="password?.errors?.['minlength']">
+        Password is required
+      </span>
+
+      <span
+        class="quick"
+        *ngIf="
+          password?.touched &&
+          !password?.errors?.['required'] &&
+          password?.errors?.['minlength']
+        "
+      >
         Password must be at least 6 characters
+      </span>
+
+      <span
+        class="quick"
+        *ngIf="
+          password?.touched &&
+          !password?.errors?.['required'] &&
+          !password?.errors?.['minlength'] &&
+          password?.errors?.['pattern']
+        "
+      >
+        Password must contain at least one uppercase letter and one special
+        character
       </span>
     </div>
   </div>
