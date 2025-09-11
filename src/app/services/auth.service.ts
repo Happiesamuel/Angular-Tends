@@ -17,8 +17,7 @@ export class AuthService {
       'Content-Type': 'application/json',
       Accept: '*/*',
     });
-    console.log(data, 'big');
-    return this.http.post(`${this.baseUrl}/api/Auth/register`, data, {
+    return this.http.post(`/api/Auth/register`, data, {
       headers,
     });
   }
@@ -27,8 +26,8 @@ export class AuthService {
       'Content-Type': 'application/json',
       Accept: '*/*',
     });
-    console.log(`${this.baseUrl}/api/Auth/login`, data);
-    return this.http.post(`${this.baseUrl}/api/Auth/login`, data, {
+    
+    return this.http.post(`/api/Auth/login`, data, {
       headers,
     });
   }
