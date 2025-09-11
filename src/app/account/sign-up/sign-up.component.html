@@ -1,79 +1,272 @@
-<form class="max-w-md w-full mx-auto space-y-5">
+<form
+  novalidate
+  [formGroup]="signUpForm"
+  (ngSubmit)="onSubmit()"
+  class="max-w-md w-full mx-auto space-y-4"
+>
+  <!-- Full Name -->
+  <div class="">
+    <label
+      class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1"
+      [ngClass]="{
+        'text-red-500': firstName?.touched && firstName?.invalid
+      }"
+      >Firstname</label
+    >
+    <input
+      type="text"
+      formControlName="firstName"
+      [ngClass]="{
+        'outline-red-500 border-red-500':
+          firstName?.touched && firstName?.invalid
+      }"
+      class="border w-full transition-all quick duration-500 outline-primary border-ash/40 text-black/70 placeholder:text-ash rounded-[5px] p-2.5 sm:p-2 text-xs sm:text-sm"
+      placeholder="Enter your full name"
+    />
 
-    <!-- Full Name -->
-    <div class="">
-        <label class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1">Full Name</label>
-        <input type="text" class="border w-full transition-all quick duration-500 outline-primary border-ash/40
-             text-black/70 placeholder:text-ash rounded-[5px] 
-             p-2.5 sm:p-2 text-xs sm:text-sm" placeholder="Enter your full name" />
+    <div
+      class="text-red-500 text-xs pt-1"
+      *ngIf="firstName?.touched && firstName?.invalid"
+    >
+      <span class="quick" *ngIf="firstName?.errors?.['required']"
+        >Firstname is required</span
+      >
+      <span class="quick" *ngIf="firstName?.errors?.['minlength']">
+        Firstname must be at least 4 characters
+      </span>
     </div>
+  </div>
+  <div class="">
+    <label
+      class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1"
+      [ngClass]="{
+        'text-red-500': lastName?.touched && lastName?.invalid
+      }"
+      >Lastname</label
+    >
+    <input
+      type="text"
+      formControlName="lastName"
+      [ngClass]="{
+        'outline-red-500 border-red-500': lastName?.touched && lastName?.invalid
+      }"
+      class="border w-full transition-all quick duration-500 outline-primary border-ash/40 text-black/70 placeholder:text-ash rounded-[5px] p-2.5 sm:p-2 text-xs sm:text-sm"
+      placeholder="Enter your full name"
+    />
 
-    <!-- Email -->
-    <div class="">
-        <label class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1">Email Address</label>
-        <input type="email" class="border w-full transition-all quick duration-500 outline-primary border-ash/40
-             text-black/70 placeholder:text-ash rounded-[5px] 
-             p-2.5 sm:p-2 text-xs sm:text-sm" placeholder="Enter your email" />
+    <div
+      class="text-red-500 text-xs pt-1"
+      *ngIf="lastName?.touched && lastName?.invalid"
+    >
+      <span class="quick" *ngIf="lastName?.errors?.['required']"
+        >Lastname is required</span
+      >
+      <span class="quick" *ngIf="lastName?.errors?.['minlength']">
+        Lastname must be at least 4 characters
+      </span>
     </div>
+  </div>
 
-    <!-- Password -->
-    <div class="relative ">
-        <label class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1">Password</label>
-        <input type="password" class="border w-full transition-all quick duration-500 outline-primary border-ash/40
-             text-black/70 placeholder:text-ash rounded-[5px] 
-             p-2.5 sm:p-2 text-xs sm:text-sm pr-8 sm:pr-10" placeholder="Enter password" />
-        <!-- Eye Icon -->
-        <button type="button" class="absolute right-2 sm:right-3 top-8 sm:top-9 text-gray-500 hover:text-gray-700">
-            <i class="pi pi-eye"></i>
-        </button>
+  <!-- Email -->
+  <div class="">
+    <label
+      [ngClass]="{
+        'text-red-500': email?.touched && email?.invalid
+      }"
+      class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1"
+      >Email Address</label
+    >
+    <input
+      type="email"
+      formControlName="email"
+      [ngClass]="{
+        'outline-red-500 border-red-500': email?.touched && email?.invalid
+      }"
+      class="border w-full transition-all quick duration-500 outline-primary border-ash/40 text-black/70 placeholder:text-ash rounded-[5px] p-2.5 sm:p-2 text-xs sm:text-sm"
+      placeholder="Enter your email"
+    />
+    <div
+      class="text-red-500 text-xs pt-1"
+      *ngIf="email?.touched && email?.invalid"
+    >
+      <span class="quick" *ngIf="email?.errors?.['required']"
+        >Email is required</span
+      >
+      <span class="quick" *ngIf="email?.errors?.['pattern']">
+        Please provide a valid email
+      </span>
     </div>
+  </div>
 
-    <!-- Confirm Password -->
-    <div class="relative ">
-        <label class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1">Confirm Password</label>
-        <input type="password" class="border w-full transition-all quick duration-500 outline-primary border-ash/40
-             text-black/70 placeholder:text-ash rounded-[5px] 
-             p-2.5 sm:p-2 text-xs sm:text-sm pr-8 sm:pr-10" placeholder="Confirm password" />
-        <!-- Eye Icon -->
-        <button type="button" class="absolute right-2 sm:right-3 top-8 sm:top-9 text-gray-500 hover:text-gray-700">
-            <i class="pi pi-eye"></i>
-        </button>
-        <!-- Already Have An account -->
-        <div class="flex items-center justify-end text-xs sm:text-sm mt-[.4rem]">
-            <a routerLink="/account/login" class="text-primary hover:underline font-normal !italic quick">Already a Member ? Log In</a>
+  <!-- Password -->
+  <div class="relative">
+    <label
+      [ngClass]="{
+        'text-red-500': password?.touched && password?.invalid
+      }"
+      class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1"
+      >Password</label
+    >
+    <input
+      [type]="showPassword ? 'text' : 'password'"
+      formControlName="password"
+      class="border w-full transition-all quick duration-500 outline-primary border-ash/40 text-black/70 placeholder:text-ash rounded-[5px] p-2.5 sm:p-2 text-xs sm:text-sm pr-8 sm:pr-10"
+      placeholder="Enter password"
+      [ngClass]="{
+        'outline-red-500 border-red-500': password?.touched && password?.invalid
+      }"
+    />
+    <!-- Eye Icon -->
+    <button
+      type="button"
+      (mousedown)="handleShowPassword($event)"
+      class="absolute right-2 sm:right-3 top-8 sm:top-9 text-gray-500 hover:text-gray-700 cursor-pointer"
+    >
+      <i class="pi pi-eye"></i>
+    </button>
+    <div
+      class="text-red-500 text-xs pt-1"
+      *ngIf="password?.touched && password?.invalid"
+    >
+      <span
+        class="quick"
+        *ngIf="password?.touched && password?.errors?.['required']"
+      >
+        Password is required
+      </span>
+
+      <span
+        class="quick"
+        *ngIf="
+          password?.touched &&
+          !password?.errors?.['required'] &&
+          password?.errors?.['minlength']
+        "
+      >
+        Password must be at least 6 characters
+      </span>
+
+      <span
+        class="quick"
+        *ngIf="
+          password?.touched &&
+          !password?.errors?.['required'] &&
+          !password?.errors?.['minlength'] &&
+          password?.errors?.['pattern']
+        "
+      >
+        Password must contain at least one uppercase letter and one special
+        character
+      </span>
+    </div>
+  </div>
+
+  <!-- Confirm Password -->
+  <div class="relative">
+    <label
+      [ngClass]="{
+        'text-red-500': confirmPassword?.touched && confirmPassword?.invalid
+      }"
+      class="block inter text-xs sm:text-sm font-medium text-black/70 mb-1"
+      >Confirm Password</label
+    >
+    <input
+      [type]="showConfirmPassword ? 'text' : 'password'"
+      formControlName="confirmPassword"
+      [ngClass]="{
+        'outline-red-500 border-red-500':
+          confirmPassword?.touched && confirmPassword?.invalid
+      }"
+      class="border w-full transition-all quick duration-500 outline-primary border-ash/40 text-black/70 placeholder:text-ash rounded-[5px] p-2.5 sm:p-2 text-xs sm:text-sm pr-8 sm:pr-10"
+      placeholder="Confirm password"
+    />
+    <!-- Eye Icon -->
+    <button
+      type="button"
+      (mousedown)="handleShowConfirmPassword($event)"
+      class="absolute right-2 sm:right-3 top-8 sm:top-9 text-gray-500 hover:text-gray-700 cursor-pointer"
+    >
+      <i class="pi pi-eye"></i>
+    </button>
+    <!-- Already Have An account -->
+    <div class="flex items-center justify-between text-xs sm:text-sm pt-1">
+      <div
+        *ngIf="
+          confirmPassword?.touched && confirmPassword?.invalid;
+          then show;
+          else empty
+        "
+      ></div>
+
+      <ng-template #empty>
+        <div class=""></div>
+      </ng-template>
+
+      <ng-template class="text-red-500 text-xs" #show>
+        <div
+          class="text-red-500 text-xs"
+          *ngIf="confirmPassword?.touched && confirmPassword?.invalid"
+        >
+          <!-- <span class="quick" *ngIf="confirmPassword?.errors?.['required']"
+            >Confirm Password is required</span
+          > -->
+          <!-- <span class="quick" *ngIf="confirmPassword?.errors?.['minlength']">
+            Confirm Password must be at least 6 characters
+          </span> -->
+          <span class="quick" *ngIf="confirmPassword?.errors?.['mismatch']">
+            Passwords do not match
+          </span>
         </div>
+      </ng-template>
+
+      <a
+        routerLink="/account/login"
+        class="text-primary hover:underline text-xs font-normal !italic quick"
+        >Already a Member ? Log In</a
+      >
     </div>
+  </div>
 
+  <!-- Submit Button -->
+  <button
+    type="submit"
+    [disabled]="signUpForm.invalid"
+    class="w-full bg-primary text-white quick font-semibold cursor-pointer py-2 sm:py-2 text-sm sm:text-base rounded-lg hover:bg-primary/80 transition-all"
+  >
+    Create Account
+  </button>
 
+  <!-- Divider with OR -->
+  <div class="flex items-center gap-3">
+    <hr class="flex-1 border-gray-300" />
+    <span class="quick" class="text-gray-500 text-xs sm:text-sm quick">or</span>
+    <hr class="flex-1 border-gray-300" />
+  </div>
 
-    <!-- Submit Button -->
-    <button type="submit" class="w-full bg-primary text-white quick font-semibold  cursor-pointer
-               py-2 sm:py-2 text-sm sm:text-base rounded-lg 
-               hover:bg-primary/80 transition-all ">
-        Create Account
-    </button>
+  <!-- Google Login Button -->
+  <button
+    type="button"
+    class="w-full flex items-center justify-center gap-2 border border-primary rounded-lg py-2 sm:py-2 text-xs sm:text-sm font-normal text-primary quick cursor-pointerj hover:bg-gray-50 transition"
+  >
+    <img
+      src="https://www.svgrepo.com/show/355037/google.svg"
+      alt="Google"
+      class="w-4 h-4 sm:w-5 sm:h-5"
+    />
+    Sign up with Google
+  </button>
 
-    <!-- Divider with OR -->
-    <div class="flex items-center gap-3 ">
-        <hr class="flex-1 border-gray-300" />
-        <span class="text-gray-500 text-xs sm:text-sm quick">or</span>
-        <hr class="flex-1 border-gray-300" />
-    </div>
-
-    <!-- Google Login Button -->
-    <button type="button" class="w-full flex items-center justify-center gap-2 border border-primary rounded-lg 
-               py-2 sm:py-2 text-xs sm:text-sm font-normal text-primary quick cursor-pointerj
-               hover:bg-gray-50 transition ">
-        <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google" class="w-4 h-4 sm:w-5 sm:h-5" />
-        Sign up with Google
-    </button>
-
-    <!-- Terms & Privacy -->
-    <p class="text-center text-[11px] sm:text-xs text-gray-600 quick leading-relaxed">
-        By continuing with Google or Email, I agree to TenderBill’s
-        <a href="#" class="text-primary hover:underline font-normal">Privacy Policy</a>
-        and
-        <a href="#" class="text-primary hover:underline font-normal">Terms of Service</a>.
-    </p>
-
+  <!-- Terms & Privacy -->
+  <p
+    class="text-center text-[11px] sm:text-xs text-gray-600 quick leading-relaxed"
+  >
+    By continuing with Google or Email, I agree to TenderBill’s
+    <a href="#" class="text-primary hover:underline font-normal"
+      >Privacy Policy</a
+    >
+    and
+    <a href="#" class="text-primary hover:underline font-normal"
+      >Terms of Service</a
+    >.
+  </p>
 </form>

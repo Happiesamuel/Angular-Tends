@@ -27,12 +27,6 @@ const routes: Routes = [
         path: 'sign-up',
         component: SignUpComponent,
       },
-    ],
-  },
-  {
-    path: 'authentication',
-    component: MinimalLayoutComponent,
-    children: [
       {
         path: 'forgot-password',
         component: ForgotPasswordComponent,
@@ -43,10 +37,11 @@ const routes: Routes = [
       },
     ],
   },
+
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
