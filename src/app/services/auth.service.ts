@@ -17,7 +17,7 @@ export class AuthService {
       'Content-Type': 'application/json',
       Accept: '*/*',
     });
-    return this.http.post(`/api/Auth/register`, data, {
+    return this.http.post('/api/Auth/register', data, {
       headers,
     });
   }
@@ -27,7 +27,7 @@ export class AuthService {
       Accept: '*/*',
     });
     
-    return this.http.post(`/api/Auth/login`, data, {
+    return this.http.post('/api/Auth/login', data, {
       headers,
     });
   }
