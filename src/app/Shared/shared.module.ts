@@ -8,6 +8,7 @@ import { AnimateOnScrollModule } from 'primeng/animateonscroll';
 import { NgxTypedJsModule } from 'ngx-typed-js';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
+import { SkeletonModule } from 'primeng/skeleton';
 @NgModule({
   declarations: [FooterComponent],
   imports: [
@@ -19,6 +20,7 @@ import { MessageService } from 'primeng/api';
     AnimateOnScrollModule,
     NgxTypedJsModule,
     ToastModule,
+    SkeletonModule,
   ],
   providers: [MessageService],
   exports: [
@@ -30,6 +32,7 @@ import { MessageService } from 'primeng/api';
     AnimateOnScrollModule,
     NgxTypedJsModule,
     ToastModule,
+    SkeletonModule,
   ],
 })
 export class SharedModule {}
