@@ -231,9 +231,20 @@
   <button
     type="submit"
     [disabled]="signUpForm.invalid || isSubmitting"
-    class="w-full bg-primary text-white quick font-semibold cursor-pointer py-2 sm:py-2 text-sm sm:text-base rounded-lg hover:bg-primary/80 transition-all"
+    *ngIf="!isSubmitting"
+    class="w-full bg-primary text-white quick font-semibold py-2 sm:py-2.5 text-sm sm:text-base rounded-lg cursor-pointer hover:bg-primary/80 transition-all mb-[1.75rem]"
   >
-    {{ isSubmitting ? "Creating..." : "Create Account" }}
+    Log in
+  </button>
+  <button
+    type="submit"
+    *ngIf="isSubmitting"
+    [disabled]="signUpForm.invalid || isSubmitting"
+    class="w-full bg-primary  py-2 sm:py-2.5 text-sm flex items-center justify-center sm:text-base rounded-lg cursor-not-allowed hover:bg-primary/80 transition-all mb-[1.75rem]"
+  >
+    <div
+      class="size-5 rounded-full border-2  border-t-transparent border-white animate-spin"
+    ></div>
   </button>
 
   <!-- Divider with OR -->

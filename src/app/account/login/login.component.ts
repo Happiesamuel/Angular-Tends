@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
+import { ToastService } from '../../toast.service';
 
 @Component({
   selector: 'app-login',
@@ -14,7 +15,11 @@ export class LoginComponent {
   showPassword: boolean = false;
   showConfirmPassword: boolean = false;
 
-  constructor(private form: FormBuilder, private authService: AuthService) {
+  constructor(
+    private form: FormBuilder,
+    private authService: AuthService,
+    private toast: ToastService
+  ) {
     this.loginForm = this.form.group({
       email: [
         '',
@@ -50,8 +55,14 @@ export class LoginComponent {
       this.authService
         .loginUser(this.loginForm.value)
         .subscribe({
-          next: (res) => console.log(' Registered:', res),
-          error: (err) => console.error(' Error:', err),
+          next: (res) => {
+            console.log(' Registered:', res);
+            this.toast.success('Login Successful', 'Welcome back!');
+          },
+          error: (err) => {
+            console.error(' Error:', err);
+            this.toast.error('Login Failed', err.message);
+          },
         })
         .add(() => {
           this.isSubmitting = false;

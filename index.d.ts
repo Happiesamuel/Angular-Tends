@@ -9,3 +9,16 @@ export default interface Pricing {
   popular: boolean;
   icon: string;
 }
+// type Features = {
+//   name: string;
+//   value: string;
+//   description: string;
+// };
+// export default interface Pricing {
+//   id: number;
+//   name: string;
+//   description: string;
+//   price: number;
+//   billingCycleDays: number;
+//   features: Features[];
+// }

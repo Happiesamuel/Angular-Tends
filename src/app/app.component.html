@@ -1,1 +1,22 @@
+<p-toast position="top-center">
+  <ng-template let-message pTemplate="message">
+    <div class="flex flex-col">
+      <div class="flex items-center">
+        <i
+          *ngIf="message.severity === 'success'"
+          class="fa fa-check-circle"
+        ></i>
+        <i
+          *ngIf="message.severity === 'error'"
+          class="fa fa-times-circle"
+        ></i>
+        <span class="font-semibold text-sm inter">{{ message.summary }}</span>
+      </div>
+      <div>
+        <span class=" text-sm quick">{{ message.detail }}</span>
+      </div>
+    </div>
+  </ng-template>
+</p-toast>
+
 <router-outlet />

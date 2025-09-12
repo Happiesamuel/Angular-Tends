@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import Pricing from '../../../..';
+import { SubscriptionService } from '../../services/subscriptions.service';
 
 @Component({
   selector: 'app-pricing',
@@ -67,4 +68,15 @@ export class PricingComponent {
       popular: false,
     },
   ];
+  constructor(private subscription: SubscriptionService) {}
+
+  ngOnInit() {
+    this.subscription.getSubscriptionPlans().subscribe({
+      next: (res) => console.log(' Registered:', res),
+      error: (err) => console.error(' Error:', err),
+    });
+    // .add(() => {
+    //   this.isSubmitting = false;
+    // });
+  }
 }

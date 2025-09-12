@@ -6,12 +6,12 @@ import { environment } from '../../environments/environment';
 @Injectable({
   providedIn: 'root',
 })
-export class AuthService {
+export class SubscriptionService {
   private baseUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 
   getSubscriptionPlans(): Observable<any> {
-    return this.http.get(`${this.baseUrl}/api/publicr`);
+    return this.http.get(`${this.baseUrl}/api/public`);
   }
 }
