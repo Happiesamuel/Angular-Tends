@@ -118,14 +118,14 @@
             <ul class="space-y-2.5 mt-2 lg:px-2">
               <li
                 *ngFor="let item of sub.features"
-                class="quick lg:text-[15px] text-xs md:text-sm font-medium flex items-center gap-2"
+                class="quick lg:text-[15px] text-xs md:text-sm font-normal flex items-center gap-2"
               >
                 <i
                   class="text-primary pi pi-check-circle"
                   style="font-size: 10px"
                 ></i>
                 <div class="flex flex-col sm:items-center sm:gap-1 sm:flex-row">
-                  <span>
+                  <span class="quick">
                     <strong *ngIf="typeof item.value === 'number'">
                       {{ item.value | number }}
                     </strong>
