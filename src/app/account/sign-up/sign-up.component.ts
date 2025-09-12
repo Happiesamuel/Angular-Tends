@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AuthService } from '../../services/auth.service';
+import { AuthService } from '../../services/auth/auth.service';
 import { ToastService } from '../../toast.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-sign-up',
@@ -18,7 +19,8 @@ export class SignUpComponent {
   constructor(
     private form: FormBuilder,
     private authService: AuthService,
-    private toast: ToastService
+    private toast: ToastService,
+    private router: Router
   ) {
     this.signUpForm = this.form.group(
       {
@@ -92,11 +94,18 @@ export class SignUpComponent {
         .subscribe({
           next: (res) => {
             console.log(' Registered:', res);
-            this.toast.success('Success', 'Account created successfully!');
+            this.router.navigate(['/account/confirmation']);
+            this.toast.success(
+              'Sign up Successful',
+              'Check your email for confirmaation link'
+            );
           },
           error: (err) => {
             console.error(' Error:', err);
-            this.toast.error('Sign up Failed', err.message);
+            this.toast.error(
+              'Sign up Failed',
+              err?.error?.message || 'Failed to sign up'
+            );
           },
         })
         .add(() => {

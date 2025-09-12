@@ -21,6 +21,7 @@ import { NavBarComponent } from './landing-pages/nav-bar/nav-bar.component';
 import { SharedModule } from './Shared/shared.module';
 import { LayoutsModule } from './Layouts/layouts.module';
 import { provideHttpClient } from '@angular/common/http';
+import { ConfirmationComponent } from './account/confirmation/confirmation.component';
 
 @NgModule({
   declarations: [
@@ -29,6 +30,7 @@ import { provideHttpClient } from '@angular/common/http';
     SignUpComponent,
     ForgotPasswordComponent,
     VerifyEmailComponent,
+    ConfirmationComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, SharedModule, LayoutsModule],
   providers: [

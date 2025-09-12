@@ -6,6 +6,7 @@ import { SignUpComponent } from './account/sign-up/sign-up.component';
 import { MinimalLayoutComponent } from './Layouts/minimal-layout/minimal-layout.component';
 import { ForgotPasswordComponent } from './account/forgot-password/forgot-password.component';
 import { VerifyEmailComponent } from './account/verify-email/verify-email.component';
+import { ConfirmationComponent } from './account/confirmation/confirmation.component';
 
 const routes: Routes = [
   {
@@ -32,12 +33,15 @@ const routes: Routes = [
         component: ForgotPasswordComponent,
       },
       {
+        path: 'confirmation',
+        component: ConfirmationComponent,
+      },
+      {
         path: 'verify-email',
         component: VerifyEmailComponent,
       },
     ],
   },
-
 ];
 
 @NgModule({

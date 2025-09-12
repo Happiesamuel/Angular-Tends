@@ -1,20 +1,28 @@
 <p-toast position="top-right">
   <ng-template let-message pTemplate="message">
-    <div class="flex flex-col">
-      <div class="flex items-center">
-        <i
-          *ngIf="message.severity === 'success'"
-          class="fa fa-check-circle"
-        ></i>
-        <i
-          *ngIf="message.severity === 'error'"
-          class="fa fa-times-circle"
-        ></i>
-        <span class="font-semibold text-sm inter">{{ message.summary }}</span>
+    <div class="flex items-start justify-between gap-3 w-[90%] rounded-lg">
+      <div class="flex flex-col flex-1">
+        <div class="flex gap-2 items-center">
+          <i
+            *ngIf="message.severity === 'success'"
+            class="pi pi-check-circle text-green-600"
+          ></i>
+          <i
+            *ngIf="message.severity === 'error'"
+            class="pi pi-times-circle text-red-600"
+          ></i>
+          <span class="font-semibold text-sm inter">{{ message.summary }}</span>
+        </div>
+        <div>
+          <span class="text-sm quick">{{ message.detail }}</span>
+        </div>
       </div>
-      <div>
-        <span class=" text-sm quick">{{ message.detail }}</span>
-      </div>
+
+      <button
+        type="button"
+        class="ml-auto text-gray-400 hover:text-gray-600"
+        (click)="message.close($event)"
+      ></button>
     </div>
   </ng-template>
 </p-toast>

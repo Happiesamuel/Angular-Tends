@@ -32,5 +32,5 @@ body {
 }
 .p-toast .p-toast-message-error,
 .p-toast-message-success {
-  @apply rounded-lg shadow-lg border-none max-w-[300px] md:max-w-md mx-auto gap-0;
+  @apply rounded-lg shadow-lg border-none w-[300px]  mx-auto gap-0 ;
 }
