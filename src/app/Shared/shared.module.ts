@@ -6,6 +6,8 @@ import { ButtonModule } from 'primeng/button';
 import { DrawerModule } from 'primeng/drawer';
 import { AnimateOnScrollModule } from 'primeng/animateonscroll';
 import { NgxTypedJsModule } from 'ngx-typed-js';
+import { CardModule } from 'primeng/card';
+
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { SkeletonModule } from 'primeng/skeleton';
@@ -19,6 +21,7 @@ import { SkeletonModule } from 'primeng/skeleton';
     DrawerModule,
     AnimateOnScrollModule,
     NgxTypedJsModule,
+    CardModule,
     ToastModule,
     SkeletonModule,
   ],
@@ -31,6 +34,7 @@ import { SkeletonModule } from 'primeng/skeleton';
     DrawerModule,
     AnimateOnScrollModule,
     NgxTypedJsModule,
+    CardModule,
     ToastModule,
     SkeletonModule,
   ],

@@ -1,6 +1,7 @@
-import Environment from "./Model";
 
-export const environment = {
+import { Enviroment } from "./Model";
+export const environment  = {
   production: true,
   apiUrl: 'http://localhost:8090',
-} as Environment;
+} as Enviroment;
+

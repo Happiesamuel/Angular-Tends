@@ -1,1 +1,13 @@
-<p>header works!</p>
+<header class="h-14 flex items-center justify-between bg-white shadow px-4">
+    <!-- Mobile/Tablet menu button -->
+    <button class="lg:hidden" (click)="toggleSidebar.emit()">
+        <i class="pi pi-bars text-xl"></i>
+    </button>
+
+    <h1 class="text-lg font-bold quick">My Dashboard</h1>
+
+    <!-- Desktop collapse button -->
+    <button class="hidden lg:block" (click)="toggleCollapse.emit()">
+        <i class="pi pi-chevron-left text-xl"></i>
+    </button>
+</header>

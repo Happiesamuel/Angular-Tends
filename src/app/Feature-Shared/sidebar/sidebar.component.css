@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Story+Script&display=swap");
+
+.logo-font {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.bg-color {
+  background: linear-gradient(135deg, #4bba5f, #6f42c1);
+}
+
+.menu-link:hover {
+  color: #fff;
+  background: linear-gradient(
+    90deg,
+    rgba(75, 186, 95, 0.9),
+    rgba(111, 66, 193, 0.6)
+  );
+  box-shadow: 0 6px 18px rgba(75, 186, 95, 0.08);
+}
+
+.menu-link {
+  color: #6b7280;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.sb-brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #4bba5f;
+}
+
+.small-muted {
+  color: #6b7280;
+  font-size: 0.82rem;
+}

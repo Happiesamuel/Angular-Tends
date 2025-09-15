@@ -20,7 +20,9 @@ import { VerifyEmailComponent } from './account/verify-email/verify-email.compon
 import { NavBarComponent } from './landing-pages/nav-bar/nav-bar.component';
 import { SharedModule } from './Shared/shared.module';
 import { LayoutsModule } from './Layouts/layouts.module';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { authInterceptor } from './interceptors/auth.interceptor';
+
 import { ConfirmationComponent } from './account/confirmation/confirmation.component';
 
 @NgModule({
@@ -47,6 +49,7 @@ import { ConfirmationComponent } from './account/confirmation/confirmation.compo
         },
       },
     }),
+    provideHttpClient(withInterceptors([authInterceptor])),
   ],
   bootstrap: [AppComponent],
 })
