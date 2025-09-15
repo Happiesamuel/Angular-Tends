@@ -1,6 +1,6 @@
 import Environment from './Model';
 
-export const environment = {
+export default const environment = {
   production: false,
 
   apiUrl: 'http://192.168.1.137:8090',
