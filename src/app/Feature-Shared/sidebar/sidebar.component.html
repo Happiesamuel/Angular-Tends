@@ -1,1 +1,26 @@
-<p>sidebar works!</p>
+<aside class="flex flex-col h-full w-64  text-white py-5 px-4">
+    <div class="flex items-center mb-4">
+        <div class="me-2">
+            <div class="w-[40px] h-[40px] border rounded-[8px]  bg-color">
+            </div>
+        </div>
+        <div>
+            <div class="sb-brand">TenderBill</div>
+            <div class="small-muted">Smart quotations</div>
+        </div>
+    </div>
+    <ul class="">
+        <li class="flex items-center gap-3 py-3 px-4 menu-link cursor-pointer">
+            <i class="pi pi-home"></i>
+            <span *ngIf="!collapsed" class="quick">Dashboard</span>
+        </li>
+        <li class="flex items-center gap-3 py-3 px-4 menu-link cursor-pointer">
+            <i class="pi pi-chart-bar"></i>
+            <span *ngIf="!collapsed" class="quick">Reports</span>
+        </li>
+        <li class="flex items-center gap-3 py-3 px-4 menu-link cursor-pointer">
+            <i class="pi pi-cog"></i>
+            <span *ngIf="!collapsed" class="quick">Settings</span>
+        </li>
+    </ul>
+</aside>

@@ -1,1 +1,26 @@
-<p>main-layout works!</p>
+<div class="flex h-screen">
+    <!-- Sidebar (desktop only, collapsible) -->
+    <div class="hidden lg:flex h-full transition-all duration-300 bg-primary/20 text-white"
+        [ngClass]="{ 'w-64': !collapsed, 'w-16': collapsed }">
+        <app-sidebar [collapsed]="collapsed"></app-sidebar>
+    </div>
+
+    <!-- Main content -->
+    <div class="flex-1 flex flex-col">
+        <!-- Header -->
+        <app-header (toggleSidebar)="toggleSidebar()" (toggleCollapse)="toggleCollapse()"></app-header>
+
+        <!-- Page content -->
+        <main class="flex-1 overflow-auto p-4 bg-gray-50 quick">
+            <router-outlet></router-outlet>
+        </main>
+    </div>
+</div>
+
+
+
+<!-- Drawer for mobile/tablet -->
+<p-drawer [(visible)]="sidebarVisible" position="left" class="md:hidden bg-primary" [modal]="true"
+    [style]="{ width: '16rem' }">
+    <app-sidebar></app-sidebar>
+</p-drawer>
