@@ -1,11 +1,13 @@
-export default interface Pricing {
-  plan: string;
+type Features = {
+  name: string;
+  value: string | number;
+  description: string;
+};
+export default interface SubscriptionPlans {
+  id: number;
+  name: string;
+  description: string;
   price: number;
-  subs: string[];
-  for: string;
-  requests: number;
-  requestPrice: number;
-  link: string;
-  popular: boolean;
-  icon: string;
+  billingCycleDays: number;
+  features: Features[];
 }

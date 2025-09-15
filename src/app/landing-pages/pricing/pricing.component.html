@@ -1,62 +1,110 @@
 <section id="pricing" class="h-full bg-zinc-100/20 pt-16 py-12">
-    <div class="mx-auto w-full max-w-[1550px] px-2.5 md:px-4 lg:px-20">
+  <div class="mx-auto w-full max-w-[1550px] px-2.5 md:px-4 lg:px-5">
+    <h3 class="text-primary inter text-base text-center">PRICING</h3>
+    <p
+      class="relative after:content-[''] after:block after:w-24 after:h-[2px] after:bg-primary after:mx-auto after:mt-2 quick text-primary text-center text-xl md:text-2xl lg:text-3xl font-semibold"
+    >
+      Browse through our plans<br />
+      and choose a suitable one
+    </p>
 
-      <h3 class="text-primary inter text-base text-center">PRICING</h3>
-      <p
-        class="relative after:content-[''] after:block after:w-24 after:h-[2px] after:bg-primary after:mx-auto after:mt-2 quick text-primary text-center text-xl md:text-2xl lg:text-3xl font-semibold"
-      >
-        Browse through our plans<br />
-        and choose a suitable one
-      </p>
-    
-      <div
-        class="max-w-[85%] md:max-w-[95%] lg:max-w-[90%] mx-auto grid-cols-1 mt-10 gap-6 md:gap-2 grid md:grid-cols-3"
-      >
+    <div
+      class="max-w-[90%] md:max-w-[95%] lg:max-w-[100% w-full mx-auto grid-cols-1 mt-10 gap-6 lg:gap-0 grid sm:grid-cols-2 lg:grid-cols-3"
+    >
+      <ng-container *ngIf="loading; then skeleton; else show"></ng-container>
+
+      <ng-template #skeleton>
         <div
           [ngClass]="{
-            'border-t-4 border-primary !scale-[1]': price.plan === 'Premium',
-            'border-2 border-primary/60 ': price.plan !== 'Premium'
+            'border-t-[6px] border-primary !scale-[1]': o,
+            'border border-zinc-200 ': e
           }"
           pAnimateOnScroll
           enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000"
-          class="bg-white w-full relative md:scale-[0.92] h-full px-3 mx-auto max-w-[380px] md:max-w-full lg:w-[95%] shadow-lg shadow-zinc-400 space-y-4 py-4 rounded-lg"
-          *ngFor="let price of pricing"
+          class="bg-white w-full cursor-pointer transition-all duration-500 relative lg:scale-[0.92] h-full px-3 lg:px-6 mx-auto max-w-[380px] sm:last:col-span-2 lg:last:col-span-1 sm:last:w-[380px] md:last:w-[400px] lg:last:w-full md:max-w-[95%] lg:max-w-full lg:w-[100%] shadow-sm shadow-zinc-200 space-y-4 py-4 lg:py-8 rounded-xl lg:rounded-3xl"
+          *ngFor="let sub of arr; let e = even; let o = odd"
+        >
+          <div>
+            <p-skeleton styleClass="mb-2" borderRadius="16px" width="100px" />
+            <p-skeleton styleClass="mb-2" borderRadius="16px" width="200px" />
+          </div>
+
+          <div class="flex items-center justify-center">
+            <p-skeleton
+              styleClass="mb-2"
+              borderRadius="8px"
+              height="40px"
+              width="50px"
+            />
+          </div>
+
+          <div class="flex items-center justify-center">
+            <p-skeleton
+              styleClass="mb-2"
+              borderRadius="8px"
+              height="40px"
+              width="100px"
+            />
+          </div>
+          <div class="space-y-1">
+            <p-skeleton styleClass="mb-2" borderRadius="4px" width="200px" />
+            <ul class="space-y-2.5 mt-2 lg:px-2">
+              <p-skeleton
+                *ngFor="let item of arr"
+                styleClass="mb-2"
+                borderRadius="16px"
+                width="w-full"
+              />
+            </ul>
+          </div>
+
+          <div class="bottom-5 absolute w-full left-0 right-0"></div>
+        </div>
+      </ng-template>
+      <ng-template #show>
+        <div
+          [ngClass]="{
+            'border-t-[6px] border-primary !scale-[1]':
+              sub.name === 'Professional',
+            'border border-zinc-200 ': sub.name !== 'Professional'
+          }"
+          pAnimateOnScroll
+          enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000"
+          class="bg-white w-full hover:border-primary hover:border-2 cursor-pointer transition-all duration-500 relative lg:scale-[0.92] h-full px-3 lg:px-6 mx-auto max-w-[380px] sm:last:col-span-2 lg:last:col-span-1 sm:last:w-[380px] md:last:w-[400px] lg:last:w-full md:max-w-[95%] lg:max-w-full lg:w-[100%] shadow-sm shadow-zinc-200 space-y-4 py-4 lg:py-8 rounded-xl lg:rounded-3xl"
+          *ngFor="let sub of subscriptions"
         >
           <div
-            *ngIf="price.popular"
+            *ngIf="sub.name === 'Professional'"
             class="quick bg-primary absolute right-3 top-4 scale-[0.9] rounded-full w-fit px-[3px] py-[3px] font-bold rotate-[15deg] text-[11px] text-white border border-white"
           >
-            <p class="border-2 border-white px-2.5 py-0.5 rounded-full">POPULAR</p>
-          </div>
-    
-          <div>
-            <i
-              style="font-size: 20px"
-              class="text-primary"
-              [ngClass]="price.icon"
-            ></i>
-            <h6 class="text-base lg:text-2xl font-semibold inter text-primary">
-              {{ price.plan }}
-            </h6>
-            <p class="text-xs font-medium quick md:text-sm lg:text-[15px]">
-              {{ price.for }}
+            <p class="border-2 border-white px-2.5 py-0.5 rounded-full">
+              POPULAR
             </p>
           </div>
-    
+
+          <div>
+            <h6 class="text-base lg:text-2xl font-semibold inter text-primary">
+              {{ sub.name }}
+            </h6>
+            <p class="text-xs font-medium quick md:text-sm lg:text-[15px]">
+              {{ sub.description }}
+            </p>
+          </div>
+
           <div class="space-y-1 text-center">
-            <h5 class="font-bold inter text-3xl">${{ price.price }}</h5>
-    
+            <h5 class="font-bold inter text-3xl">${{ sub.price }}</h5>
+
             <p class="font-normal quick text-xs lg:text-base">/month</p>
           </div>
-    
+
           <div class="text-center">
             <button
               [ngClass]="{
                 'bg-primary/10 text-green-700 hover:text-white !border !border-primary/60 ':
-                  price.plan === 'Basic',
-                'bg-primary text-white ': price.plan === 'Premium',
+                  sub.name === 'Basic',
+                'bg-primary text-white ': sub.name === 'Professional',
                 'bg-primary/35 !text-green-700 border border-primary/60':
-                  price.plan === 'Gold'
+                  sub.name === 'Enterprise'
               }"
               class="hover:bg-primary/80 quick w-fit cursor-pointer duration-500 transition-all py-2 px-8 font-medium text-xs md:text-sm rounded-lg"
             >
@@ -67,22 +115,37 @@
             <p class="text-xs lg:text-[15px] md:text-sm quick font-medium">
               Features available
             </p>
-            <ul class="space-y-1">
+            <ul class="space-y-2.5 mt-2 lg:px-2">
               <li
-                *ngFor="let item of price.subs"
-                class="quick lg:text-[15px] text-xs md:text-sm font-medium flex items-center gap-2"
+                *ngFor="let item of sub.features"
+                class="quick lg:text-[15px] text-xs md:text-sm font-normal flex items-center gap-2"
               >
                 <i
                   class="text-primary pi pi-check-circle"
                   style="font-size: 10px"
                 ></i>
-                {{ item }}
+                <div class="flex flex-col sm:items-center sm:gap-1 sm:flex-row">
+                  <span class="quick">
+                    <strong *ngIf="typeof item.value === 'number'">
+                      {{ item.value | number }}
+                    </strong>
+                    {{ item.description }}</span
+                  >
+
+                  <span *ngIf="typeof item.value !== 'number'">
+                    @if(item.value === "true"){ }@else{ (<strong>
+                      {{ item.value }}</strong
+                    >
+                    ) }
+                  </span>
+                </div>
               </li>
             </ul>
           </div>
-    
+
           <div class="bottom-5 absolute w-full left-0 right-0"></div>
         </div>
-      </div>
+      </ng-template>
     </div>
+  </div>
 </section>

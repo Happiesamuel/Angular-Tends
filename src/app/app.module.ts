@@ -23,6 +23,8 @@ import { LayoutsModule } from './Layouts/layouts.module';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './interceptors/auth.interceptor';
 
+import { ConfirmationComponent } from './account/confirmation/confirmation.component';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -30,10 +32,12 @@ import { authInterceptor } from './interceptors/auth.interceptor';
     SignUpComponent,
     ForgotPasswordComponent,
     VerifyEmailComponent,
+    ConfirmationComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, SharedModule, LayoutsModule],
   providers: [
     provideAnimationsAsync(),
+    provideHttpClient(),
     providePrimeNG({
       theme: {
         preset: Lara,

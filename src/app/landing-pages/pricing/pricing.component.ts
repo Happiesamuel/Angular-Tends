@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import Pricing from '../../../..';
+import { SubscriptionService } from '../../services/suscriptions/subscriptions.service';
+import SubscriptionPlans from '../../../..';
 
 @Component({
   selector: 'app-pricing',
@@ -8,63 +9,36 @@ import Pricing from '../../../..';
   styleUrl: './pricing.component.css',
 })
 export class PricingComponent {
-  pricing: Pricing[] = [
-    {
-      plan: 'Basic',
-      price: 29,
-      icon: 'pi pi-user',
-      subs: [
-        'Standard processing (24-48h)',
-        'Basic supplier information',
-        'Email support',
-        'PDF export',
-        'Mobile app access',
-      ],
-      for: 'Perfect for small businesses and individual contractors',
-      requests: 25,
-      requestPrice: 1.16,
-      link: '#',
-      popular: false,
-    },
-    {
-      plan: 'Premium',
-      icon: 'pi pi-users',
-      price: 79,
-      subs: [
-        'Priority processing (4-12h)',
-        'Detailed supplier profiles',
-        'Market price analysis',
-        'Phone & email support',
-        'Multiple export formats',
-        'API access',
-        'Team collaboration tools',
-      ],
-      for: 'Ideal for growing businesses with regular bidding needs',
-      requests: 75,
-      requestPrice: 1.05,
-      link: '#',
-      popular: true,
-    },
-    {
-      plan: 'Gold',
-      icon: 'pi pi-verified',
-      price: 199,
-      subs: [
-        'Express processing (1-4h)',
-        'Comprehensive supplier data',
-        'Advanced market insightst',
-        'Dedicated account manager',
-        'All export formats',
-        'Custom API integration',
-        'White-label options',
-        'Advanced analytics',
-        'Priority support',
-      ],
-      for: 'Perfect for small businesses and individual contractors',
-      requests: 200,
-      requestPrice: 0.99,
-      link: '#',
-      popular: false,
-    },
-  ];
+  subscriptions: SubscriptionPlans[] = [];
+  loading: boolean = false;
+  arr = Array.from({ length: 3 });
+
+  constructor(private subscription: SubscriptionService) {}
+
+  ngOnInit() {
+    this.loading = true;
+
+    this.subscription.getSubscriptionPlans().subscribe({
+      next: (res) => {
+        this.subscriptions = res.map((sub: SubscriptionPlans) => ({
+          ...sub,
+          features: sub.features
+            .filter((x) => x.value !== 'false')
+            .map((x) => ({
+              ...x,
+              value: !isNaN(Number(x.value)) ? Number(x.value) : x.value,
+            })),
+        }));
+
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error('Error fetching subscription plans:', err);
+      },
+    });
+  }
+
+  splitText(text: string) {
+    return text.replace(/([a-z])([A-Z])/g, '$1 $2');
+  }
 }
