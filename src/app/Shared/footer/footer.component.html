@@ -1,4 +1,62 @@
-<footer class="bg-[#D9D9D9]/30">
+<footer class="bg-[#0f0f0f] text-white">
+  <div class="max-w-[90%] mx-auto py-8 flex flex-col gap-3 md:gap-6">
+    <div class="flex md:flex-row flex-col justify-between items-start">
+      <div class="w-full space-y-6">
+        <img
+          class="w-[120px] object-center object-contain"
+          src="assets/images/auth-logo.png"
+          alt="Logo"
+        />
+        <p class="quick text-sm font-medium text-zinc-300">
+          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facere,
+          totam dignissimos. Libero ex consequatur atque molestias quibusdam
+          nulla voluptas explicabo! Tempora libero error animi eligendi illo,
+          assumenda culpa et vel?
+        </p>
+        <div class="flex lg:flex-row flex-co flex-wrap lg:items-center gap-4">
+          <a
+            href="{{ button.route }}"
+            class="text-xs font-bold quick hover:text-primary duration-500 transition-all"
+            *ngFor="let button of buttons"
+            >{{ button.title }}</a
+          >
+        </div>
+      </div>
+      <div class="flex items-center justify-center md:justify-end gap-2 w-full">
+        <a href *ngFor="let link of links">
+          <img [src]="link.src" class="w-[120px]" />
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="flex lg:flex-row flex-col gap-4 items-center justify-between border-t border-zinc-700 pt-4"
+    >
+      <div
+        class="text-center font-medium text-xs leading-[20px] md:text-sm quick"
+      >
+        <span class="text-zinc-300 quick"
+          >(c) Copyright
+          <strong class="text-primary">{{ date.getFullYear() }}</strong>
+          Tenderbill.ng | Powered by
+        </span>
+        <strong class="text-primary">Rhocom</strong>
+        | <span><a class="hover:text-primary duration-500 transition-all text-zinc-400 quick" href="#">Privacy Policy</a></span> |
+        <span><a class="hover:text-primary duration-500 transition-all text-zinc-400 quick" href="#">Terms & Condition</a> </span> |
+        <span><a class="hover:text-primary duration-500 transition-all text-zinc-400 quick" href="#">FAQ</a></span>
+      </div>
+      <div class="flex gap-4.5">
+        <a
+          href="{{ social.link }}"
+          class="cursor-pointer text-primary"
+          *ngFor="let social of socials"
+          ><i [ngClass]="social.icon" style="font-size: 18px" class=""></i
+        ></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- <footer class="bg-[#D9D9D9]/30">
   <div class="flex flex-col gap-4 md:flex-row items-center justify-between max-w-[80%] mx-auto py-5">
     <div class="text-center font-medium text-xs leading-[20px] md:text-sm quick">
       <span
@@ -20,4 +78,4 @@
       ></a>
     </div>
   </div>
-</footer>
+</footer> -->
