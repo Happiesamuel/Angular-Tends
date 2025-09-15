@@ -42,6 +42,16 @@ const routes: Routes = [
       },
     ],
   },
+  {
+    path: 'client',
+    loadChildren: () =>
+      import('./Client/client.module').then((m) => m.ClientModule),
+  },
+  {
+    path: 'admin',
+    loadChildren: () =>
+      import('./Admin/admin.module').then((m) => m.AdminModule),
+  },
 ];
 
 @NgModule({
