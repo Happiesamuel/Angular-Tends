@@ -1,0 +1,37 @@
+<div class="flex flex-col items-center justify-center bg-primar sm:p-3">
+  <div class="bg-white  rounded-xl p-3 md:p-6 max-w-md text-center">
+    <div class="flex text-lg  gap-1 items-center justify-center">
+      <h2 class="font-bold text-black/90 inter">Check your email</h2>
+      <span class="pb-1">✉️</span>
+    </div>
+
+    <p class="text-gray-600 text-sm  quick pt-2 mb-6">
+      We've sent a confirmation link to your email. Please click the link to
+      verify your account.
+    </p>
+
+    <button
+      type="button"
+      (click)="resendEmail()"
+      [disabled]="isDisabled || isResending"
+      class="w-full bg-primary text-white quick font-semibold py-2 sm:py-2.5 text-sm sm:text-base rounded-lg transition-all mb-[1rem] lg:mb-[1.75rem]"
+      [ngClass]="{
+        'opacity-50 cursor-not-allowed': isDisabled || isResending
+      }"
+    >
+      <ng-container *ngIf="!isResending && !isDisabled">
+        Resend Email
+      </ng-container>
+
+      <ng-container *ngIf="isResending">
+        <div
+          class="size-5 rounded-full border-2 border-t-transparent border-white animate-spin mx-auto"
+        ></div>
+      </ng-container>
+
+      <ng-container *ngIf="isDisabled && !isResending">
+        Resend in {{ countdown }}s
+      </ng-container>
+    </button>
+  </div>
+</div>

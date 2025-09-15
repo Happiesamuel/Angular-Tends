@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "ng serve --proxy-config proxy.conf.json",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
@@ -20,6 +20,7 @@
     "@angular/router": "^19.0.0",
     "@primeng/themes": "^19.1.4",
     "@tailwindcss/postcss": "^4.1.12",
+    "cors": "^2.8.5",
     "ngx-countup": "^13.2.0",
     "ngx-typed-js": "^2.1.1",
     "postcss": "^8.5.6",

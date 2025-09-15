@@ -7,6 +7,10 @@ import { DrawerModule } from 'primeng/drawer';
 import { AnimateOnScrollModule } from 'primeng/animateonscroll';
 import { NgxTypedJsModule } from 'ngx-typed-js';
 import { CardModule } from 'primeng/card';
+
+import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'primeng/api';
+import { SkeletonModule } from 'primeng/skeleton';
 @NgModule({
   declarations: [FooterComponent],
   imports: [
@@ -18,7 +22,10 @@ import { CardModule } from 'primeng/card';
     AnimateOnScrollModule,
     NgxTypedJsModule,
     CardModule,
+    ToastModule,
+    SkeletonModule,
   ],
+  providers: [MessageService],
   exports: [
     FooterComponent,
     FormsModule,
@@ -28,6 +35,8 @@ import { CardModule } from 'primeng/card';
     AnimateOnScrollModule,
     NgxTypedJsModule,
     CardModule,
+    ToastModule,
+    SkeletonModule,
   ],
 })
 export class SharedModule {}

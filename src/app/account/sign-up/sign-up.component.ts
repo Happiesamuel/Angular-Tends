@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AuthService } from '../../services/auth/auth.service';
+import { ToastService } from '../../toast.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-sign-up',
@@ -9,10 +12,16 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 })
 export class SignUpComponent {
   signUpForm: FormGroup;
+  isSubmitting: boolean = false;
   showPassword: boolean = false;
   showConfirmPassword: boolean = false;
 
-  constructor(private form: FormBuilder) {
+  constructor(
+    private form: FormBuilder,
+    private authService: AuthService,
+    private toast: ToastService,
+    private router: Router
+  ) {
     this.signUpForm = this.form.group(
       {
         firstName: ['', [Validators.required, Validators.minLength(4)]],
@@ -77,7 +86,31 @@ export class SignUpComponent {
 
   onSubmit() {
     if (this.signUpForm.valid) {
-      console.log(this.signUpForm.value);
+      this.isSubmitting = true;
+      const { confirmPassword, ...rest } = this.signUpForm.value;
+      const data = { ...rest, userType: 1 };
+      this.authService
+        .registerUser(data)
+        .subscribe({
+          next: (res) => {
+            console.log(' Registered:', res);
+            this.router.navigate(['/account/confirmation']);
+            this.toast.success(
+              'Sign up Successful',
+              'Check your email for confirmaation link'
+            );
+          },
+          error: (err) => {
+            console.error(' Error:', err);
+            this.toast.error(
+              'Sign up Failed',
+              err?.error?.message || 'Failed to sign up'
+            );
+          },
+        })
+        .add(() => {
+          this.isSubmitting = false;
+        });
     } else {
       this.signUpForm.markAllAsTouched();
       this.focusFirstInvalidField();

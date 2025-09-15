@@ -12,7 +12,7 @@
   --ash: #aeaeae;
   --gray: #565656;
 }
-html{
+html {
   scroll-behavior: smooth;
 }
 
@@ -29,4 +29,8 @@ body {
 .quick {
   font-family: "Quicksand", sans-serif;
   font-style: normal;
+}
+.p-toast .p-toast-message-error,
+.p-toast-message-success {
+  @apply rounded-lg shadow-lg border-none w-[300px]  mx-auto gap-0 ;
 }

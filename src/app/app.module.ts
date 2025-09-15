@@ -20,6 +20,10 @@ import { VerifyEmailComponent } from './account/verify-email/verify-email.compon
 import { NavBarComponent } from './landing-pages/nav-bar/nav-bar.component';
 import { SharedModule } from './Shared/shared.module';
 import { LayoutsModule } from './Layouts/layouts.module';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { authInterceptor } from './interceptors/auth.interceptor';
+
+import { ConfirmationComponent } from './account/confirmation/confirmation.component';
 
 @NgModule({
   declarations: [
@@ -28,10 +32,12 @@ import { LayoutsModule } from './Layouts/layouts.module';
     SignUpComponent,
     ForgotPasswordComponent,
     VerifyEmailComponent,
+    ConfirmationComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, SharedModule, LayoutsModule],
   providers: [
     provideAnimationsAsync(),
+    provideHttpClient(),
     providePrimeNG({
       theme: {
         preset: Lara,
@@ -43,6 +49,7 @@ import { LayoutsModule } from './Layouts/layouts.module';
         },
       },
     }),
+    provideHttpClient(withInterceptors([authInterceptor])),
   ],
   bootstrap: [AppComponent],
 })
