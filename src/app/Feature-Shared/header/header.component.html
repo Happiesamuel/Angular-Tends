@@ -4,10 +4,33 @@
         <i class="pi pi-bars text-xl"></i>
     </button>
 
-    <h1 class="text-lg font-bold quick">My Dashboard</h1>
+    <h1 class="text-lg font-bold quick">{{title}}</h1>
 
-    <!-- Desktop collapse button -->
-    <button class="hidden lg:block" (click)="toggleCollapse.emit()">
-        <i class="pi pi-chevron-left text-xl"></i>
-    </button>
+    <!-- Right: Search + Notification + User -->
+    <div class="flex items-center gap-6">
+        <!-- Search -->
+        <!-- <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                <i class="pi pi-search"></i>
+            </span>
+            <input type="text" placeholder="Search..." class="block w-64 rounded-lg border border-gray-300 bg-gray-50 pl-10 pr-3 py-2 text-sm
+                   focus:border-primary focus:ring-2 focus:ring-primary/25 focus:outline-none
+                   hover:border-gray-400" />
+        </div> -->
+
+
+
+
+        <!-- Notification -->
+        <app-notification></app-notification>
+
+        <!-- User -->
+        <app-user-info></app-user-info>
+
+        <!-- Desktop collapse button -->
+        <button class="hidden lg:block" (click)="toggleCollapse.emit()">
+            <i class="pi pi-chevron-left text-xl"></i>
+        </button>
+    </div>
+
 </header>

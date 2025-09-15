@@ -1,0 +1,11 @@
+<div class="flex items-center gap-2 cursor-pointer" (click)="menu.toggle($event)">
+    <!-- Avatar circle -->
+    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-primary/25 text-primary font-semibold">
+        U
+    </div>
+    <!-- Username -->
+    <span class="text-sm font-semibold text-gray-800">Blessing</span>
+
+    <!-- PrimeNG menu -->
+    <p-menu #menu [popup]="true" [model]="items" [appendTo]="'body'" [baseZIndex]="1000"></p-menu>
+</div>

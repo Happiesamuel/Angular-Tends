@@ -3,9 +3,11 @@ import { CommonModule } from '@angular/common';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { HeaderComponent } from './header/header.component';
 import { SharedModule } from '../Shared/shared.module';
+import { NotificationComponent } from './notification/notification.component';
+import { UserInfoComponent } from './user-info/user-info.component';
 
 @NgModule({
-  declarations: [SidebarComponent, HeaderComponent],
+  declarations: [SidebarComponent, HeaderComponent, NotificationComponent, UserInfoComponent],
   imports: [CommonModule, SharedModule],
   exports: [SidebarComponent, HeaderComponent],
 })
