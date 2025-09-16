@@ -9,8 +9,12 @@ import { MenuItem } from 'primeng/api';
 })
 export class UserInfoComponent {
   items: MenuItem[] = [];
+  user = { firstName: 'Blessing', lastName: 'Paul' };
+  initials: string = '';
 
   ngOnInit() {
+    this.initials = this.getInitials(this.user.firstName, this.user.lastName);
+
     this.items = [
       {
         label: 'Account',
@@ -19,6 +23,12 @@ export class UserInfoComponent {
       },
       { label: 'Logout', icon: 'pi pi-sign-out', command: () => this.logout() },
     ];
+  }
+
+  getInitials(first: string, last: string): string {
+    const f = first?.charAt(0).toUpperCase() || '';
+    const l = last?.charAt(0).toUpperCase() || '';
+    return f + l;
   }
 
   openAccount() {
