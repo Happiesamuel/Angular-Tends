@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { TitleService } from '../../services/title/title.service';
 
 @Component({
   selector: 'app-header',
@@ -6,7 +7,16 @@ import { Component, EventEmitter, Output } from '@angular/core';
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
   @Output() toggleSidebar = new EventEmitter<void>(); // mobile/tablet
   @Output() toggleCollapse = new EventEmitter<void>(); // desktop
+
+  title = 'TenderBill';
+
+  constructor(private titleService: TitleService) {}
+  ngOnInit(): void {
+    this.titleService.title$.subscribe((val) => (this.title = val));
+  }
+
+  
 }

@@ -1,13 +1,23 @@
 <header class="h-14 flex items-center justify-between bg-white shadow px-4">
-    <!-- Mobile/Tablet menu button -->
-    <button class="lg:hidden" (click)="toggleSidebar.emit()">
-        <i class="pi pi-bars text-xl"></i>
-    </button>
+    <!-- Left: Mobile/Tablet menu button + Title -->
+    <div class="flex items-center gap-3">
+        <button class="lg:hidden flex items-center" (click)="toggleSidebar.emit()">
+            <i class="pi pi-bars text-xl"></i>
+        </button>
+        <h1 class="text-lg font-bold quick leading-none">{{ title }}</h1>
+    </div>
 
-    <h1 class="text-lg font-bold quick">My Dashboard</h1>
+    <!-- Right: Notification + User + Collapse -->
+    <div class="flex items-center gap-4">
+        <!-- Notification -->
+        <app-notification></app-notification>
 
-    <!-- Desktop collapse button -->
-    <button class="hidden lg:block" (click)="toggleCollapse.emit()">
-        <i class="pi pi-chevron-left text-xl"></i>
-    </button>
+        <!-- User -->
+        <app-user-info></app-user-info>
+
+        <!-- Desktop collapse button -->
+        <button class="hidden lg:flex items-center cursor-pointer" (click)="toggleCollapse.emit()">
+            <i class="pi pi-chevron-left text-xl"></i>
+        </button>
+    </div>
 </header>

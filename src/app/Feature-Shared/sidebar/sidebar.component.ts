@@ -1,4 +1,5 @@
-import { Component, HostListener, Input } from '@angular/core';
+import { Component, HostListener, Input, OnInit } from '@angular/core';
+import { getUserType } from '../../helpers/auth.util.';
 
 @Component({
   selector: 'app-sidebar',
@@ -6,16 +7,100 @@ import { Component, HostListener, Input } from '@angular/core';
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css',
 })
-export class SidebarComponent {
+export class SidebarComponent implements OnInit {
   @Input() isSidebarOpen = true;
   @Input() collapsed = false;
   isLargeScreen = window.innerWidth >= 1024; // lg breakpoint
+  sidebarLinks: { label: string; path: string; icon: string }[] = [];
+  userType: number | null = null;
+
+  ngOnInit(): void {
+    this.userType = getUserType();
+    this.setSidebarLinks();
+  }
 
   @HostListener('window:resize')
   onResize() {
     this.isLargeScreen = window.innerWidth >= 1024;
     if (this.isLargeScreen) {
       this.isSidebarOpen = true; // always open on large screen
+    }
+  }
+
+  trackByLink(index: number, link: any): any {
+    return link.path;
+  }
+
+  setSidebarLinks() {
+    if (this.userType === 1) {
+      this.sidebarLinks = [
+        {
+          label: 'Dashboard',
+          path: '/client/dashboard',
+          icon: 'pi-gauge',
+        },
+        {
+          label: 'Subscribe',
+          path: '/client/subscribe',
+          icon: 'pi-bookmark',
+        },
+        {
+          label: 'Quotations',
+          path: '/client/quotations',
+          icon: 'pi-book',
+        },
+        {
+          label: 'Project',
+          path: '/client/project',
+          icon: 'pi-folder',
+        },
+        {
+          label: 'Payments',
+          path: '/client/payments',
+          icon: 'pi-wallet',
+        },
+        {
+          label: 'Profile',
+          path: '/client/profile',
+          icon: 'pi-user',
+        },
+      ];
+    } else if (this.userType === 2) {
+      this.sidebarLinks = [
+        {
+          label: 'Dashboard',
+          path: '/admin/dashboard',
+          icon: 'pi-gauge',
+        },
+        {
+          label: 'Users',
+          path: '/admin/users',
+          icon: 'pi-users',
+        },
+        {
+          label: 'Requests',
+          path: '/admin/requests',
+          icon: 'pi-server',
+        },
+        {
+          label: 'Subscriptions',
+          path: '/admin/subscribe',
+          icon: 'pi-bookmark',
+        },
+        {
+          label: 'Payments',
+          path: '/admin/payments',
+          icon: 'pi-wallet',
+        },
+      ];
+    } else {
+      this.sidebarLinks = [
+        {
+          label: 'NaN',
+          path: '/not-found',
+          icon: 'pi-lock',
+        },
+      ];
     }
   }
 }

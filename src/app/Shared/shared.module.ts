@@ -7,7 +7,7 @@ import { DrawerModule } from 'primeng/drawer';
 import { AnimateOnScrollModule } from 'primeng/animateonscroll';
 import { NgxTypedJsModule } from 'ngx-typed-js';
 import { CardModule } from 'primeng/card';
-
+import { MenuModule } from 'primeng/menu';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { SkeletonModule } from 'primeng/skeleton';
@@ -24,6 +24,7 @@ import { SkeletonModule } from 'primeng/skeleton';
     CardModule,
     ToastModule,
     SkeletonModule,
+    MenuModule,
   ],
   providers: [MessageService],
   exports: [
@@ -37,6 +38,7 @@ import { SkeletonModule } from 'primeng/skeleton';
     CardModule,
     ToastModule,
     SkeletonModule,
+    MenuModule,
   ],
 })
 export class SharedModule {}

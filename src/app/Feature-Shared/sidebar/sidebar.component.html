@@ -10,17 +10,11 @@
         </div>
     </div>
     <ul class="">
-        <li class="flex items-center gap-3 py-3 px-4 menu-link cursor-pointer">
-            <i class="pi pi-home"></i>
-            <span *ngIf="!collapsed" class="quick">Dashboard</span>
+        <li *ngFor="let link of sidebarLinks"
+            class="flex items-center gap-3 py-3 px-4 menu-link cursor-pointer">
+            <i class="pi {{link.icon}}"></i>
+            <span *ngIf="!collapsed" class="quick">{{link.label}}</span>
         </li>
-        <li class="flex items-center gap-3 py-3 px-4 menu-link cursor-pointer">
-            <i class="pi pi-chart-bar"></i>
-            <span *ngIf="!collapsed" class="quick">Reports</span>
-        </li>
-        <li class="flex items-center gap-3 py-3 px-4 menu-link cursor-pointer">
-            <i class="pi pi-cog"></i>
-            <span *ngIf="!collapsed" class="quick">Settings</span>
-        </li>
+
     </ul>
 </aside>

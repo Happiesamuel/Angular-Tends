@@ -1,0 +1,15 @@
+<div class="flex items-center gap-2 cursor-pointer" (click)="menu.toggle($event)">
+    <!-- Avatar circle -->
+    <div
+        class="quick size-[26px] flex items-center justify-center rounded-full bg-primary/25 text-primary font-bold text-[12px]">
+        {{initials}}
+    </div>
+
+    <!-- Username -->
+    <span class="text-[13px] font-semibold text-gray-800 hidden sm:inline quick">{{user.firstName}}</span>
+
+
+    <!-- PrimeNG menu -->
+    <p-menu #menu [popup]="true" [model]="items" [appendTo]="'body'" [baseZIndex]="1000"
+        styleClass="user-dropdown"></p-menu>
+</div>
