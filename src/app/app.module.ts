@@ -24,6 +24,8 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './interceptors/auth.interceptor';
 
 import { ConfirmationComponent } from './account/confirmation/confirmation.component';
+import { UnauthorizedComponent } from './pages/unauthorized/unauthorized.component';
+import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 
 @NgModule({
   declarations: [
@@ -33,6 +35,8 @@ import { ConfirmationComponent } from './account/confirmation/confirmation.compo
     ForgotPasswordComponent,
     VerifyEmailComponent,
     ConfirmationComponent,
+    UnauthorizedComponent,
+    PageNotFoundComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, SharedModule, LayoutsModule],
   providers: [

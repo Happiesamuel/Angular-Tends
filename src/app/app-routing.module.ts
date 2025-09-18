@@ -7,6 +7,8 @@ import { MinimalLayoutComponent } from './Layouts/minimal-layout/minimal-layout.
 import { ForgotPasswordComponent } from './account/forgot-password/forgot-password.component';
 import { VerifyEmailComponent } from './account/verify-email/verify-email.component';
 import { ConfirmationComponent } from './account/confirmation/confirmation.component';
+import { UnauthorizedComponent } from './pages/unauthorized/unauthorized.component';
+import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 
 const routes: Routes = [
   {
@@ -51,6 +53,14 @@ const routes: Routes = [
     path: 'admin',
     loadChildren: () =>
       import('./Admin/admin.module').then((m) => m.AdminModule),
+  },
+  {
+    path: 'unauthorized',
+    component: UnauthorizedComponent,
+  },
+  {
+    path: '**',
+    component: PageNotFoundComponent,
   },
 ];
 

@@ -1,23 +1,16 @@
-<header class="h-14 flex items-center justify-between bg-white shadow px-4">
-    <!-- Left: Mobile/Tablet menu button + Title -->
-    <div class="flex items-center gap-3">
-        <button class="lg:hidden flex items-center" (click)="toggleSidebar.emit()">
-            <i class="pi pi-bars text-xl"></i>
-        </button>
-        <h1 class="text-lg font-bold quick leading-none">{{ title }}</h1>
-    </div>
-
-    <!-- Right: Notification + User + Collapse -->
-    <div class="flex items-center gap-4">
+<div [ngClass]="{'lg:w-[calc(100%-15rem)]': !collapsed,'lg:w-[calc(100%-5rem)]':collapsed}"
+    class="bg-primary/5 border-b border-zinc-100 backdrop-blur-lg    py-4 w-full  px-2 fixed flex transition-all duration-300  justify-between">
+    <h1 class="text-lg font-bold quick leading-none">{{ title }}</h1>
+    <div class="flex gap-5 items-center">
         <!-- Notification -->
         <app-notification></app-notification>
 
         <!-- User -->
         <app-user-info></app-user-info>
 
-        <!-- Desktop collapse button -->
-        <button class="hidden lg:flex items-center cursor-pointer" (click)="toggleCollapse.emit()">
-            <i class="pi pi-chevron-left text-xl"></i>
+        <button (click)="toggleCollapse.emit()" class="hidden lg:block cursor-pointer">
+            <i class="pi pi-angle-left"></i>
         </button>
+        <app-user-mobile-sidebar class="lg:hidden"></app-user-mobile-sidebar>
     </div>
-</header>
+</div>

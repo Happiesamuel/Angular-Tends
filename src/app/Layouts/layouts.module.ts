@@ -15,7 +15,7 @@ import { SharedModule } from '../Shared/shared.module';
     MinimalLayoutComponent,
     AuthHeaderComponent,
   ],
-  imports: [CommonModule, RouterModule, FeatureSharedModule, SharedModule ],
+  imports: [CommonModule, RouterModule, FeatureSharedModule, SharedModule],
   exports: [MainLayoutComponent, AuthLayoutComponent, MinimalLayoutComponent],
 })
 export class LayoutsModule {}

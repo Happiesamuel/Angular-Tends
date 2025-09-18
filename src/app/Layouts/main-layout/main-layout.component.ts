@@ -15,6 +15,7 @@ export class MainLayoutComponent {
   }
 
   toggleCollapse() {
+
     this.collapsed = !this.collapsed;
   }
 }

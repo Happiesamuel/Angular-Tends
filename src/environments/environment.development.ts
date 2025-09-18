@@ -1,4 +1,4 @@
-import Environment from "./Model";
+import Environment from "./model";
 
 
 export const environment = {

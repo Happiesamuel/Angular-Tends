@@ -5,10 +5,18 @@ import { HeaderComponent } from './header/header.component';
 import { SharedModule } from '../Shared/shared.module';
 import { NotificationComponent } from './notification/notification.component';
 import { UserInfoComponent } from './user-info/user-info.component';
+import { UserMobileSidebarComponent } from './user-mobile-sidebar/user-mobile-sidebar.component';
+import { AdminRoutingModule } from "../Admin/admin-routing.module";
 
 @NgModule({
-  declarations: [SidebarComponent, HeaderComponent, NotificationComponent, UserInfoComponent],
-  imports: [CommonModule, SharedModule],
-  exports: [SidebarComponent, HeaderComponent],
+  declarations: [
+    SidebarComponent,
+    HeaderComponent,
+    NotificationComponent,
+    UserInfoComponent,
+    UserMobileSidebarComponent,
+  ],
+  imports: [CommonModule, SharedModule, AdminRoutingModule],
+  exports: [SidebarComponent, HeaderComponent, UserMobileSidebarComponent],
 })
 export class FeatureSharedModule {}

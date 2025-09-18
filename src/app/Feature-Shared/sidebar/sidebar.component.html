@@ -1,20 +1,26 @@
-<aside class="flex flex-col h-full w-64  text-white py-5 px-4">
+<div [ngClass]="{'w-[15rem] ': !collapsed,'w-[5rem]':collapsed}"
+    class="bg-primary/15 py-5 px-4  hidden h-[100vh] lg:block fixed transition-all duration-300">
+
     <div class="flex items-center mb-4">
         <div class="me-2">
-            <div class="w-[40px] h-[40px] border rounded-[8px]  bg-color">
+            <div class="w-[40px] h-[40px]  rounded-[8px]  bg-color">
             </div>
         </div>
-        <div>
+        <div [ngClass]="{'hidden': collapsed}">
             <div class="sb-brand">TenderBill</div>
             <div class="small-muted">Smart quotations</div>
         </div>
     </div>
-    <ul class="">
-        <li *ngFor="let link of sidebarLinks"
-            class="flex items-center gap-3 py-3 px-4 menu-link cursor-pointer">
-            <i class="pi {{link.icon}}"></i>
-            <span *ngIf="!collapsed" class="quick">{{link.label}}</span>
+
+    <ul class="pt-3">
+        <li *ngFor="let link of sidebarLinks" class="flex items-center gap-3 py-3 px-4 menu-link cursor-pointer">
+            <a [routerLink]="link.path">
+                <i class="pi {{link.icon}}"></i>
+                <span *ngIf="!collapsed" class="quick">{{link.label}}</span>
+            </a>
         </li>
 
     </ul>
-</aside>
+</div>
+
+<!-- transition-[w] duration-300 ease-in-out -->
