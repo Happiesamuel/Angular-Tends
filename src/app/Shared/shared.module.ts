@@ -12,8 +12,10 @@ import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { SkeletonModule } from 'primeng/skeleton';
 import { TabsModule } from 'primeng/tabs';
+import { GoBackDirective } from './directives/go-back/go-back.directive';
+
 @NgModule({
-  declarations: [FooterComponent],
+  declarations: [FooterComponent, GoBackDirective],
   imports: [
     CommonModule,
     FormsModule,
@@ -42,6 +44,7 @@ import { TabsModule } from 'primeng/tabs';
     SkeletonModule,
     MenuModule,
     TabsModule,
+    GoBackDirective,
   ],
 })
 export class SharedModule {}
