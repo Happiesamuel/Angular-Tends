@@ -37,7 +37,7 @@ export class SidebarComponent implements OnInit {
         {
           label: 'Dashboard',
           path: '/client/dashboard',
-          icon: 'pi-gauge',
+          icon: 'pi-objects-column',
         },
         {
           label: 'Quotations',
