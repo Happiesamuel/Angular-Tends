@@ -7,6 +7,13 @@ import { Component } from '@angular/core';
   styleUrl: './footer.component.css',
 })
 export class FooterComponent {
+  buttons: { title: string; route: string; slug: string }[] = [
+    { title: 'HOME', route: '#home', slug: 'home' },
+    { title: 'ABOUT US', route: '#about', slug: 'about' },
+    { title: 'SERVICES', route: '#services', slug: 'services' },
+    { title: 'PRICING', route: '#pricing', slug: 'pricing' },
+    { title: 'CONTACT US', route: '#contact', slug: 'contact' },
+  ];
   date: Date = new Date();
   socials: { icon: string; link: string }[] = [
     {
@@ -24,6 +31,18 @@ export class FooterComponent {
     {
       icon: 'pi pi-linkedin',
       link: '#',
+    },
+  ];
+  links: { name: string; src: string; link: string }[] = [
+    {
+      name: 'playstore',
+      src: 'assets/images/play.png',
+      link: '',
+    },
+    {
+      name: 'appstore',
+      src: 'assets/images/apple.png',
+      link: '',
     },
   ];
 }
