@@ -13,11 +13,20 @@ export class SettingsComponent implements OnInit {
     private titleService: TitleService,
     private router: RouterModule
   ) {}
+  activeTab: string = 'general';
 
   tabs = [
-    { route: 'subscription', label: 'Subscription', icon: 'pi pi-home' },
+    {
+      route: '/client/settings/subscription',
+      label: 'Subscription',
+      icon: 'pi pi-home',
+    },
     { route: 'account', label: 'Account', icon: 'pi pi-list' },
-    { route: 'notification-setting', label: 'Notification', icon: 'pi pi-inbox' },
+    {
+      route: 'notification-setting',
+      label: 'Notification',
+      icon: 'pi pi-inbox',
+    },
   ];
 
   ngOnInit(): void {
