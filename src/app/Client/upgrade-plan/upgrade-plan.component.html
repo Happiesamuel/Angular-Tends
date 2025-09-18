@@ -15,10 +15,17 @@
       </div>
 
       <div class="flex items-center bg-primary/5 p-2 rounded-lg">
-        <button class="px-2.5 py-1.5 text-sm bg-primary rounded-lg text-white">
-          Monthly
+        <button
+          *ngFor="let item of tabs"
+          [ngClass]="{
+            'bg-primary text-white': item.val === tab,
+            'text-primary': item.val !== tab
+          }"
+          (click)="handleChangeTab(item.val)"
+          class="px-2.5 py-1.5 text-sm rounded-lg cursor-pointer"
+        >
+          {{ item.name }}
         </button>
-        <button class="px-2.5 py-1.5 text-sm text-primary">Annually</button>
       </div>
     </div>
     <div class="space-y-3 pt-2">
@@ -45,9 +52,9 @@
 
           <div class="space-y-1">
             <h4 class="font-semibold text-sm">{{ plan.name }} Plan</h4>
-            <p class="text-zinc-500 font-medium text-xs">
+            <p class="text-zinc-500 font-semibold text-xs">
               ${{ plan.price }} /
-              <span
+              <span class="font-medium"
                 >{{ plan.type }}
                 {{ currentPlan === plan.name ? "/ Current Plan" : "" }}</span
               >
@@ -58,10 +65,44 @@
         <button
           *ngIf="currentPlan !== plan.name"
           [disabled]="selectedPlan !== plan.name"
+          [ngClass]="{ 'bg-primary text-white': selectedPlan === plan.name }"
           class="border border-primary text-primary disabled:bg-transparent disabled:text-primary cursor-pointer py-1.5 px-3.5 hover:bg-primary hover:text-white duration-300 transition-all rounded-lg text-xs"
+          (click)="showDialog()"
         >
           Upgrade
         </button>
+
+        <!-- <p-dialog
+          header="Edit Profile"
+          [modal]="true"
+          [(visible)]="visible"
+          [style]="{ width: '25rem' }"
+        >
+          <span class="p-text-secondary block mb-8"
+            >Update your information.</span
+          >
+          <div class="flex items-center gap-4 mb-4">
+            <label for="username" class="font-semibold w-24">Username</label>
+            <input
+              pInputText
+              id="username"
+              class="flex-auto"
+              autocomplete="off"
+            />
+          </div>
+          <div class="flex items-center gap-4 mb-8">
+            <label for="email" class="font-semibold w-24">Email</label>
+            <input pInputText id="email" class="flex-auto" autocomplete="off" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <p-button
+              label="Cancel"
+              severity="secondary"
+              (click)="visible = false"
+            />
+            <p-button label="Save" (click)="visible = false" />
+          </div>
+        </p-dialog> -->
       </div>
     </div>
   </div>

@@ -9,7 +9,10 @@ import { Component } from '@angular/core';
 export class UpgradePlanComponent {
   currentPlan: string = 'Free';
   selectedPlan = this.currentPlan;
-  plans: { name: string; price: number; type: string }[] = [
+  tab: string = 'mon';
+  visible: boolean = false;
+
+  monthlyPlans: { name: string; price: number; type: string }[] = [
     {
       name: 'Free',
       price: 0,
@@ -26,8 +29,52 @@ export class UpgradePlanComponent {
       type: 'Month',
     },
   ];
+  Yearlyplans: { name: string; price: number; type: string }[] = [
+    {
+      name: 'Free',
+      price: 0,
+      type: 'Year',
+    },
+    {
+      name: 'Basic',
+      price: 59,
+      type: 'Year',
+    },
+    {
+      name: 'Premium',
+      price: 159,
+      type: 'Year',
+    },
+  ];
+
+  plans = this.monthlyPlans;
+
+  tabs: { name: string; val: string }[] = [
+    {
+      name: 'Monthly',
+      val: 'mon',
+    },
+    {
+      name: 'Annually',
+      val: 'ann',
+    },
+  ];
 
   handleSelect(plan: string) {
     this.selectedPlan = plan;
   }
+  handleChangeTab(name: string) {
+    this.tab = name;
+
+    if (name === 'mon') {
+      this.plans = this.monthlyPlans;
+    }
+    if (name === 'ann') {
+      this.plans = this.Yearlyplans;
+    }
+  }
+
+    showDialog() {
+        this.visible = true;
+    }
 }

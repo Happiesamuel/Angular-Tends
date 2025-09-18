@@ -12,6 +12,7 @@ import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { SkeletonModule } from 'primeng/skeleton';
 import { TabsModule } from 'primeng/tabs';
+import { DialogModule } from 'primeng/dialog';
 @NgModule({
   declarations: [FooterComponent],
   imports: [
@@ -27,6 +28,7 @@ import { TabsModule } from 'primeng/tabs';
     SkeletonModule,
     MenuModule,
     TabsModule,
+    DialogModule,
   ],
   providers: [MessageService],
   exports: [
@@ -42,6 +44,7 @@ import { TabsModule } from 'primeng/tabs';
     SkeletonModule,
     MenuModule,
     TabsModule,
+    DialogModule,
   ],
 })
 export class SharedModule {}
