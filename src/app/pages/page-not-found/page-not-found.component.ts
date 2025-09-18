@@ -7,5 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './page-not-found.component.css'
 })
 export class PageNotFoundComponent {
+navigateToContact: any;
 
 }
