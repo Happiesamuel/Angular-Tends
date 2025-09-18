@@ -5,23 +5,42 @@
 }
 
 .bg-color {
-  background: linear-gradient(135deg, #4bba5f, #6f42c1);
+  background: linear-gradient(135deg, #4bba5b, #a7eca3);
+}
+
+.sidebar-active {
+  color: #fff !important;
+  background: linear-gradient(135deg, #4bba5b, #a7eca3);
+
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(75, 186, 95, 0.12);
+}
+
+/* Icons & labels inside active link */
+.sidebar-active .pi {
+  color: #fff !important;
 }
 
 .menu-link:hover {
   color: #fff;
-  background: linear-gradient(
-    90deg,
-    rgba(75, 186, 95, 0.9),
-    rgba(111, 66, 193, 0.6)
-  );
+  background: linear-gradient(135deg, #4bba5b, #a7eca3);
   box-shadow: 0 6px 18px rgba(75, 186, 95, 0.08);
+  margin-top: 5px;
+}
+
+.menu-link:hover i,
+.menu-link:hover .quick {
+  color: #fff !important;
 }
 
 .menu-link {
-  color: #6b7280;
+  color: #05090e;
   padding: 0.55rem 0.75rem;
   border-radius: 0.5rem;
+}
+
+.menu-link a {
+  font-size: 15px;
 }
 
 .sb-brand {
