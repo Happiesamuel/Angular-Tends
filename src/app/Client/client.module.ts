@@ -8,6 +8,8 @@ import { SubscriptionComponent } from './subscription/subscription.component';
 import { ProjectsComponent } from './projects/projects.component';
 import { QuotationsComponent } from './quotations/quotations.component';
 import { SharedModule } from '../Shared/shared.module';
+import { UpgradePlanComponent } from './upgrade-plan/upgrade-plan.component';
+import { SubComponent } from './sub/sub.component';
 
 @NgModule({
   declarations: [
@@ -16,6 +18,8 @@ import { SharedModule } from '../Shared/shared.module';
     SubscriptionComponent,
     ProjectsComponent,
     QuotationsComponent,
+    UpgradePlanComponent,
+    SubComponent,
   ],
   imports: [CommonModule, ClientRoutingModule, SharedModule],
 })

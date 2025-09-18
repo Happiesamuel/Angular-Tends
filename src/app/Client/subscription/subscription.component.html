@@ -1,1 +1,59 @@
-<p>subscription works!</p>
+<div class="md:px-4">
+  <div class="flex items-center justify-between pb-5 gap-8">
+    <div class="space-y-1">
+      <h3 class="quick text-lg font-semibold">Subscription Plan Setting</h3>
+      <p class="font-normal text-sm text-zinc-500">
+        Manage your subscription plan, payment methods, and billing history to
+        keep your account active and up to date.
+      </p>
+    </div>
+    <div class="md:flex hidden items-center gap-3">
+      <button
+        class="border border-primary text-primary cursor-pointer py-1.5 px-3.5 rounded-lg text-sm"
+      >
+        Cancel
+      </button>
+      <button
+        class="bg-primary text-white cursor-pointer py-1.5 px-3.5 rounded-lg text-sm"
+      >
+        Save
+      </button>
+    </div>
+  </div>
+
+ 
+<router-outlet></router-outlet>
+
+  <div class="pt-5">
+    <div class="flex items-center justify-between pb-2.5">
+      <p class="text-sm">Billing History</p>
+      <button
+        class="border border-primary flex items-center gap-2 text-primary cursor-pointer py-1.5 px-3.5 rounded-lg text-sm"
+      >
+        <i class="pi pi-download !text-primary"></i>
+        Download
+      </button>
+    </div>
+    <div
+      class="border border-zinc-200 rounded-lg flex text-sm items-center justify-center h-[250px] w-full"
+    >
+      You have no subscription history
+    </div>
+  </div>
+
+  <div class="md:hidden mt-6 justify-center flex items-center gap-3">
+    <button
+      class="border border-primary text-primary cursor-pointer py-1.5 px-3.5 rounded-lg text-sm"
+    >
+      Cancel
+    </button>
+    <button
+      class="bg-primary text-white cursor-pointer py-1.5 px-3.5 rounded-lg text-sm"
+    >
+      Save
+    </button>
+  </div>
+</div>
+
+
+

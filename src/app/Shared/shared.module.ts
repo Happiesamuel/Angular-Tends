@@ -12,6 +12,7 @@ import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { SkeletonModule } from 'primeng/skeleton';
 import { TabsModule } from 'primeng/tabs';
+import { DialogModule } from 'primeng/dialog';
 import { GoBackDirective } from './directives/go-back/go-back.directive';
 
 @NgModule({
@@ -29,6 +30,7 @@ import { GoBackDirective } from './directives/go-back/go-back.directive';
     SkeletonModule,
     MenuModule,
     TabsModule,
+    DialogModule,
   ],
   providers: [MessageService],
   exports: [
@@ -44,6 +46,7 @@ import { GoBackDirective } from './directives/go-back/go-back.directive';
     SkeletonModule,
     MenuModule,
     TabsModule,
+    DialogModule,
     GoBackDirective,
   ],
 })

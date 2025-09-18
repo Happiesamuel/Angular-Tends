@@ -4,6 +4,8 @@ import { MainLayoutComponent } from '../Layouts/main-layout/main-layout.componen
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { SettingsComponent } from './settings/settings.component';
 import { SubscriptionComponent } from './subscription/subscription.component';
+import { UpgradePlanComponent } from './upgrade-plan/upgrade-plan.component';
+import { SubComponent } from './sub/sub.component';
 
 const routes: Routes = [
   {
@@ -26,6 +28,10 @@ const routes: Routes = [
           {
             path: 'subscription',
             component: SubscriptionComponent,
+            children: [
+              { path: '', component: SubComponent },
+              { path: 'upgrade-plan', component: UpgradePlanComponent },
+            ],
           },
         ],
       },
