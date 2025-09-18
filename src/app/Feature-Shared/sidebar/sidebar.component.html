@@ -1,5 +1,5 @@
 <div [ngClass]="{'w-[15rem] ': !collapsed,'w-[5rem]':collapsed}"
-    class="bg-primary/15 py-5 px-4  hidden h-[100vh] lg:block fixed transition-all duration-300">
+    class="bg-primary/10 py-5 px-4  hidden h-[100vh] lg:block fixed transition-all duration-300">
 
     <div class="flex items-center mb-4">
         <div class="me-2">
@@ -13,9 +13,11 @@
     </div>
 
     <ul class="pt-3">
-        <li *ngFor="let link of sidebarLinks" class="flex items-center gap-3 py-3 px-4 menu-link cursor-pointer">
+        <li *ngFor="let link of sidebarLinks"
+            class="flex items-center gap-3 py-3 px-4 menu-link cursor-pointer leading-8 "
+            routerLinkActive="sidebar-active" [routerLinkActiveOptions]="{exact: true}">
             <a [routerLink]="link.path">
-                <i class="pi {{link.icon}}"></i>
+                <i class="pi {{link.icon}} me-4 active:!text-white"></i>
                 <span *ngIf="!collapsed" class="quick">{{link.label}}</span>
             </a>
         </li>
