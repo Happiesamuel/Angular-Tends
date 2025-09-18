@@ -40,11 +40,6 @@ export class SidebarComponent implements OnInit {
           icon: 'pi-gauge',
         },
         {
-          label: 'Subscribe',
-          path: '/client/subscribe',
-          icon: 'pi-bookmark',
-        },
-        {
           label: 'Quotations',
           path: '/client/quotations',
           icon: 'pi-book',
@@ -60,9 +55,9 @@ export class SidebarComponent implements OnInit {
           icon: 'pi-wallet',
         },
         {
-          label: 'Profile',
-          path: '/client/profile',
-          icon: 'pi-user',
+          label: 'Settings',
+          path: '/client/settings',
+          icon: 'pi-cog',
         },
       ];
     } else if (this.userType === 2) {

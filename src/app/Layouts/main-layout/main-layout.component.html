@@ -1,26 +1,16 @@
-<div class="flex h-screen">
-    <!-- Sidebar (desktop only, collapsible) -->
-    <div class="hidden lg:flex h-full transition-all duration-300 bg-primary/20 text-white"
-        [ngClass]="{ 'w-64': !collapsed, 'w-16': collapsed }">
+<div [ngClass]="{'lg:grid-cols-[15rem_1fr] ': !collapsed,'lg:grid-cols-[5rem_1fr]':collapsed}"
+    class="grid grid-cols-1  h-[200vh]  transition-all duration-300">
+    <div class="hidden lg:block">
         <app-sidebar [collapsed]="collapsed"></app-sidebar>
+
     </div>
+    <div class="content ">
+        <app-header [collapsed]="collapsed" (toggleSidebar)="toggleSidebar()"
+            (toggleCollapse)="toggleCollapse()"></app-header>
 
-    <!-- Main content -->
-    <div class="flex-1 flex flex-col">
-        <!-- Header -->
-        <app-header (toggleSidebar)="toggleSidebar()" (toggleCollapse)="toggleCollapse()"></app-header>
 
-        <!-- Page content -->
-        <main class="flex-1 overflow-auto p-4 bg-gray-50 quick">
+        <main class="pt-16">
             <router-outlet></router-outlet>
         </main>
     </div>
 </div>
-
-
-
-<!-- Drawer for mobile/tablet -->
-<p-drawer [(visible)]="sidebarVisible" position="left" class="md:hidden bg-primary" [modal]="true"
-    [style]="{ width: '16rem' }">
-    <app-sidebar></app-sidebar>
-</p-drawer>
