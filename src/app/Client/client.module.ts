@@ -10,6 +10,7 @@ import { QuotationsComponent } from './quotations/quotations.component';
 import { SharedModule } from '../Shared/shared.module';
 import { UpgradePlanComponent } from './upgrade-plan/upgrade-plan.component';
 import { SubComponent } from './sub/sub.component';
+import { BillingHistoryComponent } from './billing-history/billing-history.component';
 
 @NgModule({
   declarations: [
@@ -20,6 +21,7 @@ import { SubComponent } from './sub/sub.component';
     QuotationsComponent,
     UpgradePlanComponent,
     SubComponent,
+    BillingHistoryComponent,
   ],
   imports: [CommonModule, ClientRoutingModule, SharedModule],
 })
