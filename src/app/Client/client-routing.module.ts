@@ -6,6 +6,10 @@ import { SettingsComponent } from './settings/settings.component';
 import { SubscriptionComponent } from './subscription/subscription.component';
 import { UpgradePlanComponent } from './upgrade-plan/upgrade-plan.component';
 import { SubComponent } from './sub/sub.component';
+import { ProfileComponent } from './profile/profile.component';
+import { QuotationsComponent } from './quotations/quotations.component';
+import { PaymentsComponent } from './payments/payments.component';
+import { ProjectsComponent } from './projects/projects.component';
 
 const routes: Routes = [
   {
@@ -34,6 +38,22 @@ const routes: Routes = [
             ],
           },
         ],
+      },
+      {
+        path: 'profile',
+        component: ProfileComponent,
+      },
+      {
+        path: 'quotations',
+        component: QuotationsComponent,
+      },
+      {
+        path: 'payments',
+        component: PaymentsComponent,
+      },
+      {
+        path: 'projects',
+        component: ProjectsComponent,
       },
     ],
   },
