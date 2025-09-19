@@ -34,3 +34,6 @@ body {
 .p-toast-message-success {
   @apply rounded-lg shadow-lg border-none w-[300px]  mx-auto gap-0;
 }
+.active-tab {
+  @apply border-b-2 border-primary text-primary;
+}

@@ -1,24 +1,30 @@
-<div class="mx-4">
-  <div class="border-b border-gray-200">
-    <nav class="-mb-px flex space-x-8">
-      <a
-        routerLink="general"
-        routerLinkActive="border-b-2 border-blue-600 text-blue-600"
-        class="whitespace-nowrap py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-      >
-        General settings
-      </a>
-      <a
-        routerLink="subscription"
-        routerLinkActive="border-b-2 border-blue-600 text-blue-600"
-        class="whitespace-nowrap py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-      >
-        Subscription
-      </a>
-    </nav>
-  </div>
+<div class="mx-4 pt-2">
+  <!-- <p>
+    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptates omnis
+    eaque, tempora animi laudantium nostrum. Id suscipit cum sed repellat
+    commodi nulla voluptates, delectus cupiditate at minus recusandae fugiat
+    itaque.
+  </p> -->
+<div class="border-b pt-4 border-gray-200">
+  <nav class="-mb-px flex space-x-8">
+    <a
+      *ngFor="let tab of tabs"
+      [routerLink]="tab.route"
+      routerLinkActive="active-tab"
+      class="whitespace-nowrap py-2 flex items-center gap-1.5 px-1 border-b-2 border-transparent text-sm font-semibold hover:text-primary"
+    >
+      <i
+        [class]="tab.icon"
+        class="transition-colors"
+        [routerLinkActive]="'!text-primary'"
+      ></i>
+      <span>{{ tab.label }}</span>
+    </a>
+  </nav>
+</div>
 
-  <div class="py-4">
+
+  <div class="py-6">
     <router-outlet></router-outlet>
   </div>
 </div>

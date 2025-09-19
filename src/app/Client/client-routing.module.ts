@@ -6,6 +6,7 @@ import { SettingsComponent } from './settings/settings.component';
 import { SubscriptionComponent } from './subscription/subscription.component';
 import { UpgradePlanComponent } from './upgrade-plan/upgrade-plan.component';
 import { SubComponent } from './sub/sub.component';
+import { AccountComponent } from './account/account.component';
 
 const routes: Routes = [
   {
@@ -25,6 +26,10 @@ const routes: Routes = [
         path: 'settings',
         component: SettingsComponent,
         children: [
+          {
+            path: 'account',
+            component: AccountComponent,
+          },
           {
             path: 'subscription',
             component: SubscriptionComponent,
