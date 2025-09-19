@@ -45,14 +45,19 @@ export class SidebarComponent implements OnInit {
           icon: 'pi-book',
         },
         {
-          label: 'Project',
-          path: '/client/project',
+          label: 'Projects',
+          path: '/client/projects',
           icon: 'pi-folder',
         },
         {
           label: 'Payments',
           path: '/client/payments',
           icon: 'pi-wallet',
+        },
+        {
+          label: 'Profile',
+          path: '/client/profile',
+          icon: 'pi-user',
         },
         {
           label: 'Settings',

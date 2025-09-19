@@ -12,6 +12,8 @@ import { UpgradePlanComponent } from './upgrade-plan/upgrade-plan.component';
 import { SubComponent } from './sub/sub.component';
 import { BillingHistoryComponent } from './billing-history/billing-history.component';
 import { AccountComponent } from './account/account.component';
+import { ProfileComponent } from './profile/profile.component';
+import { PaymentsComponent } from './payments/payments.component';
 
 @NgModule({
   declarations: [
@@ -24,6 +26,8 @@ import { AccountComponent } from './account/account.component';
     SubComponent,
     BillingHistoryComponent,
     AccountComponent,
+    ProfileComponent,
+    PaymentsComponent,
   ],
   imports: [CommonModule, ClientRoutingModule, SharedModule],
 })
