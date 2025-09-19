@@ -31,6 +31,16 @@ export class AuthService {
       headers,
     });
   }
+  loginWithGoogle(data: User): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      Accept: 'text/plain',
+    });
+
+    return this.http.post('/api/Auth/google-login', data, {
+      headers,
+    });
+  }
 
   resendConfirmationEmail() {}
 }
