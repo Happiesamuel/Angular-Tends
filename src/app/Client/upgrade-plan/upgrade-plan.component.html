@@ -5,16 +5,16 @@
   <div
     class="flex flex-col border border-zinc-200 rounded-lg p-3 gap-2 md:w-[70%]"
   >
-    <div class="flex items-center justify-between">
+    <div class="flex lg:flex-row flex-col  lg:items-center gap-2 justify-between">
       <div class="">
         <h2 class="font-bold">Select New Plan</h2>
-        <p class="text-zinc-700 text-xs font-normal lg:text-[13px] w-[70%]">
+        <p class="text-zinc-700 text-xs font-normal lg:text-[13px] lg:w-[70%]">
           Choose a plan that fits your retail business needs, covering inventory
           management, sales tracking and more. No hidden fees, cancel anytime.
         </p>
       </div>
 
-      <div class="flex items-center bg-primary/5 p-2 rounded-lg">
+      <div class="flex items-center bg-primary/5 p-2 w-fit rounded-lg">
         <button
           *ngFor="let item of tabs"
           [ngClass]="{

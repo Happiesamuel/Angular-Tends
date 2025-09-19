@@ -17,15 +17,14 @@ export class SettingsComponent implements OnInit {
 
   tabs = [
     {
-      route: '/client/settings/subscription',
-      label: 'Subscription',
+      route: '/client/settings/account',
+      label: 'Account',
       icon: 'pi pi-home',
     },
-    { route: 'account', label: 'Account', icon: 'pi pi-list' },
     {
-      route: 'notification-setting',
-      label: 'Notification',
-      icon: 'pi pi-inbox',
+      route: '/client/settings/subscription',
+      label: 'Subscription',
+      icon: 'pi pi-calculator',
     },
   ];
 

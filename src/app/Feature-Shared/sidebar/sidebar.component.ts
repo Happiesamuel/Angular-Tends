@@ -61,7 +61,7 @@ export class SidebarComponent implements OnInit {
         },
         {
           label: 'Settings',
-          path: '/client/settings',
+          path: '/client/settings/account',
           icon: 'pi-cog',
         },
       ];

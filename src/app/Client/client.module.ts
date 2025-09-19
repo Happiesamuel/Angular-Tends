@@ -10,6 +10,8 @@ import { QuotationsComponent } from './quotations/quotations.component';
 import { SharedModule } from '../Shared/shared.module';
 import { UpgradePlanComponent } from './upgrade-plan/upgrade-plan.component';
 import { SubComponent } from './sub/sub.component';
+import { BillingHistoryComponent } from './billing-history/billing-history.component';
+import { AccountComponent } from './account/account.component';
 import { ProfileComponent } from './profile/profile.component';
 import { PaymentsComponent } from './payments/payments.component';
 
@@ -22,6 +24,8 @@ import { PaymentsComponent } from './payments/payments.component';
     QuotationsComponent,
     UpgradePlanComponent,
     SubComponent,
+    BillingHistoryComponent,
+    AccountComponent,
     ProfileComponent,
     PaymentsComponent,
   ],
