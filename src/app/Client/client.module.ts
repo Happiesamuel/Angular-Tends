@@ -14,6 +14,7 @@ import { BillingHistoryComponent } from './billing-history/billing-history.compo
 import { AccountComponent } from './account/account.component';
 import { ProfileComponent } from './profile/profile.component';
 import { PaymentsComponent } from './payments/payments.component';
+import { ConfirmSubscriptionComponent } from './confirm-subscription/confirm-subscription.component';
 
 @NgModule({
   declarations: [
@@ -28,6 +29,7 @@ import { PaymentsComponent } from './payments/payments.component';
     AccountComponent,
     ProfileComponent,
     PaymentsComponent,
+    ConfirmSubscriptionComponent,
   ],
   imports: [CommonModule, ClientRoutingModule, SharedModule],
 })
