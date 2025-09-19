@@ -12,10 +12,10 @@ export class NavBarComponent {
 
   buttons: { title: string; route: string; slug: string }[] = [
     { title: 'HOME', route: '#home', slug: 'home' },
-    { title: 'ABOUT US', route: '#about', slug: 'about' },
+    // { title: 'ABOUT US', route: '#about', slug: 'about' },
     { title: 'SERVICES', route: '#services', slug: 'services' },
     { title: 'PRICING', route: '#pricing', slug: 'pricing' },
-    { title: 'CONTACT US', route: '#contact', slug: 'contact' },
+    // { title: 'CONTACT US', route: '#contact', slug: 'contact' },
   ];
 
   @HostListener('window:scroll', [])

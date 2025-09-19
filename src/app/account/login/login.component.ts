@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth/auth.service';
 import { ToastService } from '../../toast.service';
 import { Router } from '@angular/router';
-
+declare const google: any;
 @Component({
   selector: 'app-login',
   standalone: false,
@@ -33,6 +33,44 @@ export class LoginComponent {
         ],
       ],
       password: [null, [Validators.required, Validators.minLength(6)]],
+    });
+  }
+
+  ngOnInit(): void {
+    google.accounts.id.initialize({
+      client_id:
+        '202746083523-alhm4arep02po8fgkcqefn0f1b1iatqj.apps.googleusercontent.com',
+      callback: this.handleCredentialResponse.bind(this),
+    });
+
+    google.accounts.id.renderButton(document.getElementById('googleBtn')!, {
+      theme: 'outline',
+      size: 'large',
+      text:'continue_with',
+      logo_alignment: 'center',
+    });
+
+    google.accounts.id.prompt();
+  }
+
+  handleCredentialResponse(response: any): void {
+    const idToken = response.credential;
+    console.log('Encoded JWT ID token: ', idToken, response);
+
+    this.authService.loginWithGoogle(idToken).subscribe({
+      next: (res) => {
+        console.log(res);
+        // const token = res.token;
+        // localStorage.setItem('token', JSON.stringify(token));
+        // localStorage.setItem('userData', JSON.stringify(res));
+        // const navigate = res.user.userType === 1 ? '/client' : '/admin';
+        // this.router.navigate([navigate]);
+        // this.toast.success('Login Successful', 'Welcome back!');
+      },
+      error: (err) => {
+        console.error(' Error:', err);
+        this.toast.error('Login Failed', err?.error?.message || err.statusText);
+      },
     });
   }
 
@@ -67,7 +105,10 @@ export class LoginComponent {
           },
           error: (err) => {
             console.error(' Error:', err);
-            this.toast.error('Login Failed', err?.error?.message || err.statusText);
+            this.toast.error(
+              'Login Failed',
+              err?.error?.message || err.statusText
+            );
           },
         })
         .add(() => {
