@@ -11,6 +11,7 @@ import { ProfileComponent } from './profile/profile.component';
 import { QuotationsComponent } from './quotations/quotations.component';
 import { PaymentsComponent } from './payments/payments.component';
 import { ProjectsComponent } from './projects/projects.component';
+import { ConfirmSubscriptionComponent } from './confirm-subscription/confirm-subscription.component';
 
 const routes: Routes = [
   {
@@ -40,6 +41,7 @@ const routes: Routes = [
             children: [
               { path: '', component: SubComponent },
               { path: 'upgrade-plan', component: UpgradePlanComponent },
+              { path: ':id', component: ConfirmSubscriptionComponent },
             ],
           },
         ],
