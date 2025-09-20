@@ -1,46 +1,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Story+Script&display=swap");
 
+/* --------------------
+   FONT / BRAND STYLES
+--------------------- */
 .logo-font {
   font-family: "Plus Jakarta Sans", sans-serif;
-}
-
-.bg-color {
-  background: linear-gradient(135deg, #4bba5b, #a7eca3);
-}
-
-.sidebar-active {
-  color: #fff !important;
-  background: linear-gradient(135deg, #4bba5b, #a7eca3);
-
-  font-weight: 600;
-  box-shadow: 0 6px 18px rgba(75, 186, 95, 0.12);
-}
-
-/* Icons & labels inside active link */
-.sidebar-active .pi {
-  color: #fff !important;
-}
-
-.menu-link:hover {
-  color: #fff;
-  background: linear-gradient(135deg, #4bba5b, #a7eca3);
-  box-shadow: 0 6px 18px rgba(75, 186, 95, 0.08);
-  margin-top: 5px;
-}
-
-.menu-link:hover i,
-.menu-link:hover .quick {
-  color: #fff !important;
-}
-
-.menu-link {
-  color: #05090e;
-  padding: 0.55rem 0.75rem;
-  border-radius: 0.5rem;
-}
-
-.menu-link a {
-  font-size: 15px;
 }
 
 .sb-brand {
@@ -52,4 +16,61 @@
 .small-muted {
   color: #6b7280;
   font-size: 0.82rem;
+}
+
+.bg-color {
+  background: linear-gradient(135deg, #4bba5b, #a7eca3);
+}
+
+/* --------------------
+   MENU LINK BASE
+--------------------- */
+.menu-link {
+  color: #475569; /* slate gray (default) */
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  transition: all 0.15s ease-in-out;
+}
+
+.menu-link a {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* --------------------
+   ACTIVE STATE
+--------------------- */
+.sidebar-active {
+  background: transparent;
+  border-left: 4px solid #4bba5b;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+  color: #000;
+  font-weight: 600;
+  padding-left: 0.75rem;
+}
+
+.sidebar-active .pi {
+  color: #4bba5b !important;
+}
+
+.sidebar-active .quick {
+  color: #000 !important;
+}
+
+/* --------------------
+   HOVER STATE
+--------------------- */
+.menu-link:hover {
+  background: rgba(75, 186, 91, 0.08); /* soft green tint */
+  color: #000;
+  font-weight: 500;
+}
+
+.menu-link:hover i {
+  color: #4bba5b !important; /* icons turn green */
+}
+
+.menu-link:hover .quick {
+  color: #000 !important;
 }
