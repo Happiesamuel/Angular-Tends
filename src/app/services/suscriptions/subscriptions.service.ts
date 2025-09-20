@@ -9,6 +9,6 @@ export class SubscriptionService {
   constructor(private http: HttpClient) {}
 
   getSubscriptionPlans(): Observable<any> {
-    return this.http.get(`/api/public`);
+    return this.http.get(`/api/public/subscription-plans`);
   }
 }
