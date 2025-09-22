@@ -57,7 +57,9 @@ export class LoginComponent {
     const idToken = response.credential;
     console.log('Encoded JWT ID token: ', idToken, response);
 
-    this.authService.loginWithGoogle(idToken).subscribe({
+   const  requestDto : {token:string}= { token: idToken };
+
+    this.authService.loginWithGoogle(requestDto).subscribe({
       next: (res) => {
         console.log(res);
         // const token = res.token;

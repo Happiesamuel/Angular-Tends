@@ -31,7 +31,7 @@ export class AuthService {
       headers,
     });
   }
-  loginWithGoogle(data: User): Observable<any> {
+  loginWithGoogle(data:{token:string}): Observable<any> {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       Accept: 'text/plain',
