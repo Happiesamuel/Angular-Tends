@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { User } from '../../model/authModel';
 import environment from '../../../environments/environment';
+import { ResponseService } from '../response/response.service';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +11,10 @@ import environment from '../../../environments/environment';
 export class AuthService {
   private baseUrl = environment.apiUrl;
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private responseService: ResponseService
+  ) {}
 
   registerUser(data: User): Observable<any> {
     const headers = new HttpHeaders({

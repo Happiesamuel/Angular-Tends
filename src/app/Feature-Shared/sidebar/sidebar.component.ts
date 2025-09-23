@@ -70,27 +70,32 @@ export class SidebarComponent implements OnInit {
         {
           label: 'Dashboard',
           path: '/admin/dashboard',
-          icon: 'pi-gauge',
+          icon: 'pi-objects-column',
         },
         {
-          label: 'Users',
-          path: '/admin/users',
+          label: 'Clients',
+          path: '/admin/clients',
           icon: 'pi-users',
         },
         {
-          label: 'Requests',
-          path: '/admin/requests',
+          label: 'Quotations',
+          path: '/admin/quotations',
           icon: 'pi-server',
         },
         {
           label: 'Subscriptions',
-          path: '/admin/subscribe',
+          path: '/admin/subscriptions',
           icon: 'pi-bookmark',
         },
         {
           label: 'Payments',
           path: '/admin/payments',
           icon: 'pi-wallet',
+        },
+        {
+          label: 'Settings',
+          path: '/admin/settings/account',
+          icon: 'pi-cog',
         },
       ];
     } else {

@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 import { MenuItem } from 'primeng/api';
+import { ResponseService } from '../../services/response/response.service';
+import { User } from '../../Models/LoginResponse'; // ✅ correct import
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-user-info',
@@ -9,11 +12,20 @@ import { MenuItem } from 'primeng/api';
 })
 export class UserInfoComponent {
   items: MenuItem[] = [];
-  user = { firstName: 'Blessing', lastName: 'Paul' };
+  user: User | null = null;
   initials: string = '';
 
+  constructor(
+    private responseService: ResponseService,
+    private router: Router
+  ) {}
+
   ngOnInit() {
-    this.initials = this.getInitials(this.user.firstName, this.user.lastName);
+    this.user = this.responseService.getUser();
+
+    if (this.user) {
+      this.initials = this.getInitials(this.user.firstName, this.user.lastName);
+    }
 
     this.items = [
       {
@@ -26,9 +38,7 @@ export class UserInfoComponent {
   }
 
   getInitials(first: string, last: string): string {
-    const f = first?.charAt(0).toUpperCase() || '';
-    const l = last?.charAt(0).toUpperCase() || '';
-    return f + l;
+    return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase();
   }
 
   openAccount() {
@@ -36,6 +46,7 @@ export class UserInfoComponent {
   }
 
   logout() {
-    console.log('Perform logout logic');
+    this.responseService.clearUserData();
+    this.router.navigate(['/account/login']);
   }
 }
