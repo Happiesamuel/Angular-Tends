@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-upgrade-plan',
@@ -59,7 +60,18 @@ export class UpgradePlanComponent {
       val: 'ann',
     },
   ];
+  list: string[] = [
+    'Unlimited AI learning assistance included.',
+    'Real-world projects included.',
+    'All courses included.',
+    'Skill paths included.',
+    'Career paths included.',
+    'Interview prep included.',
+    'Professional certifications included.',
+    'Career services included.',
+  ];
 
+  constructor(private router: Router) {}
   handleSelect(plan: string) {
     this.selectedPlan = plan;
   }
@@ -74,7 +86,7 @@ export class UpgradePlanComponent {
     }
   }
 
-    showDialog() {
-        this.visible = true;
-    }
+  navigate(plan: string) {
+    this.router.navigate([`/client/settings/subscription/${plan}`]);
+  }
 }

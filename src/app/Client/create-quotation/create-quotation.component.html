@@ -1,0 +1,203 @@
+<div class="px-2 lg:px-4">
+  <div class="flex justify-between items-center">
+    <h2 class="text-base font-semibold">Create Quotation</h2>
+    <div class="flex items-center gap-4">
+      <button
+        class="rounded-md text-primary bg-primary/10 px-4 py-2 border border-primary/5 text-xs cursor-pointer font-medium"
+      >
+        Save as Draft
+      </button>
+      <button
+        class="rounded-md text-white bg-primary px-4 py-2.5 text-xs cursor-pointer font-medium"
+      >
+        Submit Quote
+      </button>
+    </div>
+  </div>
+  <div class="flex gap-6 mt-6">
+    <div class="flex-1 rounded-md border border-zinc-200 shadow-2xs p-4">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <div
+            class="border-zinc-200 border shadow rounded-md py-1.5 transition-all duration-500 flex items-center gap-1.5 px-2"
+          >
+            <i class="pi-search pi !text-zinc-400 !text-xs"></i>
+            <input
+              class="outline-none text-xs placeholder:text-zinc-500 text-zinc-800 font-medium focus:w-[300px] w-[250px] transition-all duration-500"
+              placeholder="Search Quotation"
+            />
+          </div>
+
+          <div class="card flex justify-center">
+            <button
+              (click)="showDialog(def)"
+              label="Show"
+              class="rounded-md text-primary flex items-center border border-primary/5 gap-2 bg-primary/10 px-4 py-2 text-xs cursor-pointer font-medium"
+            >
+              <span>+</span> Add a Product
+            </button>
+          </div>
+        </div>
+        <button
+          class="flex items-center gap-1 text-primary font-medium cursor-pointer text-xs"
+        >
+          <i class="pi pi-cog !text-primary"></i>
+          <p>Edit Table</p>
+        </button>
+      </div>
+
+      <div *ngIf="!products.length; then noProduct; else showProducts"></div>
+
+      <ng-template #noProduct>
+        <div class="h-[300px] flex flex-col items-center justify-center">
+          <div
+            class="size-12 bg-primary/20 flex items-center justify-center rounded-full"
+          >
+            <i class="pi-file-export pl-1 pi !text-xl !text-primary"></i>
+          </div>
+          <p class="text-sm text-zinc-400 font-semibold pt-2">
+            Add a product to continue
+          </p>
+        </div>
+      </ng-template>
+
+      <ng-template #showProducts>
+        <div
+          class="grid grid-cols-[1fr_1fr_1fr_1fr_0.2fr] border-b border-zinc-300 bg-red-5 mt-6"
+        >
+          <h6 class="text-sm px-3 border-r border-zinc-300 pb-2 font-semibold">
+            NAME
+          </h6>
+          <h6 class="text-sm px-3 border-r border-zinc-300 pb-2 font-semibold">
+            UNIT
+          </h6>
+          <h6 class="text-sm px-3 border-r border-zinc-300 pb-2 font-semibold">
+            QUANTITY
+          </h6>
+          <h6 class="text-sm px-3 border-r border-zinc-300 pb-2 font-semibold">
+            CATEGORY
+          </h6>
+          <h6 class="text-sm px-2 font-semibold"></h6>
+        </div>
+
+        <div class="max-h-[500px] overflow-y-scroll scrollbar-hide">
+          <div
+            *ngFor="let list of products"
+            class="grid grid-cols-[1fr_1fr_1fr_1fr_0.2fr] border-b last:border-b-0 border-zinc-300 bg-red-5"
+          >
+            <h6
+              class="text-sm px-3 border-r border-zinc-300 py-2.5 font-medium"
+            >
+              {{ list.name }}
+            </h6>
+            <h6
+              class="text-sm px-6 border-r border-zinc-300 py-2.5 font-medium"
+            >
+              {{ list.unit }}
+            </h6>
+            <h6
+              class="text-sm px-6 border-r border-zinc-300 py-2.5 font-medium"
+            >
+              {{ list.quantity }}
+            </h6>
+            <h6
+              class="text-sm px-6 border-r border-zinc-300 py-2.5 font-medium"
+            >
+              {{ list.category }}
+            </h6>
+            <h6 class="text-sm px-2 py-2.5 font-semibold">
+              <p-menu [model]="items" [popup]="true" #menu></p-menu>
+              <i
+                (click)="openMenu($event, list, menu)"
+                class="pi pi-ellipsis-v !text-zinc-600 cursor-pointer !text-xs"
+              ></i>
+            </h6>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+    <div
+      class="w-[20rem] rounded-md border border-zinc-200 shadow-2xs p-4 h-[200px]"
+    ></div>
+  </div>
+</div>
+
+<div
+  *ngIf="visible"
+  class="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+>
+  <div class="bg-white max-w-lg w-full rounded-lg shadow-lg p-6 animate-fadeIn">
+    <h2 class="text-base font-semibold mb-4">Add a Product</h2>
+    <form
+      [formGroup]="quoteForm"
+      (ngSubmit)="handleSubmit()"
+      class="space-y-2 mb-4"
+    >
+      <div class="flex items-center gap-2 w-full">
+        <input
+          formControlName="name"
+          type="text"
+          placeholder="Name"
+          class="flex-auto border border-gray-300 placeholder:text-zinc-500 text-black font-medium rounded-md px-3 py-1.5 text-sm focus:ring focus:ring-primary focus:outline-none"
+          autocomplete="off"
+        />
+
+        <input
+          formControlName="category"
+          type="text"
+          placeholder="Category"
+          class="flex-auto border border-gray-300 placeholder:text-zinc-500 text-black font-medium rounded-md px-3 py-1.5 text-sm focus:ring focus:ring-primary focus:outline-none"
+          autocomplete="off"
+        />
+      </div>
+
+      <textarea
+        formControlName="description"
+        placeholder="Description"
+        class="flex-auto border w-full border-gray-300 placeholder:text-zinc-500 resize-none h-[120px] text-black font-medium rounded-md px-3 py-1.5 text-sm focus:ring focus:ring-primary focus:outline-none"
+        autocomplete="off"
+      ></textarea>
+
+      <textarea
+        formControlName="specification"
+        placeholder="Specification"
+        class="flex-auto border w-full border-gray-300 placeholder:text-zinc-500 resize-none h-[120px] text-black font-medium rounded-md px-3 py-1.5 text-sm focus:ring focus:ring-primary focus:outline-none"
+        autocomplete="off"
+      ></textarea>
+
+      <div class="flex items-center gap-2 w-full">
+        <input
+          formControlName="quantity"
+          type="number"
+          placeholder="Quantity"
+          class="flex-auto border border-gray-300 placeholder:text-zinc-500 w-full text-black font-medium rounded-md px-3 py-1.5 text-sm focus:ring focus:ring-primary focus:outline-none"
+          autocomplete="off"
+        />
+
+        <input
+          formControlName="unit"
+          type="text"
+          placeholder="Unit"
+          class="flex-auto border border-gray-300 placeholder:text-zinc-500 text-black w-full font-medium rounded-md px-3 py-1.5 text-sm focus:ring focus:ring-primary focus:outline-none"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="flex justify-center w-full gap-2">
+        <button
+          type="button"
+          class="px-4 py-1.5 text-xs font-medium w-full text-primary bg-primary/20 border border-primary/20 cursor-pointer rounded-md"
+          (click)="visible = false"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="px-4 py-1.5 text-xs font-medium w-full text-white bg-primary rounded-md hover:bg-primary/80 cursor-pointer"
+        >
+          Submit
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

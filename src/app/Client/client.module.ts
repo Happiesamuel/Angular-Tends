@@ -15,6 +15,9 @@ import { AccountComponent } from './account/account.component';
 import { ProfileComponent } from './profile/profile.component';
 import { PaymentsComponent } from './payments/payments.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
+import { ConfirmSubscriptionComponent } from './confirm-subscription/confirm-subscription.component';
+import { CreateQuotationComponent } from './create-quotation/create-quotation.component';
+import { AllQuotationsComponent } from './all-quotations/all-quotations.component';
 
 @NgModule({
   declarations: [
@@ -30,6 +33,9 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
     ProfileComponent,
     PaymentsComponent,
     ResetPasswordComponent,
+    ConfirmSubscriptionComponent,
+    CreateQuotationComponent,
+    AllQuotationsComponent,
   ],
   imports: [CommonModule, ClientRoutingModule, SharedModule],
 })

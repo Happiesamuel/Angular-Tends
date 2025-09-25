@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth/auth.service';
 import { ToastService } from '../../toast.service';
 import { Router } from '@angular/router';
-
+import { GoogleAuthService } from '../../services/auth/google-auth.service';
+declare const google: any;
 @Component({
   selector: 'app-sign-up',
   standalone: false,
@@ -15,12 +16,13 @@ export class SignUpComponent {
   isSubmitting: boolean = false;
   showPassword: boolean = false;
   showConfirmPassword: boolean = false;
-
+  @ViewChild('googleBtn', { static: true }) googleBtn!: ElementRef;
   constructor(
     private form: FormBuilder,
     private authService: AuthService,
     private toast: ToastService,
-    private router: Router
+    private router: Router,
+    private googleAuth: GoogleAuthService
   ) {
     this.signUpForm = this.form.group(
       {
@@ -48,6 +50,40 @@ export class SignUpComponent {
       },
       { validators: this.confirmationPasswordValidator }
     );
+  }
+
+  ngAfterViewInit(): void {
+    this.googleAuth.init(this.handleCredentialResponse.bind(this));
+
+    this.googleAuth.renderButton(this.googleBtn.nativeElement, {
+      theme: 'outline',
+      size: 'large',
+      text: 'continue_with',
+      logo_alignment: 'center',
+    });
+  }
+
+  handleCredentialResponse(response: any): void {
+    const idToken = response.credential;
+    console.log('Encoded JWT ID token: ', idToken, response);
+
+    const requestDto: { token: string } = { token: idToken };
+
+    this.authService.loginWithGoogle(requestDto).subscribe({
+      next: (res) => {
+        console.log(res);
+        // const token = res.token;
+        // localStorage.setItem('token', JSON.stringify(token));
+        // localStorage.setItem('userData', JSON.stringify(res));
+        // const navigate = res.user.userType === 1 ? '/client' : '/admin';
+        // this.router.navigate([navigate]);
+        // this.toast.success('Login Successful', 'Welcome back!');
+      },
+      error: (err) => {
+        console.error(' Error:', err);
+        this.toast.error('Login Failed', err?.error?.message || err.statusText);
+      },
+    });
   }
 
   confirmationPasswordValidator(formGroup: FormGroup) {
