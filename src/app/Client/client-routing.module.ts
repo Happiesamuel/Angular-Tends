@@ -12,6 +12,8 @@ import { QuotationsComponent } from './quotations/quotations.component';
 import { PaymentsComponent } from './payments/payments.component';
 import { ProjectsComponent } from './projects/projects.component';
 import { ConfirmSubscriptionComponent } from './confirm-subscription/confirm-subscription.component';
+import { CreateQuotationComponent } from './create-quotation/create-quotation.component';
+import { AllQuotationsComponent } from './all-quotations/all-quotations.component';
 
 const routes: Routes = [
   {
@@ -53,6 +55,10 @@ const routes: Routes = [
       {
         path: 'quotations',
         component: QuotationsComponent,
+        children: [
+          { path: '', component: AllQuotationsComponent },
+          { path: 'create', component: CreateQuotationComponent },
+        ],
       },
       {
         path: 'payments',

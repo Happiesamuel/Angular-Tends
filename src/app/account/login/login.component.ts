@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth/auth.service';
 import { ToastService } from '../../toast.service';
 import { Router } from '@angular/router';
-declare const google: any;
+import { GoogleAuthService } from '../../services/auth/google-auth.service';
 @Component({
   selector: 'app-login',
   standalone: false,
@@ -16,10 +16,12 @@ export class LoginComponent {
   showPassword: boolean = false;
   showConfirmPassword: boolean = false;
 
+  @ViewChild('googleBtn', { static: true }) googleBtn!: ElementRef;
   constructor(
     private form: FormBuilder,
     private authService: AuthService,
     private toast: ToastService,
+    private googleAuth: GoogleAuthService,
     private router: Router
   ) {
     this.loginForm = this.form.group({
@@ -36,28 +38,22 @@ export class LoginComponent {
     });
   }
 
-  ngOnInit(): void {
-    google.accounts.id.initialize({
-      client_id:
-        '202746083523-alhm4arep02po8fgkcqefn0f1b1iatqj.apps.googleusercontent.com',
-      callback: this.handleCredentialResponse.bind(this),
-    });
+  ngAfterViewInit(): void {
+    this.googleAuth.init(this.handleCredentialResponse.bind(this));
 
-    google.accounts.id.renderButton(document.getElementById('googleBtn')!, {
+    this.googleAuth.renderButton(this.googleBtn.nativeElement, {
       theme: 'outline',
       size: 'large',
-      text:'continue_with',
+      text: 'continue_with',
       logo_alignment: 'center',
     });
-
-    google.accounts.id.prompt();
   }
 
   handleCredentialResponse(response: any): void {
     const idToken = response.credential;
     console.log('Encoded JWT ID token: ', idToken, response);
 
-   const  requestDto : {token:string}= { token: idToken };
+    const requestDto: { token: string } = { token: idToken };
 
     this.authService.loginWithGoogle(requestDto).subscribe({
       next: (res) => {
