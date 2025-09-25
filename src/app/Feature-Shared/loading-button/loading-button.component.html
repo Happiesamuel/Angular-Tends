@@ -1,0 +1,10 @@
+<button [type]="type" [ngClass]="classes" [disabled]="loading || disabled"
+    class="flex items-center justify-center gap-2">
+    <!-- Spinner (only shows when loading) -->
+    <span *ngIf="loading" class="w-5 h-5 rounded-full border-2 border-t-transparent border-white animate-spin">
+    </span>
+    <!-- Button text -->
+    <span>
+        {{ loading ? 'Please Wait ...' : text }}
+    </span>
+</button>

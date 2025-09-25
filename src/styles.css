@@ -46,3 +46,32 @@ body {
 .btn-outline-primary {
   @apply border border-primary text-primary hover:bg-primary hover:text-white transition rounded-lg text-sm cursor-pointer;
 }
+
+.p-message .p-message-text {
+  @apply text-sm;
+}
+
+.p-message.p-message-success {
+  background-color: color-mix(in srgb, #22c55e, transparent 84%) !important;
+  color: #166534 !important; /* dark green for text */
+  border: none !important;
+}
+
+.p-message.p-message-warn {
+  background-color: color-mix(in srgb, #eab308, transparent 84%) !important;
+  color: #854d0e !important; /* dark amber for text */
+  border: none !important;
+}
+
+.p-message.p-message-error {
+  background-color: color-mix(in srgb, #ef4444, transparent 84%) !important;
+  color: #991b1b !important; /* dark red for text */
+  border: none !important;
+  font-size: 12px !important;
+}
+
+.p-message.p-message-info {
+  background-color: color-mix(in srgb, #3b82f6, transparent 84%) !important;
+  color: #1e3a8a !important; /* dark blue for text */
+  border: none !important;
+}

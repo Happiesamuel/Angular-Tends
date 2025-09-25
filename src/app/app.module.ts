@@ -26,6 +26,7 @@ import { authInterceptor } from './interceptors/auth.interceptor';
 import { ConfirmationComponent } from './account/confirmation/confirmation.component';
 import { UnauthorizedComponent } from './pages/unauthorized/unauthorized.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
+import { FeatureSharedModule } from './Feature-Shared/feature-shared.module';
 
 @NgModule({
   declarations: [
@@ -38,10 +39,15 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
     UnauthorizedComponent,
     PageNotFoundComponent,
   ],
-  imports: [BrowserModule, AppRoutingModule, SharedModule, LayoutsModule],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    SharedModule,
+    LayoutsModule,
+    FeatureSharedModule,
+  ],
   providers: [
     provideAnimationsAsync(),
-    provideHttpClient(),
     providePrimeNG({
       theme: {
         preset: Lara,

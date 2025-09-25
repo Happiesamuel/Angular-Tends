@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { User } from '../../model/authModel';
 import environment from '../../../environments/environment';
 import { ResponseService } from '../response/response.service';
+import { ChangePassword, PasswordReset } from '../../Models/ChangePassword';
 
 @Injectable({
   providedIn: 'root',
@@ -37,4 +38,12 @@ export class AuthService {
   }
 
   resendConfirmationEmail() {}
+
+  forgotPassword(data: PasswordReset): Observable<any> {
+    return this.http.post('/api/Auth/password-reset-request', data);
+  }
+
+  changePassword(data: ChangePassword) {
+    return this.http.post('/api/Auth/change-password', data);
+  }
 }
