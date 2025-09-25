@@ -15,6 +15,8 @@ import { AccountComponent } from './account/account.component';
 import { ProfileComponent } from './profile/profile.component';
 import { PaymentsComponent } from './payments/payments.component';
 import { ConfirmSubscriptionComponent } from './confirm-subscription/confirm-subscription.component';
+import { CreateQuotationComponent } from './create-quotation/create-quotation.component';
+import { AllQuotationsComponent } from './all-quotations/all-quotations.component';
 
 @NgModule({
   declarations: [
@@ -30,6 +32,8 @@ import { ConfirmSubscriptionComponent } from './confirm-subscription/confirm-sub
     ProfileComponent,
     PaymentsComponent,
     ConfirmSubscriptionComponent,
+    CreateQuotationComponent,
+    AllQuotationsComponent,
   ],
   imports: [CommonModule, ClientRoutingModule, SharedModule],
 })

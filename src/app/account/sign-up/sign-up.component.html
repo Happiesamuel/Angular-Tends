@@ -240,10 +240,10 @@
     type="submit"
     *ngIf="isSubmitting"
     [disabled]="signUpForm.invalid || isSubmitting"
-    class="w-full bg-primary  py-2 sm:py-2.5 text-sm flex items-center justify-center sm:text-base rounded-lg cursor-not-allowed hover:bg-primary/80 transition-all mb-[1.75rem]"
+    class="w-full bg-primary py-2 sm:py-2.5 text-sm flex items-center justify-center sm:text-base rounded-lg cursor-not-allowed hover:bg-primary/80 transition-all mb-[1.75rem]"
   >
     <div
-      class="size-5 rounded-full border-2  border-t-transparent border-white animate-spin"
+      class="size-5 rounded-full border-2 border-t-transparent border-white animate-spin"
     ></div>
   </button>
 
@@ -255,17 +255,7 @@
   </div>
 
   <!-- Google Login Button -->
-  <button
-    type="button"
-    class="w-full flex items-center justify-center gap-2 border border-primary rounded-lg py-2 sm:py-2 text-xs sm:text-sm font-normal text-primary quick cursor-pointerj hover:bg-gray-50 transition"
-  >
-    <img
-      src="https://www.svgrepo.com/show/355037/google.svg"
-      alt="Google"
-      class="w-4 h-4 sm:w-5 sm:h-5"
-    />
-    Sign up with Google
-  </button>
+  <div #googleBtn id="googleBtn" class="border border-primary rounded-md"></div>
 
   <!-- Terms & Privacy -->
   <p

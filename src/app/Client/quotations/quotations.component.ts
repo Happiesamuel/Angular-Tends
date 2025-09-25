@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-quotations',
   standalone: false,
   templateUrl: './quotations.component.html',
-  styleUrl: './quotations.component.css'
+  styleUrl: './quotations.component.css',
 })
-export class QuotationsComponent {
-
-}
+export class QuotationsComponent {}
