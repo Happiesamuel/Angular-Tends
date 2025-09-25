@@ -1,4 +1,4 @@
-import Enviroment from './model';
+import Enviroment from './Model';
 
 const environment = {
   production: true,

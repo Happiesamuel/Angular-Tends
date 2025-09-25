@@ -14,9 +14,12 @@ import { SkeletonModule } from 'primeng/skeleton';
 import { TabsModule } from 'primeng/tabs';
 import { DialogModule } from 'primeng/dialog';
 import { GoBackDirective } from './directives/go-back/go-back.directive';
+import { MessageModule } from 'primeng/message';
+import { LoadingButtonComponent } from './loading-button/loading-button.component';
+import { AccordionModule } from 'primeng/accordion';
 
 @NgModule({
-  declarations: [FooterComponent, GoBackDirective],
+  declarations: [FooterComponent, GoBackDirective, LoadingButtonComponent],
   imports: [
     CommonModule,
     FormsModule,
@@ -31,6 +34,8 @@ import { GoBackDirective } from './directives/go-back/go-back.directive';
     MenuModule,
     TabsModule,
     DialogModule,
+    MessageModule,
+    AccordionModule,
   ],
   providers: [MessageService],
   exports: [
@@ -48,6 +53,9 @@ import { GoBackDirective } from './directives/go-back/go-back.directive';
     TabsModule,
     DialogModule,
     GoBackDirective,
+    MessageModule,
+    LoadingButtonComponent,
+    AccordionModule,
   ],
 })
 export class SharedModule {}

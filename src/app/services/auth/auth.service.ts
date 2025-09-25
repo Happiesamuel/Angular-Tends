@@ -3,6 +3,8 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { User } from '../../model/authModel';
 import environment from '../../../environments/environment';
+import { ResponseService } from '../response/response.service';
+import { ChangePassword, PasswordReset } from '../../Models/ChangePassword';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +12,10 @@ import environment from '../../../environments/environment';
 export class AuthService {
   private baseUrl = environment.apiUrl;
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private responseService: ResponseService
+  ) {}
 
   registerUser(data: User): Observable<any> {
     const headers = new HttpHeaders({
@@ -43,4 +48,16 @@ export class AuthService {
   }
 
   resendConfirmationEmail() {}
+
+  forgotPassword(data: PasswordReset): Observable<any> {
+    return this.http.post('/api/Auth/password-reset-request', data);
+  }
+
+  changePassword(data: ChangePassword) {
+    return this.http.post('/api/Auth/change-password', data);
+  }
+
+  LogOut() {
+    return this.http.post('/api/Auth/logout', {});
+  }
 }

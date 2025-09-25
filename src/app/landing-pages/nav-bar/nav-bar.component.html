@@ -1,25 +1,16 @@
 <nav
-  class="flex justify-between bg-white border-b border-primary/30 z-30 shado shadow-primary/10 bg-whit inter px-2 lg:pl-8 fixed w-full max-w-[144rem] mx-auto lg:pr-16 py-3"
->
+  class="flex justify-between bg-white border-b border-primary/30 z-30 shado shadow-primary/10 bg-whit inter px-2 lg:pl-8 fixed w-full max-w-[144rem] mx-auto lg:pr-16 py-3">
   <div class="max-w-[1550px] flex items-center justify-between w-full mx-auto">
-    <img
-      class="w-[120px] object-center object-contain"
-      src="assets/images/logo.png"
-      alt="Logo"
-    />
+    <img class="w-[120px] object-center object-contain" src="assets/images/logo.png" alt="Logo" />
     <app-mobile-sidebar></app-mobile-sidebar>
 
     <div class="lg:flex items-center gap-10 hidden">
       <ul class="flex items-center gap-10">
-        <li
-          *ngFor="let button of buttons"
-          class="text-xs font-medium cursor-pointer"
-          [ngClass]="{
+        <li *ngFor="let button of buttons" class="text-xs font-medium cursor-pointer" [ngClass]="{
             'text-primary relative  after:block after:w-full after:h-[2px] after:bg-primary after:mx-auto after:mt-1 pt-1  ':
               activeSection === button.slug,
             'text-black': activeSection !== button.slug
-          }"
-        >
+          }">
           <a (click)="scrollToSection(button.slug)">
             {{ button.title }}
           </a>

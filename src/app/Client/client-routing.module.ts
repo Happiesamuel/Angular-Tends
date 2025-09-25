@@ -14,6 +14,7 @@ import { ProjectsComponent } from './projects/projects.component';
 import { ConfirmSubscriptionComponent } from './confirm-subscription/confirm-subscription.component';
 import { CreateQuotationComponent } from './create-quotation/create-quotation.component';
 import { AllQuotationsComponent } from './all-quotations/all-quotations.component';
+import { ResetPasswordComponent } from './reset-password/reset-password.component';
 
 const routes: Routes = [
   {
@@ -45,6 +46,10 @@ const routes: Routes = [
               { path: 'upgrade-plan', component: UpgradePlanComponent },
               { path: ':id', component: ConfirmSubscriptionComponent },
             ],
+          },
+          {
+            path: 'reset-password',
+            component: ResetPasswordComponent,
           },
         ],
       },

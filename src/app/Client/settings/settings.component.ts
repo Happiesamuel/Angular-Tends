@@ -26,6 +26,11 @@ export class SettingsComponent implements OnInit {
       label: 'Subscription',
       icon: 'pi pi-calculator',
     },
+    {
+      route: '/client/settings/reset-password',
+      label: 'Reset Password',
+      icon: 'pi pi-lock',
+    },
   ];
 
   ngOnInit(): void {

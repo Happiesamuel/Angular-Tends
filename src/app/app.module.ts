@@ -41,7 +41,6 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
   imports: [BrowserModule, AppRoutingModule, SharedModule, LayoutsModule],
   providers: [
     provideAnimationsAsync(),
-    provideHttpClient(),
     providePrimeNG({
       theme: {
         preset: Lara,

@@ -4,6 +4,8 @@ import { AuthService } from '../../services/auth/auth.service';
 import { ToastService } from '../../toast.service';
 import { Router } from '@angular/router';
 import { GoogleAuthService } from '../../services/auth/google-auth.service';
+import { ResponseService } from '../../services/response/response.service';
+
 @Component({
   selector: 'app-login',
   standalone: false,
@@ -22,7 +24,8 @@ export class LoginComponent {
     private authService: AuthService,
     private toast: ToastService,
     private googleAuth: GoogleAuthService,
-    private router: Router
+    private router: Router,
+    private responseService: ResponseService
   ) {
     this.loginForm = this.form.group({
       email: [
@@ -94,15 +97,19 @@ export class LoginComponent {
         .loginUser(this.loginForm.value)
         .subscribe({
           next: (res) => {
-            const token = res.token;
-            localStorage.setItem('token', JSON.stringify(token));
-            localStorage.setItem('userData', JSON.stringify(res));
+            this.responseService.saveLoginResponse(res);
             const navigate = res.user.userType === 1 ? '/client' : '/admin';
             this.router.navigate([navigate]);
             this.toast.success('Login Successful', 'Welcome back!');
+            console.log(res);
+            console.log(this.responseService.getToken()); // if you still want to check
           },
           error: (err) => {
             console.error(' Error:', err);
+            this.toast.error(
+              'Login Failed',
+              err?.error?.message || err.statusText
+            );
             this.toast.error(
               'Login Failed',
               err?.error?.message || err.statusText

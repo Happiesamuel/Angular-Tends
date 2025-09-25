@@ -14,6 +14,7 @@ import { BillingHistoryComponent } from './billing-history/billing-history.compo
 import { AccountComponent } from './account/account.component';
 import { ProfileComponent } from './profile/profile.component';
 import { PaymentsComponent } from './payments/payments.component';
+import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { ConfirmSubscriptionComponent } from './confirm-subscription/confirm-subscription.component';
 import { CreateQuotationComponent } from './create-quotation/create-quotation.component';
 import { AllQuotationsComponent } from './all-quotations/all-quotations.component';
@@ -31,6 +32,7 @@ import { AllQuotationsComponent } from './all-quotations/all-quotations.componen
     AccountComponent,
     ProfileComponent,
     PaymentsComponent,
+    ResetPasswordComponent,
     ConfirmSubscriptionComponent,
     CreateQuotationComponent,
     AllQuotationsComponent,

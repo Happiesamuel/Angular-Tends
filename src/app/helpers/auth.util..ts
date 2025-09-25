@@ -1,5 +1,11 @@
+
+import { LoginResponse } from '../Models/LoginResponse';
+
 export function getUserType(): number | null {
-  // const userType = localStorage.getItem('userType');
-  const userType = 1;
-  return userType ? Number(userType) : null;
+  const userData = localStorage.getItem('userData');
+  if (!userData) {
+    return null; // nothing stored
+  }
+  const parsedData = JSON.parse(userData) as LoginResponse;
+  return parsedData.user?.userType ?? null;
 }
