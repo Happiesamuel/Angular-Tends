@@ -26,8 +26,6 @@ import { authInterceptor } from './interceptors/auth.interceptor';
 import { ConfirmationComponent } from './account/confirmation/confirmation.component';
 import { UnauthorizedComponent } from './pages/unauthorized/unauthorized.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
-import { FeatureSharedModule } from './Feature-Shared/feature-shared.module';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
   declarations: [
@@ -40,7 +38,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     UnauthorizedComponent,
     PageNotFoundComponent,
   ],
-  imports: [BrowserModule, AppRoutingModule, SharedModule, LayoutsModule, NgbModule],
+  imports: [BrowserModule, AppRoutingModule, SharedModule, LayoutsModule],
   providers: [
     provideAnimationsAsync(),
     providePrimeNG({

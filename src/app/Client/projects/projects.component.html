@@ -1,1 +1,22 @@
-<p>projects works!</p>
+<div class="p-6">
+    <!-- Page header -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-xl font-bold">Projects</h1>
+        <button class="px-3 py-1.5 bg-primary text-white rounded-lg hover:bg-primary/80 text-sm">
+            + New Project
+        </button>
+    </div>
+
+    <div class="card">
+        <p-accordion [value]="0">
+            @for (tab of tabs; track tab.title) {
+            <p-accordion-panel [value]="tab.value">
+                <p-accordion-header>{{ tab.title }}</p-accordion-header>
+                <p-accordion-content>
+                    <p class="m-0">{{ tab.content }}</p>
+                </p-accordion-content>
+            </p-accordion-panel>
+            }
+        </p-accordion>
+    </div>
+</div>
