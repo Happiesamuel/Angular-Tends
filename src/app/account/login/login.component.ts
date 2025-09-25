@@ -24,7 +24,6 @@ export class LoginComponent {
     private authService: AuthService,
     private toast: ToastService,
     private googleAuth: GoogleAuthService,
-    private router: Router
     private router: Router,
     private responseService: ResponseService
   ) {
