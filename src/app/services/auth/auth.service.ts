@@ -46,4 +46,8 @@ export class AuthService {
   changePassword(data: ChangePassword) {
     return this.http.post('/api/Auth/change-password', data);
   }
+
+  LogOut() {
+    return this.http.post('/api/Auth/logout', {});
+  }
 }

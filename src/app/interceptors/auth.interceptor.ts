@@ -17,10 +17,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         Authorization: `Bearer ` + token,
       },
     });
-  } else {
-    helperService.handleSessionExpired();
   }
-
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401) {

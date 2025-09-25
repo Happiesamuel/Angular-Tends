@@ -7,7 +7,6 @@ import { NotificationComponent } from './notification/notification.component';
 import { UserInfoComponent } from './user-info/user-info.component';
 import { UserMobileSidebarComponent } from './user-mobile-sidebar/user-mobile-sidebar.component';
 import { AdminRoutingModule } from '../Admin/admin-routing.module';
-import { LoadingButtonComponent } from './loading-button/loading-button.component';
 
 @NgModule({
   declarations: [
@@ -16,14 +15,8 @@ import { LoadingButtonComponent } from './loading-button/loading-button.componen
     NotificationComponent,
     UserInfoComponent,
     UserMobileSidebarComponent,
-    LoadingButtonComponent,
   ],
   imports: [CommonModule, SharedModule, AdminRoutingModule],
-  exports: [
-    SidebarComponent,
-    HeaderComponent,
-    UserMobileSidebarComponent,
-    LoadingButtonComponent,
-  ],
+  exports: [SidebarComponent, HeaderComponent, UserMobileSidebarComponent],
 })
 export class FeatureSharedModule {}

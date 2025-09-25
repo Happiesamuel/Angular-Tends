@@ -39,13 +39,7 @@ import { FeatureSharedModule } from './Feature-Shared/feature-shared.module';
     UnauthorizedComponent,
     PageNotFoundComponent,
   ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    SharedModule,
-    LayoutsModule,
-    FeatureSharedModule,
-  ],
+  imports: [BrowserModule, AppRoutingModule, SharedModule, LayoutsModule],
   providers: [
     provideAnimationsAsync(),
     providePrimeNG({
