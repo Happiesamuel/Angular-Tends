@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NgForm } from '@angular/forms';
+import { FormArray, NgForm } from '@angular/forms';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MenuItem, MenuItemCommandEvent } from 'primeng/api';
 interface Model {
@@ -70,6 +70,7 @@ export class CreateQuotationComponent {
       specification: [this.model.specification],
       quantity: [this.model.quantity, [Validators.min(1)]],
       unit: [this.model.unit],
+      specificatio: this.fb.array([]),
     });
   }
   showDialog(obj: Model) {
@@ -138,5 +139,21 @@ export class CreateQuotationComponent {
 
   handleDelete(prod: Model) {
     this.products = this.products.filter((x) => x.id !== prod.id);
+  }
+  get items(): FormArray {
+    return this.myForm.get('items') as FormArray;
+  }
+  newItem(): FormGroup {
+    return this.fb.group({
+      name: ['', Validators.required],
+    });
+  }
+
+  addItem() {
+    this.items.push(this.newItem());
+  }
+
+  removeItem(i: number) {
+    this.items.removeAt(i);
   }
 }
