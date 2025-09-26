@@ -1,27 +1,21 @@
-<div class="px-2 lg:px-4 py-2">
+<div>
   <div class="flex sm:flex-row flex-col md:items-center gap-4 justify-between mb-4">
     <div
-      class="border-zinc-200 border shadow rounded-md py-1.5 transition-all duration-500 flex items-center gap-1.5 px-2"
-    >
+      class="border-zinc-200 border shadow rounded-md py-1.5 transition-all duration-500 flex items-center gap-1.5 px-2">
       <i class="pi-search pi !text-zinc-400 !text-xs"></i>
-      <input
-        class="outline-none text-xs text-zinc-400 focus:w-[200px] transition-all duration-500"
-        placeholder="Search Quotation"
-      />
+      <input class="outline-none text-xs text-zinc-400 focus:w-[200px] transition-all duration-500"
+        placeholder="Search Quotation" />
     </div>
     <div class="flex md:items-center justify-end gap-2 flex-co">
       <button
-        class="bg-white text-zinc-400 border-zinc-200 border shadow rounded-md px-4 py-1 text-xs md:text-sm cursor-pointer font-medium"
-      >
+        class="bg-white text-zinc-400 border-zinc-200 border shadow rounded-md px-4 py-1 text-xs md:text-sm cursor-pointer font-medium">
         <i class="pi-filter-fill pi !text-zinc-400 !text-xs"></i> Filters
       </button>
 
       <div class="card flex justify-center">
         <p-menu class="!text-xs" #menu [model]="items" [popup]="true" />
-        <button
-          (click)="menu.toggle($event)"
-          class="bg-primary text-white rounded-md px-4 py-1 text-xs md:text-sm cursor-pointer font-medium"
-        >
+        <button (click)="menu.toggle($event)"
+          class="bg-primary text-white rounded-md px-4 py-1 text-xs md:text-sm cursor-pointer font-medium">
           + Quotation
         </button>
       </div>
@@ -31,8 +25,7 @@
   <div class="w-full overflow-x-auto">
     <div class="border border-zinc-200 rounded-md overflow-x-auto">
       <div
-        class="grid min-w-[1250px] lg:min-w-0 grid-cols-[50px_150px_1fr_0.6fr_0.6fr_100px_130px_50px] gap-4 p-2 bg-zinc-100 rounded-t-md"
-      >
+        class="grid min-w-[1250px] lg:min-w-0 grid-cols-[50px_150px_1fr_0.6fr_0.6fr_100px_130px_50px] gap-4 p-2 bg-zinc-100 rounded-t-md">
         <h3 class="text-xs flex px-2 font-semibold">S/N</h3>
         <h3 class="text-xs flex px- font-semibold">Quotation Id</h3>
         <h3 class="text-xs flex pl-4 font-semibold">Quotation Name</h3>
@@ -46,11 +39,8 @@
       </div>
 
       <div>
-        <div
-          *ngFor="let quote of quotation; let i = index; let o = odd"
-          [ngClass]="{ 'bg-gray-50': o }"
-          class="grid min-w-[1250px] lg:min-w-0 grid-cols-[50px_150px_1fr_0.6fr_0.6fr_100px_130px_50px] items-center gap-4 py-2.5 hover:bg-primary/5 cursor-pointer transition-all duration-500"
-        >
+        <div *ngFor="let quote of quotation; let i = index; let o = odd" [ngClass]="{ 'bg-gray-50': o }"
+          class="grid min-w-[1250px] lg:min-w-0 grid-cols-[50px_150px_1fr_0.6fr_0.6fr_100px_130px_50px] items-center gap-4 py-2.5 hover:bg-primary/5 cursor-pointer transition-all duration-500">
           <p class="text-xs flex justify-center px-4 font-medium text-center">
             {{ i + 1 }}
           </p>
@@ -67,27 +57,21 @@
             {{ quote.project }}
           </p>
           <div class="flex items-center justify-cente pl-3 bg-red-30">
-            <p
-              [ngClass]="{
+            <p [ngClass]="{
                 'bg-yellow-100/50 text-yellow-500': quote.status === 'Pending',
                 'bg-green-100/50 text-green-500': quote.status === 'Answered',
                 'bg-red-100/50 text-red-500': quote.status === 'Failed'
-              }"
-              class="text-[11px] font-medium w-fit rounded-full px-2"
-            >
+              }" class="text-[11px] font-medium w-fit rounded-full px-2">
               &#x2022; {{ quote.status }}
             </p>
           </div>
           @if(quote.order){
           <button
-            class="text-xs font-medium text-primary border-primary w-ft border px-3 rounded-md hover:bg-primary hover:text-white transition-all duration-500 cursor-pointer py-1.5"
-          >
+            class="text-xs font-medium text-primary border-primary w-ft border px-3 rounded-md hover:bg-primary hover:text-white transition-all duration-500 cursor-pointer py-1.5">
             Convert to Order
           </button>
           }@else {
-          <p
-            class="text-[11px] flex items-center text-primary font-semibold bg-primary/10 w-fit rounded-full px-2"
-          >
+          <p class="text-[11px] flex items-center text-primary font-semibold bg-primary/10 w-fit rounded-full px-2">
             &#x2022; Ordered
           </p>
           }
@@ -102,9 +86,7 @@
     <p>Showing 1 - 11 of 50</p>
     <div class="flex items-center cursor-pointer font-medium gap-2">
       <i class="pi !text-zinc-500 pi-angle-left"></i>
-      <p
-        class="bg-primary/20 flex items-center justify-center size-4 rounded-md"
-      >
+      <p class="bg-primary/20 flex items-center justify-center size-4 rounded-md">
         1
       </p>
       <p>2</p>
