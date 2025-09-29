@@ -17,6 +17,7 @@ import { GoBackDirective } from './directives/go-back/go-back.directive';
 import { MessageModule } from 'primeng/message';
 import { LoadingButtonComponent } from './loading-button/loading-button.component';
 import { AccordionModule } from 'primeng/accordion';
+import { DynamicDialogModule } from 'primeng/dynamicdialog';
 
 @NgModule({
   declarations: [FooterComponent, GoBackDirective, LoadingButtonComponent],
@@ -36,6 +37,7 @@ import { AccordionModule } from 'primeng/accordion';
     DialogModule,
     MessageModule,
     AccordionModule,
+    DynamicDialogModule,
   ],
   providers: [MessageService],
   exports: [
@@ -56,6 +58,7 @@ import { AccordionModule } from 'primeng/accordion';
     MessageModule,
     LoadingButtonComponent,
     AccordionModule,
+    DynamicDialogModule,
   ],
 })
 export class SharedModule {}
