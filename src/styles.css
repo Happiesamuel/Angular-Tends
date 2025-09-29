@@ -38,10 +38,20 @@ body {
 .active-tab {
   @apply border-b-2 border-primary text-primary;
 }
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.btn-primary {
+  @apply bg-primary text-white cursor-pointer rounded-lg text-sm;
+}
+
+.btn-outline-primary {
+  @apply border border-primary text-primary cursor-pointer rounded-lg text-sm;
 }

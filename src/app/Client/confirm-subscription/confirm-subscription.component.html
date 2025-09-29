@@ -1,25 +1,20 @@
-<div
-  class="flex flex-col md:flex-row justify-between md:border-y border-zinc-200 gap-2 md:p-3"
->
+<div class="flex flex-col md:flex-row justify-between md:border-y border-zinc-200 gap-2 md:p-3">
   <div class="space-y-1">
     <p class="text-sm">Select and Confirm payment method</p>
+    <!-- <button class=" px-4 py-2 me-3 bg-primary text-white cursor-pointer" (click)="paystackPayment()">Paystack</button>
+    <button class=" px-4 py-2 me-3 bg-primary text-white cursor-pointer" (click)="monnifyPayment()">Monnify</button>
+    <button class=" px-4 py-2 bg-primary text-white cursor-pointer" (click)="flutterwavePayment()">Flutter</button> -->
+
   </div>
 
-  <div
-    class="flex flex-col border border-zinc-200 rounded-lg p-3 gap-4 md:w-[70%] h-fit"
-  >
-    <div
-      class="flex lg:flex-row flex-col lg:items-center gap-2 justify-between"
-    >
+  <div class="flex flex-col border border-zinc-200 rounded-lg p-3 gap-4 md:w-[70%] h-fit">
+    <div class="flex lg:flex-row flex-col lg:items-center gap-2 justify-between">
       <div class="">
         <h2 class="font-bold">{{ plan }} Plan</h2>
         <p class="text-zinc-800 text-xs pt-2 font-semibold lg:text-[13px]">
           {{ type }}
         </p>
-        <div
-          *ngIf="type === 'Annual'"
-          class="font-normal text-zinc-600 flex items-center gap-3"
-        >
+        <div *ngIf="type === 'Annual'" class="font-normal text-zinc-600 flex items-center gap-3">
           <p class="">
             <span class="font-semibold text-black">$29</span> x
             <span class="font-semibold text-black">12</span> months
@@ -27,10 +22,7 @@
           <p>=</p>
           <p><span class="text-primary font-semibold">$348.00</span> / year</p>
         </div>
-        <div
-          *ngIf="type === 'Month'"
-          class="font-normal text-zinc-600 flex items-center gap-3"
-        >
+        <div *ngIf="type === 'Month'" class="font-normal text-zinc-600 flex items-center gap-3">
           <p><span class="text-primary font-semibold">$348.00</span> / Month</p>
         </div>
       </div>
@@ -41,41 +33,32 @@
         {{ methodChoosen() }}
       </p>
 
-      <div class="space-y-1">
+      <div class="flex flex-col md:flex-row py-2 item-center gap-5">
         <ng-container *ngFor="let payment of paymentMethods">
           @if(selected === payment.name){
-          <div
-            class="flex items-center gap-1 cursor-pointer"
-            (click)="handleClick(payment.name)"
-          >
-            <div
-              class="size-4 rounded-full bg-primary flex items-center justify-center"
-            >
+          <div class="flex items-center gap-1 cursor-pointer">
+            <div class="size-4 rounded-full bg-primary flex items-center justify-center">
               <div class="size-[50%] rounded-full bg-white"></div>
             </div>
-            <span class="font-medium text-sm text-zinc-800">{{
+            <img [src]="payment.icon" alt="" class="w-[90px] object-center object-contain">
+            <!-- <span class="font-medium text-sm text-zinc-800">{{
               payment.name
-            }}</span>
+              }}</span> -->
           </div>
           }@else {
-          <div
-            class="flex items-center gap-1 cursor-pointer"
-            (click)="handleClick(payment.name)"
-          >
+          <div class="flex items-center gap-1 cursor-pointer" (click)="handleClick(payment.name)">
             <div class="size-4 rounded-full border border-primary/50"></div>
-            <span class="font-medium text-sm text-zinc-800">{{
+            <img [src]="payment.icon" alt="" class="w-[90px] object-center object-contain">
+            <!-- <span class="font-medium text-sm text-zinc-800">{{
               payment.name
-            }}</span>
+              }}</span> -->
           </div>
           }
         </ng-container>
       </div>
 
-      <button
-        *ngIf="selected"
-        [disabled]="!selected"
-        class="bg-primary text-white disabled:cursor-not-allowed disabled:bg-primary/80 cursor-pointer py-1.5 px-3.5 rounded-lg text-sm mt-2 font-medium"
-      >
+      <button *ngIf="selected" [disabled]="!selected" (click)="handlePayment(selected)"
+        class="bg-primary text-white disabled:cursor-not-allowed disabled:bg-primary/80 cursor-pointer py-1.5 px-3.5 rounded-lg text-sm mt-2 font-medium">
         Pay with {{ selected }}
       </button>
     </div>

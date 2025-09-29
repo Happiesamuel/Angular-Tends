@@ -1,19 +1,13 @@
-<!-- Sidebar toggle button (hamburger) -->
-<div class="bg-primary/30 z-[600] !text-white cursor-pointer size-6 flex lg:hidden items-center justify-center rounded-md"
+<div class="bg-[#4BBA5B] z-[600] text-white cursor-pointer size-7 flex lg:hidden items-center justify-center rounded-full"
     (click)="toggleMenu()">
-    <i class="pi pi-bars !text-white" style="font-size: 10px;"></i>
+    <i class="pi pi-bars" style="font-size: 10px"></i>
 </div>
-
-<!-- Overlay -->
 <div *ngIf="menuOpen" (click)="toggleMenu()"
-    class="fixed inset-0 bg-black/20 bg-opacity-50 transition-opacity duration-300 lg:hidden"></div>
+    class="fixed inset-0 bg-black/20 bg-opacity-50 transition-opacity duration-300 lg:hidden h-screen"></div>
 
-<!-- Sidebar -->
-<div class="fixed top-0 h-screen left-0  w-64 bg-white text-white shadow-lg transform transition-transform duration-300 lg:hidden"
-    [ngClass]="menuOpen ? 'translate-x-0' : '-translate-x-full'">
-
+<div class="fixed !z-[20000] top-0 right-0  w-64 !bg-white text-white shadow-lg transform transition-transform duration-300 h-screen lg:hidden"
+    [ngClass]="menuOpen ? 'translate-x-0' : 'translate-x-full'">
     <div class="p-3 mt-4 text-black">
-        <!-- Logo & Close Button -->
         <div class="flex items-center w-full justify-between">
             <img class="w-[100px] object-center object-contain" src="assets/images/logo.png" alt="Logo" />
             <div class="bg-[#4BBA5B] text-white cursor-pointer size-7 flex items-center justify-center rounded-full"
@@ -21,13 +15,25 @@
                 <i class="pi pi-times" style="font-size: 10px"></i>
             </div>
         </div>
-
-        <!-- Sidebar Menu -->
         <ul class="space-y-4 mt-12">
             <div class="flex-col flex gap-8">
-
-
-
+                <ul class="flex flex-col gap-8">
+                    <li (click)="toggleMenu()"
+                        class="text-xs hover:text-[#4BBA5B] cursor-pointer transition-all text-black font-medium"
+                        *ngFor="let button of buttons">
+                        <a href="{{ button.route }}" routerLinkActive="router-link-active">{{ button.title }}</a>
+                    </li>
+                </ul>
+                <div class="flex flex-col w-full items-center gap-4">
+                    <button
+                        class="bg-transparent hover:bg-[#4BBA5B] transition-all duration-500 cursor-pointer hover:text-white border border-[#4BBA5B] w-full text-[#4BBA5B] py-2 px-4 font-medium text-xs rounded-lg">
+                        <a routerLink="/account/login"> LOGIN </a>
+                    </button>
+                    <button
+                        class="bg-[#4BBA5B] hover:bg-[#4BBA5B]/80 cursor-pointer duration-500 transition-all w-full py-2 px-4 text-white font-medium text-xs rounded-lg">
+                        <a routerLink="/account/sign-up"> REGISTER </a>
+                    </button>
+                </div>
             </div>
         </ul>
     </div>
