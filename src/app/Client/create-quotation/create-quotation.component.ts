@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
-import { NgForm } from '@angular/forms';
+import { FormArray, NgForm } from '@angular/forms';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MenuItem, MenuItemCommandEvent } from 'primeng/api';
 interface Model {
   name: string;
   category: string;
   description: string;
-  specification: string;
   quantity: null | number;
   unit: string;
   id: string | null | number;
+  specificationList: { key: string; value: string }[];
 }
 @Component({
   selector: 'app-create-quotation',
@@ -23,19 +23,19 @@ export class CreateQuotationComponent {
     name: '',
     category: '',
     description: '',
-    specification: '',
     quantity: null,
     unit: '',
     id: null,
+    specificationList: [],
   };
   model: Model = {
     name: '',
     category: '',
     description: '',
-    specification: '',
     quantity: null,
     unit: '',
     id: null,
+    specificationList: [],
   };
 
   quoteForm!: FormGroup;
@@ -62,20 +62,49 @@ export class CreateQuotationComponent {
       },
     ];
 
+    this.initForm();
+  }
+
+  private initForm(id: string = this.generateId()) {
     this.quoteForm = this.fb.group({
-      id: [this.generateId()],
-      name: [this.model.name, Validators.required],
-      category: [this.model.category],
-      description: [this.model.description],
-      specification: [this.model.specification],
-      quantity: [this.model.quantity, [Validators.min(1)]],
-      unit: [this.model.unit],
+      id: [id],
+      name: ['', Validators.required],
+      category: [''],
+      description: [''],
+      quantity: [null, [Validators.min(1)]],
+      unit: [''],
+      specificationList: this.fb.array([this.newItem()]),
     });
   }
+  editForm(obj: Model) {
+    this.quoteForm = this.fb.group({
+      id: [obj.id],
+      name: [obj.name, Validators.required],
+      category: [obj.category],
+      description: [obj.description],
+      quantity: [obj.quantity, [Validators.min(1)]],
+      unit: [obj.unit],
+      specificationList: this.fb.array(
+        obj.specificationList.map((s: any) =>
+          this.fb.group({
+            key: [s.key],
+            value: [s.value],
+          })
+        )
+      ),
+    });
+  }
+
   showDialog(obj: Model) {
-    this.model = obj;
-    this.quoteForm.setValue(obj);
+    console.log(obj, 'sam');
     this.visible = true;
+    this.model = obj;
+
+    if (!obj.id) {
+      this.initForm();
+    } else {
+      this.editForm(obj);
+    }
   }
 
   products: Model[] = [
@@ -85,8 +114,8 @@ export class CreateQuotationComponent {
       quantity: 20,
       category: 'Large',
       description: '',
-      specification: '',
       id: 1,
+      specificationList: [{ key: 'color', value: 'red' }],
     },
     {
       name: 'Tender bill',
@@ -94,8 +123,8 @@ export class CreateQuotationComponent {
       quantity: 20,
       category: 'Large',
       description: '',
-      specification: '',
       id: 2,
+      specificationList: [],
     },
     {
       name: 'Tender bill',
@@ -103,8 +132,8 @@ export class CreateQuotationComponent {
       quantity: 20,
       category: 'Large',
       description: '',
-      specification: '',
       id: 3,
+      specificationList: [],
     },
     {
       name: 'Tender bill',
@@ -112,8 +141,8 @@ export class CreateQuotationComponent {
       quantity: 20,
       category: 'Large',
       description: '',
-      specification: '',
       id: 4,
+      specificationList: [],
     },
   ];
   generateId(): string {
@@ -134,9 +163,38 @@ export class CreateQuotationComponent {
     }
 
     this.visible = false;
-  }
 
+    this.initForm();
+  }
   handleDelete(prod: Model) {
     this.products = this.products.filter((x) => x.id !== prod.id);
+  }
+  get specificationList(): FormArray {
+    return this.quoteForm.get('specificationList') as FormArray;
+  }
+  newItem(): FormGroup {
+    return this.fb.group({
+      key: [''],
+      value: [''],
+    });
+  }
+
+  addItem() {
+    this.specificationList.push(this.newItem());
+  }
+  removeItemSafely(i: number) {
+    if (this.specificationList.length > 1) {
+      this.specificationList.removeAt(i);
+    }
+  }
+  removeItem(i: number) {
+    this.specificationList.removeAt(i);
+  }
+  trackByIndex(index: number): number {
+    return index;
+  }
+  handleCancel() {
+    this.visible = false;
+    this.initForm();
   }
 }
