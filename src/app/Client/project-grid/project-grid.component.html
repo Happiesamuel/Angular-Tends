@@ -16,7 +16,8 @@
             </div>
 
             <!-- Small menu button -->
-            <button class="cursor-pointer">
+            <p-menu class="!text-xs" #menu [model]="items" [popup]="true" />
+            <button class="cursor-pointer" (click)="menu.toggle($event)">
                 <i class="pi pi-ellipsis-h !text-gray-500 !text-[11px]"></i>
             </button>
         </div>
@@ -24,7 +25,7 @@
         <!-- Quotations (subtle pill) -->
         <div class="mt-3">
             <span
-                class="relative inline-flex items-center gap-1 text-gray-600 text-xs bg-gray-100 px-2.5 py-1 rounded-full">
+                class="relativ inline-flex items-center gap-1 text-gray-600 text-xs bg-gray-100 px-2.5 py-1 rounded-full">
                 <i class="pi pi-database !text-[11px] !text-gray-400"></i>
                 Quotations
                 <span

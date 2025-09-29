@@ -49,12 +49,6 @@ export class ProjectsComponent {
     });
   }
 
-  items:
-    | {
-        icon: string;
-      }[]
-    | undefined;
-
   viewMode: 'grid' | 'list' = 'grid'; // default is grid
 
   setView(mode: 'grid' | 'list') {

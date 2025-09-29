@@ -51,13 +51,13 @@ const routes: Routes = [
     path: 'client',
     loadChildren: () =>
       import('./Client/client.module').then((m) => m.ClientModule),
-    // canActivate: [authGuard, clientGuard],
+    canActivate: [authGuard, clientGuard],
   },
   {
     path: 'admin',
     loadChildren: () =>
       import('./Admin/admin.module').then((m) => m.AdminModule),
-    // canActivate: [authGuard, adminGuard],
+    canActivate: [authGuard, adminGuard],
   },
   {
     path: 'unauthorized',
