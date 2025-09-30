@@ -5,20 +5,68 @@
       <button
         class="rounded-md text-primary bg-primary/10 px-4 py-2 border border-primary/5 text-xs cursor-pointer font-medium"
       >
-        Save as Draft
+        Add to Project
       </button>
       <button
+        (click)="handleSubmitQuotation()"
+        *ngIf="!isSubmitting"
         class="rounded-md text-white bg-primary px-4 py-2.5 text-xs cursor-pointer font-medium"
       >
         Submit Quote
       </button>
+      <button
+        type="submit"
+        *ngIf="isSubmitting"
+        [disabled]="isSubmitting"
+        class="w-16 bg-primary py-1.5 sm:py-2 text-sm flex items-center justify-center sm:text-base rounded-lg cursor-not-allowed hover:bg-primary/80 transition-all"
+      >
+        <div
+          class="size-4 rounded-full border-2 border-t-transparent border-white animate-spin"
+        ></div>
+      </button>
     </div>
   </div>
-  <div class="flex gap-6 flex-col md:flex-row mt-3 md:mt-6">
+  <div class="flex gap-6 flex-col lg:flex-row mt-3 md:mt-6">
     <div class="flex-1 rounded-md md:border border-zinc-200 shadow-2xs md:p-4">
-      <div class="flex justify-between items-center">
+      <div class="flex flex-col gap-2 w-full pt-2">
         <div
-          class="border-zinc-200 border shadow rounded-md py-1.5 transition-all w-[70%] lg:w-fit duration-500 flex items-center gap-1.5 px-2"
+          class="md:grid grid-cols-[8rem_1fr] place-items-center flex flex-col gap-2"
+        >
+          <label class="font-medium inter w-full text-sm">Title:</label>
+
+          <input
+            type="text"
+            placeholder="Enter quotation title..."
+            [(ngModel)]="quotation.title"
+            name="title"
+            class="flex-auto border w-full col-span- border-gray-300 placeholder:text-zinc-500 text-black font-medium rounded-md px-3 py-1.5 text-sm focus:ring focus:ring-primary focus:outline-none"
+            autocomplete="off"
+          />
+        </div>
+
+        <div
+          class="md:grid grid-cols-[8rem_1fr] place-items-cente flex flex-col gap-2"
+        >
+          <label class="font-medium inter text-sm">Description:</label>
+          <textarea
+            placeholder="Describe your quotation..."
+            [(ngModel)]="quotation.description"
+            name="description"
+            class="flex-auto border w-full border-gray-300 placeholder:text-zinc-500 resize-none h-[120px] text-black font-medium rounded-md px-3 py-1.5 text-sm focus:ring focus:ring-primary focus:outline-none"
+            autocomplete="off"
+          ></textarea>
+        </div>
+      </div>
+      <div
+        [ngClass]="{
+          'justify-between': quotation.items.length,
+          'justify-end': !quotation.items.length
+        }"
+        class="flex gap-2 py-3 items-center"
+      >
+        <div
+          *ngIf="quotation.items.length"
+          class="border-zinc-200 border shadow rounded-md py-1.5 transition-all w-[50%] sm:w-[70%] lg:w-fit duration-500 flex items-center gap-1.5 px-2"
         >
           <i class="pi-search pi !text-zinc-400 !text-xs"></i>
           <input
@@ -27,49 +75,27 @@
           />
         </div>
         <button
-          class="flex items-center gap-1 text-primary font-medium cursor-pointer text-xs"
+          (click)="showDialog(def)"
+          label="Show"
+          class="rounded-md text-primary flex items-center border border-primary/5 gap-2 bg-primary/10 px-2 sm:px-4 py-2 text-xs cursor-pointer font-medium"
         >
-          <i class="pi pi-cog !text-primary"></i>
-          <p>Edit Table</p>
+          <span>+</span> Add Item
         </button>
       </div>
 
-      <div class="flex flex-col gap-2 w-full pt-2">
-        <input
-          type="text"
-          placeholder="Name"
-          class="flex-auto border border-gray-300 placeholder:text-zinc-500 text-black font-medium rounded-md px-3 py-1.5 text-sm focus:ring focus:ring-primary focus:outline-none"
-          autocomplete="off"
-        />
-
-        <textarea
-          placeholder="Describe your quotation..."
-          class="flex-auto border w-full border-gray-300 placeholder:text-zinc-500 resize-none h-[120px] text-black font-medium rounded-md px-3 py-1.5 text-sm focus:ring focus:ring-primary focus:outline-none"
-          autocomplete="off"
-        ></textarea>
-      </div>
-
-      @if(!products.length){
-      <div class="h-[300px] flex flex-col items-center justify-center">
+      @if(!quotation.items.length){
+      <div class="h-[250px] flex flex-col items-center justify-center">
         <div
           class="size-12 bg-primary/20 flex items-center justify-center rounded-full"
         >
           <i class="pi-file-export pl-1 pi !text-xl !text-primary"></i>
         </div>
         <p class="text-sm text-zinc-400 font-semibold pt-2">
-          Add a product to continue
+          Add an item to continue
         </p>
       </div>
       } @else {
-      <div class="my-2 flex items-center justify-end">
-        <button
-          (click)="showDialog(def)"
-          label="Show"
-          class="rounded-md text-primary flex items-center border border-primary/5 gap-2 bg-primary/10 px-4 py-2 text-xs cursor-pointer font-medium"
-        >
-          <span>+</span> Add a Product
-        </button>
-      </div>
+
       <div class="w-full overflow-x-auto">
         <div
           class="max-h-[240px] min-w-sm overflow-y-auto scrollbar-hide w-full border border-zinc-300 rounded-md"
@@ -103,7 +129,7 @@
 
             <tbody>
               <tr
-                *ngFor="let list of products"
+                *ngFor="let list of quotation.items"
                 class="border-b last:border-b-0 text-sm font-medium border-zinc-300 hover:bg-zinc-50"
               >
                 <td
@@ -147,7 +173,7 @@
     </div>
 
     <div
-      class="w-full md:w-[20rem] rounded-md border border-zinc-200 shadow-2xs p-4 h-[200px]"
+      class="w-full lg:w-[15rem] xl:w-[20rem] rounded-md border border-zinc-200 shadow-2xs p-4 h-[200px]"
     >
       <h4>Total</h4>
     </div>
@@ -156,12 +182,24 @@
     <button
       class="rounded-md text-primary bg-primary/10 px-4 py-2 border border-primary/5 text-xs cursor-pointer font-medium"
     >
-      Save as Draft
+      Add to Project
     </button>
     <button
+      (click)="handleSubmitQuotation()"
+      *ngIf="!isSubmitting"
       class="rounded-md text-white bg-primary px-4 py-2.5 text-xs cursor-pointer font-medium"
     >
       Submit Quote
+    </button>
+    <button
+      type="submit"
+      *ngIf="isSubmitting"
+      [disabled]="isSubmitting"
+      class="w-16 bg-primary py-1.5 sm:py-2 text-sm flex items-center justify-center sm:text-base rounded-lg cursor-not-allowed hover:bg-primary/80 transition-all"
+    >
+      <div
+        class="size-4 rounded-full border-2 border-t-transparent border-white animate-spin"
+      ></div>
     </button>
   </div>
 </div>
@@ -170,14 +208,16 @@
   *ngIf="visible"
   class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-3"
 >
-  <div class="bg-white max-w-sm sm:max-w-lg w-full rounded-lg shadow-lg p-3 md:p-6 animate-fadeIn">
+  <div
+    class="bg-white max-w-sm sm:max-w-lg w-full rounded-lg shadow-lg p-3 md:p-6 animate-fadeIn"
+  >
     <h2 class="text-base font-semibold mb-4">Add a Product</h2>
     <form
       [formGroup]="quoteForm"
       (ngSubmit)="handleSubmit()"
       class="space-y-2 mb-4 overflow-y-scroll max-h-[400px] scrollbar-hide px-1"
     >
-      <div class="flex flex-col sm:flex-row items-center gap-2 w-full  pt-2">
+      <div class="flex flex-col sm:flex-row items-center gap-2 w-full pt-2">
         <input
           formControlName="name"
           type="text"
