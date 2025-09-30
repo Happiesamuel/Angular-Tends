@@ -6,4 +6,5 @@ export interface Project {
   description: string;
   created: string;
   quotations: Quotation[];
+  category: string;
 }

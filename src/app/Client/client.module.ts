@@ -18,6 +18,9 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
 import { ConfirmSubscriptionComponent } from './confirm-subscription/confirm-subscription.component';
 import { CreateQuotationComponent } from './create-quotation/create-quotation.component';
 import { AllQuotationsComponent } from './all-quotations/all-quotations.component';
+import { ProjectGridComponent } from './project-grid/project-grid.component';
+import { ProjectListComponent } from './project-list/project-list.component';
+import { AddProjectComponent } from './add-project/add-project.component';
 
 @NgModule({
   declarations: [
@@ -36,6 +39,9 @@ import { AllQuotationsComponent } from './all-quotations/all-quotations.componen
     ConfirmSubscriptionComponent,
     CreateQuotationComponent,
     AllQuotationsComponent,
+    ProjectGridComponent,
+    ProjectListComponent,
+    AddProjectComponent,
   ],
   imports: [CommonModule, ClientRoutingModule, SharedModule],
 })
