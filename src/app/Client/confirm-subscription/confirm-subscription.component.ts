@@ -3,6 +3,8 @@ import { ActivatedRoute } from '@angular/router';
 import { PaystackService } from '../../services/paystack/paystack.service';
 import { MonnifyService } from '../../services/monnify/monnify.service';
 import { FlutterWaveService } from '../../services/flutter-wave/flutter-wave.service';
+import { SubscriptionService } from '../../services/suscriptions/subscriptions.service';
+import SubscriptionPlans from '../../../..';
 
 @Component({
   selector: 'app-confirm-subscription',
@@ -15,18 +17,27 @@ export class ConfirmSubscriptionComponent {
     private route: ActivatedRoute,
     private paystackService: PaystackService,
     private monnifyService: MonnifyService,
-    private flutterService: FlutterWaveService
+    private flutterService: FlutterWaveService,
+    private subscription: SubscriptionService
   ) {
     this.route.params.subscribe((x) => {
       const [a, b] = x['id'].split('-');
       this.plan = a;
       this.type = b === 'mon' ? 'Month' : 'Annual';
     });
+
+    this.subscription.getSubscriptionPlans().subscribe({
+      next: (res) => {
+        const plan = res.find((x: SubscriptionPlans) => x.name === this.plan);
+        this.price = plan.price;
+      },
+    });
   }
 
   plan: string = '';
   type: string = '';
   selected: string = '';
+  price: number | null = null;
 
   paymentMethods: { name: string; icon: string }[] = [
     {
