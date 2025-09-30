@@ -2,15 +2,11 @@ import { Component } from '@angular/core';
 import { FormArray, NgForm } from '@angular/forms';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MenuItem, MenuItemCommandEvent } from 'primeng/api';
-interface Model {
-  name: string;
-  category: string;
-  description: string;
-  quantity: null | number;
-  unit: string;
-  id: string | null | number;
-  specificationList: { key: string; value: string }[];
-}
+import { ToastService } from '../../toast.service';
+import { ResponseService } from '../../services/response/response.service';
+import { Model, Quotation } from '../../model/quotation';
+import { QuotationService } from '../../services/quotation/quotation.service';
+
 @Component({
   selector: 'app-create-quotation',
   standalone: false,
@@ -40,7 +36,55 @@ export class CreateQuotationComponent {
 
   quoteForm!: FormGroup;
   items: MenuItem[] | undefined;
-  constructor(private fb: FormBuilder) {}
+  constructor(
+    private fb: FormBuilder,
+    private toast: ToastService,
+    private user: ResponseService,
+    private quoteService: QuotationService
+  ) {}
+  isSubmitting: boolean = false;
+  quotation: Quotation = {
+    title: 'Text',
+    description: 'List',
+    items: [
+      {
+        name: 'Tender bill',
+        unit: '250 cm',
+        quantity: 20,
+        category: 'Large',
+        description: '',
+        id: 1,
+        specificationList: [{ key: 'color', value: 'red' }],
+      },
+      {
+        name: 'Tender bill',
+        unit: '250 cm',
+        quantity: 20,
+        category: 'Large',
+        description: '',
+        id: 2,
+        specificationList: [],
+      },
+      {
+        name: 'Tender bill',
+        unit: '250 cm',
+        quantity: 20,
+        category: 'Large',
+        description: '',
+        id: 3,
+        specificationList: [],
+      },
+      {
+        name: 'Tender bill',
+        unit: '250 cm',
+        quantity: 20,
+        category: 'Large',
+        description: '',
+        id: 4,
+        specificationList: [],
+      },
+    ],
+  };
 
   selectedRow!: Model;
 
@@ -96,7 +140,6 @@ export class CreateQuotationComponent {
   }
 
   showDialog(obj: Model) {
-    console.log(obj, 'sam');
     this.visible = true;
     this.model = obj;
 
@@ -107,44 +150,6 @@ export class CreateQuotationComponent {
     }
   }
 
-  products: Model[] = [
-    {
-      name: 'Tender bill',
-      unit: '250 cm',
-      quantity: 20,
-      category: 'Large',
-      description: '',
-      id: 1,
-      specificationList: [{ key: 'color', value: 'red' }],
-    },
-    {
-      name: 'Tender bill',
-      unit: '250 cm',
-      quantity: 20,
-      category: 'Large',
-      description: '',
-      id: 2,
-      specificationList: [],
-    },
-    {
-      name: 'Tender bill',
-      unit: '250 cm',
-      quantity: 20,
-      category: 'Large',
-      description: '',
-      id: 3,
-      specificationList: [],
-    },
-    {
-      name: 'Tender bill',
-      unit: '250 cm',
-      quantity: 20,
-      category: 'Large',
-      description: '',
-      id: 4,
-      specificationList: [],
-    },
-  ];
   generateId(): string {
     return 'Q-' + Math.random().toString(36).substring(2, 8);
   }
@@ -153,13 +158,16 @@ export class CreateQuotationComponent {
 
     const formValue = this.quoteForm.value;
 
-    const index = this.products.findIndex((x) => x.id === formValue.id);
+    const index = this.quotation.items.findIndex((x) => x.id === formValue.id);
 
     if (index > -1) {
-      this.products[index] = { ...this.products[index], ...formValue };
-      this.products = [...this.products];
+      this.quotation.items[index] = {
+        ...this.quotation.items[index],
+        ...formValue,
+      };
+      this.quotation.items = [...this.quotation.items];
     } else {
-      this.products = [...this.products, formValue];
+      this.quotation.items = [...this.quotation.items, formValue];
     }
 
     this.visible = false;
@@ -167,7 +175,7 @@ export class CreateQuotationComponent {
     this.initForm();
   }
   handleDelete(prod: Model) {
-    this.products = this.products.filter((x) => x.id !== prod.id);
+    this.quotation.items = this.quotation.items.filter((x) => x.id !== prod.id);
   }
   get specificationList(): FormArray {
     return this.quoteForm.get('specificationList') as FormArray;
@@ -196,5 +204,44 @@ export class CreateQuotationComponent {
   handleCancel() {
     this.visible = false;
     this.initForm();
+  }
+
+  handleSubmitQuotation() {
+    if (!this.user.getUser()?.id) {
+      this.toast.error('Failed to submit', 'Please login to continue');
+    } else {
+      if (!this.quotation.items.length) {
+        this.toast.error(
+          'Failed to submit',
+          'Add at least one item to your quotation list'
+        );
+      }
+      if (!this.quotation.title || !this.quotation.description) {
+        this.toast.error(
+          'Failed to submit',
+          'Enter quotation name and description'
+        );
+      } else {
+        const data = { ...this.quotation, userId: this.user.getUser()?.id };
+        console.log(data);
+
+        this.isSubmitting = true;
+
+        this.quoteService
+          .createQuotationManually(data)
+          .subscribe({
+            next: (res) => {
+              console.log(res);
+              this.toast.success('Login Successful', 'Welcome back!');
+            },
+            error: (err) => {
+              console.error(' Error:', err);
+            },
+          })
+          .add(() => {
+            this.isSubmitting = false;
+          });
+      }
+    }
   }
 }
