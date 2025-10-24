@@ -11,8 +11,8 @@ export const authGuard: CanActivateFn = (route, state) => {
   if (responseService.isLoggedIn()) {
     return true;
   } else {
-    router.navigate(['/account/login']);
-    toastr.error('Sign In Required', 'Please sign in to access this page');
+    // router.navigate(['/account/login']);
+    // toastr.error('Sign In Required', 'Please sign in to access this page');
     return false;
   }
 };
